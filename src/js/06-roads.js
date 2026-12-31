@@ -2,7 +2,7 @@
 XF=null;const wuv=(p,k)=>p.map(q=>[q[0]/k,q[2]/k]);
 function strip(e,s0,s1,o0,o1,dy,mat,hex,k=8,step=3){const n=max(1,Math.ceil((s1-s0)/step)),c=col(hex);let pr=null;for(let i=0;i<=n;i++){const s=lerp(s0,s1,i/n),p=at(e,s),y=roadY(e,s)+dy,a=[p.x-p.tz*o0,y,p.z+p.tx*o0],b=[p.x-p.tz*o1,y,p.z+p.tx*o1];if(pr){const v=[pr[0],pr[1],b,a];chunk(a[0],a[2]);B[mat].poly(v,[0,1,0],c,wuv(v,k))}pr=[a,b]}}
 const SGH=9.8; // 차량 신호등 기둥 높이
-const lamps=[],TR=[[],[],[],[]],plates=[],signs=[],POLE=[];
+const lamps=[],TR=[[],[],[],[],[]],plates=[],signs=[],POLE=[];
 const tree=(x,z,s=1,k=0,c=1)=>{TR[k].push([x,z,s*rr(.85,1.2)]);if(c){const q=XF;XF={x,y:hgt(x,z),z,s:0,c:1};addCol(0,0,.5,.5,3);XF=q}};
 const drape=(x,z,w,hex)=>{const c=col(hex),n=HQ?4:2;chunk(x,z);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=[[i,j+1],[i+1,j+1],[i+1,j],[i,j]].map(([a,b])=>{const X=x+(a/n-.5)*w,Z=z+(b/n-.5)*w;return[X,hgt(X,Z)+.24,Z]});B.glow.poly(v,[0,1,0],c,[[i,j+1],[i+1,j+1],[i+1,j],[i,j]].map(([a,b])=>[a/n,b/n]))}};
 const LW=0xf2efe6,LY=0xf0b52c,LB=0x2f6fd6,setP=(x,y,z,ry)=>{XF={x,y,z,s:sin(ry)*XK,c:cos(ry)*XK,k:XK};chunk(x,z)};

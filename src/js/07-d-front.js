@@ -16,7 +16,10 @@ const FST={},side=(p,t,c,x=0,y=0,z=0,m='flat')=>B[m].prism(p,t,c,0,x,y,z,PI/2);`
 예술의전당|g|s|SEOUL ARTS CENTER
 무역센터|p|0|TRADE TOWER
 봉은사|r|k|BONGEUNSA TEMPLE
-잠실 놀이공원|p|a|LOTTE WORLD ADVENTURE
+롯데월드|p|a|LOTTE WORLD ADVENTURE
+석촌호수|r|0|SEOKCHON LAKE
+청계광장|r|0|CHEONGGYE PLAZA|청계천
+서울남대문경찰서|g|0|SEOUL NAMDAEMUN POLICE STATION
 세계평화의문|g|0|OLYMPIC PARK|올림픽공원
 월드컵경기장|g|s|SEOUL WORLD CUP STADIUM|서울월드컵경기장
 신촌 세브란스병원|p|0|SEVERANCE HOSPITAL|세브란스병원

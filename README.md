@@ -43,6 +43,8 @@ node build.mjs
 | 추가 차종 26종 (제원·차체·덧붙임) | `src/js/07b2-morecars.js` |
 | 경희대, 서강대, 한양대, 명지대, 국립중앙박물관, 국회 건물 | `src/js/07-campus2.js` |
 | 위 여섯 곳의 배치 자료 (© OpenStreetMap contributors, ODbL) | `src/js/03d-campus-maps.js` |
+| 청계천 물길과 청계광장 | `src/js/06c-cheong.js`(자리, 높이), `07-c-cheong.js`(그림) |
+| 롯데월드, 매직아일랜드, 석촌호수, 남대문경찰서 | `src/js/07-c-lotte.js`, 움직이는 놀이기구 `07-g-lotte.js` |
 | 저장 | `src/js/15-save.js` |
 | 버전 번호 | `src/js/01-core.js`의 `VER` |
 | 김포공항 비행기의 운항과 출발 안내판 | `src/js/16e-air.js` |
