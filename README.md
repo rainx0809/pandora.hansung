@@ -30,6 +30,8 @@ node build.mjs
 | 오토바이와 스쿠터 모형, 헬멧 | `src/js/08b-bikes.js` |
 | 휴대폰 앱, 메시지, 전화 대사, 뉴스 | `src/js/16c-phone.js` |
 | 연세대학교, 서울대학교 | `src/js/07-campus.js` (배치 자료는 `03b-snu-map.js`, `03c-yonsei-map.js`) |
+| 서울역: 옛 역사, KTX 역사, 승강장, 광장 | `src/js/07-c-seoul-station.js` (대합실은 `07-city.js`) |
+| 서울역 열차와 부산 당일치기 | `src/js/16f-station.js` |
 | 한강 다리 | `src/js/05b-bridge.js` |
 | 전철 철교, 한강 배, 탐조등 | `src/js/06b-river.js` |
 | 고층 빌딩과 고층 아파트 모양 | `src/js/07c-grand.js` |

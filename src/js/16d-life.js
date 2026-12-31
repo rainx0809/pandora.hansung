@@ -19,6 +19,7 @@ const ACT={drink:food2('시원한 음료',2000,15),gim:food2('삼각김밥',1500
   pc(){if(!pay(3000,'PC방 한 판'))return;game2('랭크전: 바늘이 초록 칸에 올 때 공격하세요 (26초)','공격',{need:6,w:.13,sp:1.15},ok=>{if(ok){P.money+=15000;big('승리','상금 ₩15,000');sfx.win()}else news('졌다. 팀운이 없었다')})},
   song(){if(!pay(1000,'코인노래방'))return;const m=S.fit;game2('박자에 맞춰 노래하세요: 초록 칸에서 누르기 (24초)','부르기',{need:6,w:.17,sp:.95,lim:24},ok=>{const s=ok?rr2(92,100)|0:rr2(38,70)|0;big(s+'점',ok?'가수 해도 되겠다':'옆방에서 벽을 친다');ok?sfx.win():sfx.thud();if(ok)P.hp=min(100,P.hp+10)})},
   metro(){openFon('metro')},
+  dosi:food2('기차 도시락',9500,80),plat:()=>staPlat(),busan:()=>staBusan(),substa(){const b=inR&&inR.back;S.sub='sta';goIn('sub',b)},
   haksik:food2('학생 식당 백반',4500,70),
   lect(){tod=(tod+1)%24;P.hp=min(100,P.hp+10);news(pick(['교수님 말씀이 자장가였다','뭔가 배운 것 같은 기분이 든다','출석은 불렀다. 그걸로 됐다','나도 대학 다녔으면 어땠을까']));save()},
   book(){tod=(tod+1)%24;P.hp=min(100,P.hp+20);news(pick(['추리소설 한 권을 다 읽었다','시집을 읽다가 잠깐 졸았다','서울 옛날 지도를 한참 들여다봤다']));save()},
@@ -26,7 +27,7 @@ const ACT={drink:food2('시원한 음료',2000,15),gim:food2('삼각김밥',1500
   tour(){if(!pay(50000,'유람 비행'))return;const b=inR&&inR.back;if(b){[P.x,P.z,P.h]=b;P.gy=hgt(P.x,P.z);clearRoom();scan();chT=envT=0}tourFly()}};
 // 벽 두께에 걸린 문은 앞으로 조금 옮긴다
 for(const d of DOORS)for(let i=0;i<8&&solid(d.x,d.z,hgt(d.x,d.z)+1);i++){d.x+=sin(d.h)*.4;d.z+=cos(d.h)*.4}
-const EXTRA={photo:['네컷사진 찍기 (₩4,000)',()=>{if(!pay(4000,'네컷사진'))return;sfx.coin();startShot();flip()}],
+const EXTRA={plat:['대합실로 올라가기',()=>staUp()],photo:['네컷사진 찍기 (₩4,000)',()=>{if(!pay(4000,'네컷사진'))return;sfx.coin();startShot();flip()}],
   old:['구제 옷 뽑기 (₩8,000)',()=>{if(!pay(8000,'동묘 구제 옷'))return;const i=1+floor(Math.random()*(WEAR.length-1));wear(i);sfx.coin();news(`${WEAR[i].n}, 나한테 딱 맞는다`);save()}],
   junk:['골동품 하나 고르기 (₩10,000)',()=>{if(!pay(10000,'동묘 골동품'))return;const[n,v]=pick([['깨진 라디오',0],['가짜 도자기',2000],['옛날 동전',12000],['낡은 필름 카메라',28000],['진품 자개함',90000]]);P.money+=v;big(n,v?`감정가 ${won(v)}`:'고물값도 안 나온다');v>10000?sfx.win():sfx.thud();save()}],
   fly:['한성시 유람 비행 (₩50,000)',()=>{if(pay(50000,'유람 비행'))tourFly()}]};

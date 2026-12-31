@@ -40,10 +40,12 @@ const YSO=LL(126.9385,37.5625),YX=X=>YSO[0]-175+X*.3,YZ=Y=>YSO[1]-530+Y*.3,YIX=x
 const SNH=[[-300,76],[100,74],[450,68],[800,61],[1300,50],[1800,39.5],[2150,32],[2600,25],[2960,24],[3180,18.5],[3600,15]],snuY=z=>{const Y=clamp(UIZ(z),-299,3599);for(let i=1;;i++)if(Y<=SNH[i][0]){const a=SNH[i-1],b=SNH[i];return lerp(a[1],b[1],(Y-a[0])/(b[0]-a[0]))}};
 const PADS=[[SQX,SQZ-75,62,5],[SQX-20,SQZ+60,84,5],[MKX,MKZ,44,4],[TWX,TWZ,13,62],[...LL(126.8985,37.5535),66,4],[...LL(126.9030,37.5812),74,5],[...LL(127.0955,37.5805),56,16],[-2010+HID[0],-1600+HID[1],200,6],...[-250,-130,-10].map(z=>[-2180+GMP[0],z+GMP[1],120,5]),...[[127.0776,37.6318,46,9],[126.8350,37.5705,46,5],[127.0405,37.6205,40,14],[126.9238,37.5550,62,6],[126.9948,37.5356,62,18]].map(([a,b,r,h])=>[...LL(a,b),r,h])];
 const NOISE=[[...LL(126.985,37.605)]];
+// 서울역 자리: 선로가 지나는 평평한 땅
+const STA0=LL(126.9708,37.5553),STAY=4;
 function H0(x,z,ns){const X=x,Z=z;x-=DX;z-=DZ;let h=4+(fbm(x*.011+5,z*.011)-.5)*5;x=X;z=Z;for(const[a,b,r,k]of HILL){const d=hypot(x-a,z-b)/r;if(d<3)h+=k*exp(-d*d)*(.8+.4*vn(x*.03,z*.03))*(.85+.3*fbm(x*.017,z*.017))}
   const d=dRiv(x,z);h+=ss(MZ-90,MZ,abs(z))*46*(.5+fbm(x*.012,z*.012))*ss(110,220,d)+ss(MX-80,MX,abs(x))*34*ss(110,220,d)*(x<0?max(ss(440,640,z),ss(340,430,-z)):1);
   for(const[a,b,r,k]of PADS)h=lerp(k,h,ss(r,r*1.7,hypot(x-a,z-b)));
-  {const q=snuD(x,z);if(q<100)h=lerp(snuY(z),h,ss(0,100,q))}{const q=ysD(x,z);if(q<60)h=lerp(ysY(z),h,ss(0,60,q))}
+  {const u=x-STA0[0],v=z-STA0[1],q=hypot(max(0,-103-u,u-10),max(0,-98-v,v-184));if(q<30)h=lerp(STAY-.05,h,ss(0,30,q))}{const q=snuD(x,z);if(q<100)h=lerp(snuY(z),h,ss(0,100,q))}{const q=ysD(x,z);if(q<60)h=lerp(ysY(z),h,ss(0,60,q))}
   h=lerp(1,h,ss(64,104,d));if(d<64)h=lerp(-9,1,ss(50,62,d));for(const[a,b,r]of ISL){const q=hypot(x-a,(z-b)*1.5);if(q<r+14)h=max(h,lerp(1.6,-9,ss(r-4,r+14,q)))}
   if(ns)return h;const s=dStr(x,z);if(s<34){const k=lerp(-7,min(h,2),ss(11,19,s));h=min(h,s<19?k:lerp(min(h,2),h,ss(19,34,s)))}return h}
 
