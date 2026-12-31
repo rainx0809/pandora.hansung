@@ -1,2 +1,31 @@
-# gtahansung
-한국 서울배경 gta 게임 기획 및 스토리모드
+# 판도라: 한성시
+
+서울 지리를 축약한 가상의 도시를 배경으로 한 3D 오픈월드 범죄 액션 게임입니다. 브라우저에서 바로 실행됩니다.
+
+## 실행
+
+`index.html`을 브라우저에서 엽니다. Three.js와 글꼴을 CDN에서 받으므로 인터넷 연결이 필요합니다.
+
+## 고치기
+
+`index.html`은 자동으로 만들어지는 파일입니다. `src`를 고친 뒤 다시 만드세요.
+
+```
+node build.mjs
+```
+
+| 바꾸고 싶은 것 | 파일 |
+|---|---|
+| 인물, 대사, 임무, 보상 | `src/js/16-story.js` |
+| 지명, 도로, 강, 산 | `src/js/04-geography.js` |
+| 건물, 특별한 장소 | `src/js/07-buildings.js` |
+| 탈것 성능과 모양 | `src/js/08-vehicles.js` |
+| 화면 구성과 스타일 | `src/page-top.html` |
+
+`src/js`의 파일은 번호 순서대로 이어져 하나의 스크립트가 됩니다. 파일을 따로 실행할 수는 없습니다.
+
+## 데이터 출처
+
+- 지하철역 좌표: [nemorize](https://gist.github.com/nemorize/ac5f39ff62b6bf82dc496d10c69b2b46) (CC0 1.0)
+- 한강과 하천 물길: [southkorea/seoul-maps](https://github.com/southkorea/seoul-maps) (Apache 2.0)의 행정구역 경계에서 추출해 단순화
+- 3D 렌더링: [Three.js](https://threejs.org) r128 (MIT)

@@ -1,0 +1,8 @@
+/* ───────── 카메라 ───────── */
+function camera(dt){if(!started){const t=clockT*.035;const[a,b]=LL(126.9935,37.5125);cam.position.set(a+sin(t)*90,78+sin(t*.7)*6,b);cam.lookAt(TWX+sin(t)*60,40,TWZ);sky.position.copy(cam.position);return}
+  lookT+=dt;const c=P.car;if(c&&lookT>1){const b=c.vf<-2?c.h:c.h;cy+=ang(b-cy)*(1-exp(-(1.2+abs(c.vf)*.12)*dt));cp=lerp(cp,.24,1-exp(-1.5*dt))}
+  const big1=c&&(c.t=='bus'||c.rot),D1=c?(c.rot?17:big1?13:6.8+abs(c.vf)*.07):4.4,Hh=c?(big1?3.2:1.5):1.62+P.y,sx=c?0:-.55*cos(cy),sz=c?0:.55*sin(cy);
+  const tx=P.x+sx,tz=P.z+sz,ty=P.gy+Hh,cpv=cos(cp),dx=-sin(cy)*cpv,dy=sin(cp),dz=-cos(cy)*cpv;let d=D1;for(let s=.6;s<=D1;s+=.35)if(solid(tx+dx*s,tz+dz*s,ty+dy*s)){d=max(.7,s-.4);break}
+  camD=d<camD?d:lerp(camD,d,1-exp(-4*dt));shake=max(0,shake-dt*2.2);const q=()=>(Math.random()-.5)*shake*.5;
+  cam.position.set(tx+dx*camD+q(),max(hgt(tx+dx*camD,tz+dz*camD)+.45,ty+dy*camD+q()),tz+dz*camD);cam.lookAt(tx,ty+.15,tz);cam.fov=lerp(cam.fov,62+(c?min(16,abs(c.vf)*.42):0),1-exp(-4*dt));cam.updateProjectionMatrix();sky.position.copy(cam.position)}
+
