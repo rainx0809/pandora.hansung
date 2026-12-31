@@ -11,7 +11,12 @@ cvs.addEventListener('pointerdown',e=>{if(cine){if(!cine.live)skip();return}if(!
 addEventListener('pointermove',e=>{if(document.pointerLockElement){look(e.movementX,e.movementY);return}if(drag&&drag.id==e.pointerId){const k=e.pointerType=='touch'?2.2:1;look((e.clientX-drag.x)*k,(e.clientY-drag.y)*k);drag.x=e.clientX;drag.y=e.clientY}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(drag&&drag.id==e.pointerId)drag=null});
 document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&started&&!paused&&document.hasFocus())lookT=0});
-if(touch){document.body.classList.add('touch');const j=$('joy'),n=j.firstElementChild;let id=null;const mv=e=>{const r=j.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/52,y=(e.clientY-r.top-r.height/2)/52;const l=hypot(x,y);if(l>1){x/=l;y/=l}joy.x=abs(x)<.12?0:x;joy.y=abs(y)<.12?0:-y;n.style.transform=`translate(${x*40}px,${y*40}px)`};
+if(touch){document.body.classList.add('touch');
+  // 화면에 뜬 안내 글자도 버튼처럼 눌린다
+  $('hint').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();key('KeyE')});
+  // 옆에 있는 차를 톡 눌러도 탄다
+  let tp=null;cvs.addEventListener('pointerdown',e=>{tp=[e.clientX,e.clientY,performance.now()]});cvs.addEventListener('pointerup',e=>{const q=tp;tp=null;if(!q||!started||paused||cutQ||cine||mg||fon||shotM||P.car||P.fly||P.down>0||performance.now()-q[2]>350||hypot(e.clientX-q[0],e.clientY-q[1])>14)return;const c=nearCar();if(!c)return;const v=new T.Vector3(c.x,(c.y||0)+.8,c.z).project(cam);if(v.z<1&&hypot((v.x*.5+.5)*innerWidth-e.clientX,(.5-v.y*.5)*innerHeight-e.clientY)<min(innerWidth,innerHeight)*.42)enter(c)});
+ const j=$('joy'),n=j.firstElementChild;let id=null;const mv=e=>{const r=j.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/52,y=(e.clientY-r.top-r.height/2)/52;const l=hypot(x,y);if(l>1){x/=l;y/=l}joy.x=abs(x)<.12?0:x;joy.y=abs(y)<.12?0:-y;n.style.transform=`translate(${x*40}px,${y*40}px)`};
   j.addEventListener('pointerdown',e=>{id=e.pointerId;j.setPointerCapture(id);mv(e)});j.addEventListener('pointermove',e=>{if(e.pointerId==id)mv(e)});for(const q of['pointerup','pointercancel'])j.addEventListener(q,()=>{id=null;joy.x=joy.y=0;n.style.transform=''});
   document.querySelectorAll('#touch [data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();if(k=='ShiftLeft'){joy.run=!joy.run;b.classList.toggle('m',joy.run);return}K[k]=true;key(k)});for(const q of['pointerup','pointercancel','pointerleave'])b.addEventListener(q,()=>{if(k!='ShiftLeft')K[k]=false})})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!cutQ&&!mg&&!cine)pause(true)});

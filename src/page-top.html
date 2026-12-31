@@ -171,6 +171,7 @@ body.film #hud:not(.dim) #big,body.film #hud:not(.dim) #say{opacity:1}
 #touch button:active{background:#ffffff59}
 #touch button.m{background:#fff;color:var(--ink)}
 #touch .big{width:78px;height:78px;font-size:16px}
+#touch #actb.go{background:var(--amber);color:var(--ink);box-shadow:0 0 0 5px #ffc25755}body.touch #hint{pointer-events:auto;touch-action:none;cursor:pointer;z-index:7;padding:14px 22px;background:var(--amber);color:var(--ink);font-weight:700;text-shadow:none}
 #tt,#tr,#tb{position:absolute;right:16px;display:flex;gap:10px;justify-content:flex-end;align-items:end}
 #tt{top:92px;gap:7px;flex-wrap:wrap;max-width:240px}#touch #tt button{width:auto;height:38px;border-radius:19px;padding:0 14px}
 #tb{bottom:22px}#tr{bottom:112px}
@@ -187,7 +188,7 @@ body.touch #say{bottom:auto;top:66%;font-size:16px}
   <div id="joy"><i></i></div>
   <div id="tt"><button class="d" data-k="KeyC">시네마</button><button class="d" data-k="KeyT">콜</button><button class="d" data-k="KeyR">라디오</button><button data-k="KeyG">무기</button><button data-k="KeyP">휴대폰</button><button id="tp" data-k="Escape">메뉴</button></div>
   <div id="tr"><button class="d" data-k="KeyE">내리기</button><button class="d" data-k="Space">드리프트</button><button class="d" data-k="KeyH">경적</button><button data-k="KeyF">공격</button><button class="f" data-k="ShiftLeft" id="run">달리기</button></div>
-  <div id="tb"><button class="f big" data-k="Space">점프</button><button class="f big m" data-k="KeyE">행동</button><button class="d big" data-k="KeyS">브레이크</button><button class="d big m" data-k="KeyW">가속</button></div>
+  <div id="tb"><button class="f big" data-k="Space">점프</button><button class="f big m" id="actb" data-k="KeyE">행동</button><button class="d big" data-k="KeyS">브레이크</button><button class="d big m" data-k="KeyW">가속</button></div>
 </div>
 
 <style>
