@@ -35,6 +35,8 @@ node build.mjs
 | 고층 빌딩과 고층 아파트 모양 | `src/js/07c-grand.js` |
 | 언덕(`HILL`), 고가도로(길 이름 뒤 `h`), 맵 크기 | `src/js/04-geography.js`, `src/js/01-core.js` |
 | 가까운 건물만 짓기(`later`), 거리별 감추기(`LODR`) | `src/js/03-scene.js` |
+| 서울대 배치 자료(공식 캠퍼스맵을 보고 옮김) | `src/js/03b-snu-map.js` |
+| 서울대, 연세대 캠퍼스 | `src/js/07-campus.js` |
 | 저장 | `src/js/15-save.js` |
 | 버전 번호 | `src/js/01-core.js`의 `VER` |
 | 김포공항 비행기의 운항과 출발 안내판 | `src/js/16e-air.js` |
