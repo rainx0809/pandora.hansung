@@ -29,14 +29,13 @@ node build.mjs
 | 자동차 차체, 문, 실내 | `src/js/07b-models.js` |
 | 오토바이와 스쿠터 모형, 헬멧 | `src/js/08b-bikes.js` |
 | 휴대폰 앱, 메시지, 전화 대사, 뉴스 | `src/js/16c-phone.js` |
-| 연세대학교, 서울대학교 | `src/js/07-campus.js` |
+| 연세대학교, 서울대학교 | `src/js/07-campus.js` (배치 자료는 `03b-snu-map.js`, `03c-yonsei-map.js`) |
 | 한강 다리 | `src/js/05b-bridge.js` |
 | 전철 철교, 한강 배, 탐조등 | `src/js/06b-river.js` |
 | 고층 빌딩과 고층 아파트 모양 | `src/js/07c-grand.js` |
 | 언덕(`HILL`), 고가도로(길 이름 뒤 `h`), 맵 크기 | `src/js/04-geography.js`, `src/js/01-core.js` |
 | 가까운 건물만 짓기(`later`), 거리별 감추기(`LODR`) | `src/js/03-scene.js` |
 | 서울대 배치 자료(공식 캠퍼스맵을 보고 옮김) | `src/js/03b-snu-map.js` |
-| 서울대, 연세대 캠퍼스 | `src/js/07-campus.js` |
 | 저장 | `src/js/15-save.js` |
 | 버전 번호 | `src/js/01-core.js`의 `VER` |
 | 김포공항 비행기의 운항과 출발 안내판 | `src/js/16e-air.js` |
