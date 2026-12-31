@@ -4,9 +4,9 @@
  // 끝에는 언더우드관, 스팀슨관, 아펜젤러관이 ㄷ자로 정원을 둘러싼다. (x: 백양로 가운데에서 동쪽, z: 남쪽)
  // ── 캠퍼스 짓는 틀 ──
  // 건물 외곽선(BD), 바닥 칸(SG), 좌표 바꾸는 함수를 받아 건물과 바닥을 만든다. 특별한 건물(SP에 든 글자)은 자리만 돌려준다
- const campus=o=>{const{UX,UZ,UIX,UIZ,CW,CH,CO,SG,BD,SP,GOAL,IN,x0,x1,z0,z1}=o;
+ const campus=o=>{const{UX,UZ,UIX,UIZ,CW,CH,CO,SG,BD,SP,GOAL,IN,x0,x1,z0,z1,draw:DRW}=o;
  const W0=0xe9e6dd,GB=new Uint8Array(CW*CH);
-  {const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_',V={};[...A].forEach((c,i)=>V[c]=i);let q=0;for(let i=0;i<SG.length;i+=2){const a=V[SG[i]],n=(a&7)<<6|V[SG[i+1]];GB.fill(a>>3,q,q+n);q+=n}}
+  {const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_',V={};[...A].forEach((c,i)=>V[c]=i);let q=0;for(let i=0;i<SG.length;i+=2){const a=V[SG[i]],n=(a&7)<<6|V[SG[i+1]];GB.fill(a>>3,q,q+n);q+=n}if(o.cut)for(let i=0;i<GB.length;i++)if(GB[i]!=6&&o.cut(UX((i%CW+CO)*4+2),UZ((floor(i/CW)+CO)*4+2)))GB[i]=6}
   // 바닥 종류: 0 풀 1 포장 2 벽돌 3 모래 4 물 5 숲 6 캠퍼스 밖
   const gb=(X,Y)=>{const a=floor(X/4)-CO,b=floor(Y/4)-CO;return a<0||b<0||a>=CW||b>=CH?6:GB[a+b*CW]},gw=(x,z)=>gb(UIX(x),UIZ(z));
   for(let x=x0;x<x1;x+=1)for(let z=z0;z<z1;z+=1){const k=gw(x,z),q=gi(x,z);if(k!=6&&occ[q]!=1)occ[q]=k==0||k==5?4:3}
@@ -30,7 +30,7 @@
    if(st=='A'){for(let i=0;i<=m3;i++)B.paint.box(-L/2+i*L/m3,0,.12,.16,h,.3,0xeef1f2);for(let y=3;y<h;y+=3)B.paint.box(0,y,.12,L,.16,.26,0xeef1f2)}
    if(st=='M'){box(0,hb-.3,.2,L+.6,.7,.8,0x6f5f55);if(HI)for(let i=0;i<=m3*2;i++)box(-L/2+i*L/m3/2,hb,.05,.08,h-hb,.14,0x7d6a5f)}
    if(front&&'wcfkbO'.includes(st)&&L>8){for(let i=0;i<3;i++)box(0,-1,1.4+i*.5,min(L-1,9)-i*0,1.3-i*.16+.02,.55,0xb9b3a6)}};
-  let bi=0;const SPB=[];for(const[st,fl,no,nm,f]of BD){const id=bi++;let P=[],cx=0,cz=0,A=0;for(let i=0;i<f.length;i+=2)P.push([UX(f[i]),UZ(f[i+1])]);
+  let bi=0;const SPB=[];for(const[s0,fl,no,nm,f]of BD){const st=s0[0],cu=s0[1]==':'?parseInt(s0.slice(2),16):0,id=bi++;let P=[],cx=0,cz=0,A=0;for(let i=0;i<f.length;i+=2)P.push([UX(f[i]),UZ(f[i+1])]);
    P.forEach((a,i)=>{const b=P[(i+1)%P.length],c=a[0]*b[1]-b[0]*a[1];A+=c;cx+=(a[0]+b[0])*c;cz+=(a[1]+b[1])*c});cx/=3*A;cz/=3*A;if(A<0)P.reverse();P=P.map(p=>[p[0]-cx,p[1]-cz]);
    const S=P.map((a,i)=>{const b=P[(i+1)%P.length],dx=b[0]-a[0],dz=b[1]-a[1],L=hypot(dx,dz);return{a,b,L,nx:dz/L,nz:-dx/L,mx:(a[0]+b[0])/2,mz:(a[1]+b[1])/2}}).filter(s=>s.L>.4);
    for(const s of S)s.ry=atan2(s.nx,s.nz);const big=S.reduce((a,b)=>a.L>b.L?a:b);
@@ -41,7 +41,7 @@
    if(SP.includes(st)){SPB.push([st,cx,cz,big,d,P,no,nm,fl]);continue}
    // 이름표는 처음부터 달아 둔다
    if(nm||no&&!touch&&!o.tag){setP(cx+D.mx,Y,cz+D.mz,D.ry);nm?nameP(o.tag?nm:no+'동 '+nm,4.3,1.35,'#1b2f6b'):no&&nameP(no+'동',3.75,1.35,'#33475c ');XF=null}
-   later(cx,cz,0,Y,()=>{const[mt,cs]=SK[st],hex=cs[id%cs.length],k=col(hex),wh=st=='g'?0xe4e9ea:st=='w'||st=='f'||st=='c'?0xb4afa3:0xcfc8b8,low=st=='a'||st=='A',dorm=(o.DM||[]).includes(no);
+   later(cx,cz,0,Y,()=>{const[mt,cs]=SK[st],hex=cu||cs[id%cs.length],k=col(hex),wh=st=='g'?0xe4e9ea:st=='w'||st=='f'||st=='c'?0xb4afa3:0xcfc8b8,low=st=='a'||st=='A',dorm=(o.DM||[]).includes(no);
     for(const s of S){const{a,b,L}=s,n=[s.nx,0,s.nz];B.flat.poly([[a[0],-7,a[1]],[b[0],-7,b[1]],[b[0],.02,b[1]],[a[0],.02,a[1]]],n,col(0x9f998c));
      const v=[[b[0],hb,b[1]],[a[0],hb,a[1]],[a[0],h,a[1]],[b[0],h,b[1]]],q0=hb/12;if(hb){const m=.84,g=[[b[0]*m,0,b[1]*m],[a[0]*m,0,a[1]*m],[a[0]*m,hb,a[1]*m],[b[0]*m,hb,b[1]*m]],r=max(1,Math.round(L/3))/4;B.glassB.poly(g,n,col(0xb4ccd6),[[0,0],[r,0],[r,hb/12],[0,hb/12]])}if(L<3&&st!='I')B.flat.poly(v,n,k);else{const r=L>=9?Math.round(L/12)||1:Math.round(L/3)/4;B[mt].poly(v,n,k,[[0,q0],[r,q0],[r,h/12],[0,h/12]]);
       if(!touch&&L>=9&&!hb&&st!='O'&&st!='I'&&st!='A')FACE.push({k:mt,x:cx+b[0],z:cz+b[1],tx:-(b[0]-a[0])/L,tz:-(b[1]-a[1])/L,nx:s.nx,nz:s.nz,a:s.ry,y:Y,w:L,h,low:true,shop:0,c:k})}
@@ -61,7 +61,7 @@
     // 칸 경계를 둥글게 이어 붙인다
     for(let b=0;b<CH;b++)for(let a=0;a<CW;a++){const c=G(a,b);let same=true;for(let i=-2;i<3&&same;i++)for(let j=-2;j<3;j++)if(G(a+i,b+j)!=c){same=false;break}
      for(let v=0;v<K;v++)for(let u=0;u<K;u++){let k=c,cu=0;if(!same){w.fill(0);const px=(u+.5)/K-.5,py=(v+.5)/K-.5;for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const d=(i-px)**2+(j-py)**2;w[G(a+i,b+j)]+=exp(-d*.9)}let m=0,m2=0,k2=0;for(let i=0;i<7;i++)if(w[i]>m){m2=m;k2=k;m=w[i];k=i}else if(w[i]>m2){m2=w[i];k2=i}cu=k!=6&&k2!=6&&(m-m2)<.34&&(k==1||k==2)&&(k2==0||k2==5)}
-      const o=((b*K+v)*W+a*K+u)*4;if(k==6){D[o]=88;D[o+1]=112;D[o+2]=54;D[o+3]=0;continue}const n=.9+.2*Math.random(),p=cu?[176,170,158]:PL[k];D[o]=p[0]*n;D[o+1]=p[1]*n;D[o+2]=p[2]*n;D[o+3]=255}}g.putImageData(im,0,0);
+      const o=((b*K+v)*W+a*K+u)*4;if(k==6){D[o]=88;D[o+1]=112;D[o+2]=54;D[o+3]=0;continue}const n=.9+.2*Math.random(),p=cu?[176,170,158]:PL[k];D[o]=p[0]*n;D[o+1]=p[1]*n;D[o+2]=p[2]*n;D[o+3]=255}}g.putImageData(im,0,0);if(DRW){g.scale(K/4,K/4);DRW(g)}
     const t=new T.CanvasTexture(cv);t.encoding=landT.encoding;t.anisotropy=landT.anisotropy;const p=[],uv=[],ix=[],i0=floor((x0-6+MX)/TC),i1=Math.ceil((x1+6+MX)/TC),j0=floor((z0-1+MZ)/TC),j1=min(TH-1,Math.ceil((z1+MZ)/TC)),N=i1-i0+1;
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=i*TC-MX,z=j*TC-MZ;p.push(x,TY[i+j*TW]+.07,z);uv.push((UIX(x)/4-CO)/CW,1-(UIZ(z)/4-CO)/CH)}for(let j=0;j<j1-j0;j++)for(let i=0;i<i1-i0;i++){const q=i+j*N,x=(i+i0+.5)*TC-MX,z=(j+j0+.5)*TC-MZ;let on=0;for(const a of[-4,0,4])for(const b of[-4,0,4])if(gw(x+a,z+b)!=6)on=1;if(on)ix.push(q,q+N,q+1,q+1,q+N,q+N+1)}
     const s=new T.BufferGeometry();s.setAttribute('position',new T.Float32BufferAttribute(p,3));s.setAttribute('uv',new T.Float32BufferAttribute(uv,2));s.setIndex(ix);s.computeVertexNormals();const m=M({map:t,roughness:.95,alphaTest:.5,polygonOffset:true,polygonOffsetFactor:-.5,polygonOffsetUnits:-3});m.onBeforeCompile=h=>{h.uniforms.dtl={value:landT};h.fragmentShader='uniform sampler2D dtl;\n'+h.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>\ndiffuseColor.rgb*=.55+.55*texture2D(dtl,vUv*vec2(${(CW*.225).toFixed(1)},${(CH*.225).toFixed(1)})).g;`)};const o=new T.Mesh(s,m);o.receiveShadow=true;scene.add(o)};

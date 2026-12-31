@@ -132,8 +132,6 @@ const LOC={};{const rel=(a,x,z)=>[a[0]+x,a[1]+z];
 
  street('이태원 거리',126.9948,37.5356,'ITAEWON',['#3b7fe0','#e8402f','#f2c230'],1);
 
- // 국회의사당 앞 잔디와 문
- mark('국회의사당',126.9145,37.5316,46,40,()=>later2.push([XF,'assembly']));
  mark('63빌딩',126.9403,37.5199,34,26,()=>{const g=0xffdf8c,H=200,pf=t=>[lerp(25,20,t*t),lerp(23,12.5,sin(t*PI/2)),.12];for(const s of[-1,0,1]){const w=s?6.6:9.5;loftB('glass',s?H*.94:H,30,t=>{const p=pf(t);return[w*lerp(1,.86,t*t),p[1]*(s?.86:1),.08,0,s*lerp(8.3,7,t*t),0]},g,{r:12})}
   for(let y=1;y<40;y++){const t=y/40,p=pf(t),e=y%6==0;B[e?'neon':'paint'].box(0,y*5,0,9.5*lerp(1,.86,t*t)+.3,e?.4:.2,p[1]+.35,e?0xffd38a:0xc98f2f);if(t<.93)for(const s of[-1,1])B[e?'neon':'paint'].box(s*lerp(8.3,7,t*t),y*5,0,6.6*lerp(1,.86,t*t)+.3,e?.4:.2,p[1]*.86+.35,e?0xffd38a:0xc98f2f)}
   B.paint.box(0,H,0,8.6,2,11,0xb98a3a);B.neon.box(0,H-3,6.5,5,2.6,.3,0xffe9b0);B.flat.box(0,H+2,0,.3,8,.3,0xb9bec2);B.blink.box(0,H+10,0,.6,1,.6,0xff3a2a);B.flat.box(0,-6,0,33,6.4,25,0xa9a49b);B.conc.noF=1;B.conc.box(0,.3,0,30,7,24,0xd6c9a8,0,12);B.conc.noF=0;B.flat.box(0,7.3,0,31,.6,25,0xc9b98f);for(let i=0;i<9;i++)B.flat.box(-14+i*3.5,.3,12.2,.5,7.2,.5,0xe9dfc4);for(let i=0;i<4;i++)B.sf.wall(-10.5+i*7,.4,12.12,6,4,0,0xffffff,sUV([0,5][i%2]));B.flat.box(0,4.6,14,14,.4,4.4,0xe9dfc4);B.glow.flat(0,.3,15,34,14,0xffd9a0);addCol(0,0,30,25,9);addCol(0,0,24,20,H);door('cafe',0,13.6)});
@@ -173,9 +171,8 @@ const LOC={};{const rel=(a,x,z)=>[a[0]+x,a[1]+z];
  // 청와대, 창덕궁
  mark('청와대',126.9749,37.5862,48,30,()=>later2.push([XF,'bluehouse']));
  mark('창덕궁',126.9912,37.5786,44,40,()=>{B.walk.flat(0,.13,0,43,39,0xcfc2a4);for(const s of[-1,1]){wallK(s*21.5,0,.9,39);wallK(s*14.4,19.4,14.2,.9)}wallK(0,-19.4,43,.9);const X=XF;setP(X.x-7*X.s,X.y,X.z-7*X.c,atan2(X.s,X.c));hall(20,11,1,'仁政殿');XF=X;setP(X.x+19.4*X.s,X.y,X.z+19.4*X.c,atan2(X.s,X.c));bayK(.1,12,3.4,3.4,{f:-1,b:-1,nx:5,nz:1,br:.7});roofK(4.35,15.4,7,2.4,0x8f979d);plaque('敦化門',3.3,2.3,1.1);chunk(X.x,X.z);XF=X});
- // 전쟁기념관, 국립중앙박물관
+ // 전쟁기념관
  mark('전쟁기념관',126.9775,37.5372,54,32,()=>later2.push([XF,'warmem']));
- mark('국립중앙박물관',126.9804,37.5240,78,34,()=>{const c=0xa8a092;for(const s of[-1,1]){box(s*23,0,-6,30,15,13,c);for(let k=0;k<5;k++)box(s*23,2.6+k*2.6,-6,30.1,.12,13.1,0x7f786b);addCol(s*23,-6,30,13,16)}box(0,15,-6,77,1.6,15,0x958d7e);B.glass.box(0,0,-10,16,15,4,0xaecbdc,0,8);addCol(0,-10,16,4,15);B.walk.flat(0,.14,-4,16,8,0xa8a398);box(0,-.5,9,46,.72,11,0xb9b2a6);B.paint.flat(0,.26,9,44.6,9.6,0x2f6f86);for(let i=0;i<8;i++)B.neon.box(-21+i*6,.28,14,.3,.3,.3,0xffe6b8);const X=XF;setP(X.x-23*X.c+.7*X.s,X.y,X.z+23*X.s+.7*X.c,atan2(X.s,X.c));nameP('국립중앙박물관',9,.1);XF=X});
  // 세빛섬: 한강 위에 뜬 유리 섬
  {const[x0,z0]=LL(126.9947,37.5116);let b=null;for(let r=0;r<70&&!b;r+=6)for(let a=0;a<6.28;a+=.5){const x=x0+cos(a)*r,z=z0+sin(a)*r;if([[0,0],[22,0],[-22,0],[0,18],[0,-18]].every(([p,q])=>hgt(x+p,z+q)<WL-.8&&E.every(e=>!e.br||nearRoad(x+p,z+q).d>16))){b=[x,z];break}}
   if(b){base(b[0],b[1],0,()=>{const g=new T.SphereGeometry(1,24,10,0,6.2832,0,1.571);for(const[x,z,r,h,c]of[[-11,-2,9,8,0x9ed0e6],[8,-7,7.5,7,0xb9d3f0],[7,9,6.5,5.5,0xa8e0dc]]){cyl(r+1.6,r+1.2,1.6,x,-1.2,z,0xdfe4e6);B.glassB.geo(g,x,.4,z,c,r,h,r*.92);B.neon.geo(new T.TorusGeometry(1,.02,5,40).rotateX(PI/2),x,.6,z,[0x59c8ff,0xff7ac0,0x9affc0][floor(abs(x))%3],r+1.4,3,r+1.4);addCol(x,z,r*1.8,r*1.8,h)}box(-1,-.6,-5,13,.5,2,0xcfd3d4);box(8,-.6,1,2,.5,9,0xcfd3d4)},WL);LMK.push(['세빛섬',...b])}else console.warn('자리 없음 세빛섬')}

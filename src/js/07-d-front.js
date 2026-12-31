@@ -32,6 +32,9 @@ const FST={},side=(p,t,c,x=0,y=0,z=0,m='flat')=>B[m].prism(p,t,c,0,x,y,z,PI/2);`
 마로니에공원|r|0|MARRONNIER PARK
 서대문형무소|g|s|SEODAEMUN PRISON HISTORY HALL|서대문형무소역사관
 한양대학교|r|s|HANYANG UNIVERSITY
+경희대학교|r|0|KYUNG HEE UNIVERSITY
+서강대학교|r|s|SOGANG UNIVERSITY
+명지대학교|r|s|MYONGJI UNIVERSITY|명지대학교 인문캠퍼스
 건국대학교|r|s|KONKUK UNIVERSITY
 건대 파란 컨테이너몰|p|0|COMMON GROUND
 성수 붉은벽돌거리|r|0|SEONGSU BRICK STREET
