@@ -1,23 +1,37 @@
 /* ───────── 사람 ───────── */
-const TOR=new T.CylinderGeometry(.92,1,1,10);
 const LOOKS=[{s:0xf4f1ea,p:0x23324f,h:0x1d1714,tie:1},{s:0xe95a9b,p:0x7a4a9a,h:0x4a3a34,perm:1},{s:0x2f9e8a,p:0x2c2c30,h:0x2a2320,cap:0xf2541b},{s:0xf0b429,p:0x3d4a68,h:0x15110f,long:1},{s:0x3b4f8c,p:0x8a8f98,h:0x191412,long:1},{s:0xe5e1d8,p:0x6f5a48,h:0x77706a},{s:0xb8402f,p:0x25282c,h:0x15110f},{s:0x7fae5a,p:0x54463a,h:0x3a2c24,perm:1},{s:0x202327,p:0x202327,h:0x0f0d0c,long:1},{s:0x8f7ad1,p:0xe0dccf,h:0x4b2f20,long:1}];
 const L_ME={s:0x33363d,p:0x23262c,h:0x2a1c14,vest:0xe8702a},L_THUG={s:0x3a2a55,p:0x141416,h:0x0b0a0a,tie:2,big:1},L_COP={s:0x4a76c9,p:0x1c2740,h:0x15110f,cap:0x1c2740,vest:0xd8e23a};
 const pg=new Map();
-function personGeo(o){if(pg.has(o))return pg.get(o);const sk=0xeebf98,b=new Batch(),w=o.big?1.25:1;
-  b.geo(TOR,0,1.1,0,o.vest||o.s,.235*w,.5,.145*w);b.geo(SPH,0,1.38,0,o.s,.25*w,.11,.145*w);b.geo(CYL,0,1.47,0,sk,.06,.12,.06);b.geo(SPH,0,1.64,0,sk,.125,.155,.135);
-  b.geo(SPH,0,1.7,-.025,o.h,.137,.125,.14);if(o.long)b.geo(SPH,0,1.54,-.07,o.h,.14,.22,.09);if(o.perm)for(let i=0;i<7;i++)b.geo(SPH,cos(i*.9)*.1,1.74,sin(i*.9)*.1-.03,o.h,.075,.07,.075);
-  if(o.cap){b.geo(CYL,0,1.77,-.01,o.cap,.145,.09,.15);b.box(0,1.735,.16,.2,.025,.14,0x181818)}
-  b.box(-.045,1.655,.125,.025,.03,.02,0x16130f);b.box(.045,1.655,.125,.025,.03,.02,0x16130f);
-  if(o.beard)b.geo(SPH,0,1.575,.03,o.beard,.105,.075,.115);if(o.glasses){for(const q of[-1,1])b.box(q*.05,1.64,.135,.075,.05,.02,0x15171a);b.box(0,1.66,.14,.04,.012,.02,0x15171a)}if(o.headset){b.geo(new T.TorusGeometry(.155,.02,6,16,PI),0,1.67,-.01,0x222428);for(const q of[-1,1])b.box(q*.15,1.6,-.03,.05,.1,.09,0xe23a5a)}
-  if(o.tie)b.box(0,1.12,.14*w,.06,.32,.02,o.tie>1?0xe0b040:0xb3261b);
-  b.geo(CYL,0,.88,0,o.p,.2*w,.14,.14*w);
-  const a=new Batch();a.geo(CYL,0,-.14,0,o.s,.062*w,.3,.062*w);a.geo(CYL,0,-.4,0,o.glove?o.s:sk,.048,.26,.048);a.geo(SPH,0,-.56,0,o.glove?0xffffff:sk,.062,.07,.062);
-  const l=new Batch();l.geo(CYL,0,-.21,0,o.p,.088*w,.44,.088*w);l.geo(CYL,0,-.6,0,o.p,.07,.4,.07);l.box(0,-.86,.05,.12,.09,.27,o.glove?0x2255bb:0x2a2522);
-  const r=[b.build(),a.build(),l.build()];pg.set(o,r);return r}
-function mkBody(look){const[b,a,l]=personGeo(look),g=new T.Group(),i=new T.Group(),m=x=>{const q=new T.Mesh(x,MAT.flat);q.castShadow=true;return q},o={g,i,b:m(b),aL:m(a),aR:m(a),lL:m(l),lR:m(l),ph:Math.random()*6};const w=look.big?1.25:1;
-  o.aL.position.set(.29*w,1.38,0);o.aR.position.set(-.29*w,1.38,0);o.lL.position.set(.1*w,.86,0);o.lR.position.set(-.1*w,.86,0);i.add(o.b,o.aL,o.aR,o.lL,o.lR);g.add(i);scene.add(g);return o}
-function pose(b,sp,dt,act=0,down=0){b.ph+=sp*dt*(sp>4?1.75:2.4);const k=min(1,sp/2)*(sp>4?.95:.55),s=sin(b.ph)*k;b.lL.rotation.x=s;b.lR.rotation.x=-s;b.aL.rotation.x=-s*.9;b.aR.rotation.x=act>0?-1.6*sin(min(1,act*3.4)*PI/2)-.2:s*.9;b.aL.rotation.z=.08;b.aR.rotation.z=-.08;b.i.position.y=abs(cos(b.ph))*k*.07+down*.16;b.i.rotation.x=lerp(sp>4?.13:0,-PI/2,down)}
-function sitPose(b){b.lL.rotation.x=b.lR.rotation.x=-1.25;b.aL.rotation.x=b.aR.rotation.x=-1;b.i.rotation.x=.06;b.i.position.y=0}
+// 타원 단면을 쌓아 부드러운 곡면을 만든다. 고리: [y, 반폭, 반두께, 앞뒤 치우침]
+function tube(b,rings,hex,n=HQ?16:8,sub=HQ?2:1,ox=0,oz=0){const R=[];for(let i=0;i<rings.length-1;i++)for(let k=0;k<sub;k++){const t=k/sub,g=j=>rings[clamp(j,0,rings.length-1)],q=c=>{const a=g(i-1)[c]||0,e=g(i)[c]||0,f=g(i+1)[c]||0,h=g(i+2)[c]||0;return .5*(2*e+(f-a)*t+(2*a-5*e+4*f-h)*t*t+(3*e-a-3*f+h)*t*t*t)};R.push([0,1,2,3].map(q))}const z=rings[rings.length-1];R.push([z[0],z[1],z[2],z[3]||0]);
+  const g=new T.BufferGeometry(),p=[],ix=[];for(const[y,a,c,o]of R)for(let j=0;j<=n;j++){const t=j/n*6.2832;p.push(cos(t)*max(a,.001),y,sin(t)*max(c,.001)+o)}const up=R[R.length-1][0]>R[0][0];for(let i=0;i<R.length-1;i++)for(let j=0;j<n;j++){const q=i*(n+1)+j,m=q+n+1;up?ix.push(q,m,q+1,q+1,m,m+1):ix.push(q,q+1,m,q+1,m+1,m)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();b.geo(g,ox,0,oz,hex)}
+const SPB=HQ?new T.SphereGeometry(1,20,15):SPH;
+function headGeo(){const g=SPB.clone(),p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y<0){const k=1-.3*(-y)**1.6;x*=k;z=z*(1-.12*-y)+.12*-y}if(z>.55&&abs(y)<.5)z*=.965;p.setXYZ(i,x,y,z)}g.computeVertexNormals();return g}const HEAD=headGeo(),HAIR=new T.SphereGeometry(1,HQ?22:10,HQ?12:7,0,6.2832,0,1.75);
+function personGeo(o){if(pg.has(o))return pg.get(o);const sk=0xe8b68e,b=new Batch(),w=o.big?1.2:1,W=r=>r.map(q=>[q[0],q[1]*w,q[2]*w,q[3]||0]),sl=o.vest?o.s:o.s,dk=0x17161a;
+  // 몸통: 골반, 허리, 가슴, 어깨
+  tube(b,W([[.79,.05,.05],[.81,.15,.112],[.88,.168,.12],[.96,.158,.112]]),o.p);tube(b,W([[.93,.164,.118],[1.0,.15,.112],[1.1,.157,.118],[1.22,.178,.128,.006],[1.32,.19,.122],[1.385,.176,.104],[1.43,.115,.082],[1.455,.07,.066]]),o.s);
+  if(o.vest){tube(b,W([[.935,.172,.128],[1.0,.162,.125],[1.1,.17,.131],[1.22,.187,.14,.006],[1.31,.178,.134],[1.375,.135,.112],[1.41,.1,.09]]),o.vest);b.box(0,.95,.128*w,.012,.44,.012,0xcfd3d6);for(const q of[-1,1])b.box(q*.085*w,1.0,.127*w,.075,.075,.014,o.vest)}else{for(let i=0;i<4;i++)b.geo(SPH,0,1.03+i*.09,[.115,.121,.128,.132][i]*w,0xe8e4dc,.007,.007,.004)}
+  tube(b,[[1.41,.058,.056],[1.5,.05,.052,.004],[1.56,.052,.055,.008]],sk);b.box(0,.915,0,.325*w,.03,.235*w,dk);b.box(0,.912,.118*w,.045,.036,.012,0xb9bdc0);
+  // 얼굴
+  b.geo(HEAD,0,1.652,.004,sk,.102,.138,.118);b.geo(SPH,0,1.635,.124,sk,.013,.022,.016);b.geo(SPH,0,1.622,.13,sk,.017,.011,.012);for(const q of[-1,1]){b.geo(SPH,q*.101,1.648,-.002,sk,.012,.028,.018);b.geo(SPH,q*.038,1.668,.103,0xf4f1ec,.0165,.0095,.011);b.geo(SPH,q*.038,1.668,.1125,0x2a1a12,.0075,.0078,.0045);b.box(q*.038,1.688,.112,.038,.007,.008,o.h,q*.12)}b.box(0,1.585,.113,.042,.006,.008,0x9c4f45);b.box(0,1.577,.112,.032,.008,.008,0xc98070);
+  b.geo(HAIR,0,1.672,-.012,o.h,.113,.136,.126);if(!o.cap)for(let i=0;i<7;i++)b.geo(SPH,(i-3)*.028,1.762-abs(i-3)*.007,.082-abs(i-3)*.006,o.h,.026,.03,.034);
+  if(o.long)tube(b,[[1.76,.1,.08,-.03],[1.66,.116,.092,-.045],[1.55,.112,.07,-.062],[1.44,.095,.05,-.075],[1.38,.05,.03,-.08]],o.h);if(o.perm)for(let i=0;i<22;i++){const a=i*2.4,q=.25+i/22*.75;b.geo(SPH,cos(a)*.1*q,1.775-q*q*.07,sin(a)*.1*q-.018,o.h,.042,.04,.042)}
+  if(o.cap){b.geo(HAIR,0,1.7,-.008,o.cap,.122,.118,.134);tube(b,[[1.7,.124,.136,-.006],[1.722,.123,.135,-.006]],o.cap);b.geo(SPB,0,1.703,.13,dk,.085,.009,.07)}
+  if(o.beard){b.geo(SPB,0,1.575,.03,o.beard,.088,.052,.095);b.geo(SPB,0,1.602,.108,o.beard,.036,.01,.016);b.box(0,1.586,.124,.036,.007,.006,0x9c4f45)}
+  if(o.glasses){const g=new T.TorusGeometry(.021,.0032,6,18);for(const q of[-1,1]){b.geo(g,q*.039,1.666,.122,0x15171a,1,.86,1);b.box(q*.092,1.67,.06,.004,.006,.12,0x15171a)}b.box(0,1.669,.124,.024,.004,.004,0x15171a)}
+  if(o.headset){b.geo(new T.TorusGeometry(.128,.013,8,24,PI),0,1.685,-.008,0x222428);for(const q of[-1,1])b.geo(new T.CylinderGeometry(.036,.036,.03,16).rotateZ(PI/2),q*.121,1.65,-.004,0xe23a5a)}
+  if(o.tie){const c=o.tie>1?0xe0b040:0xb3261b;b.box(0,1.375,.105*w,.034,.036,.022,c);b.poly([[-.014,1.39,.112*w],[.014,1.39,.112*w],[.027,1.22,.147*w],[-.027,1.22,.147*w]],[0,.2,1],col(c));b.poly([[-.027,1.22,.147*w],[.027,1.22,.147*w],[.03,1.06,.134*w],[0,1.02,.13*w],[-.03,1.06,.134*w]],[0,-.1,1],col(c))}
+  // 팔: 위팔, 아래팔과 손 / 다리: 넓적다리, 종아리와 신발
+  const a=new Batch(),e=new Batch(),l=new Batch(),k=new Batch();a.geo(SPB,0,-.01,0,o.s,.066*w,.066,.064*w);tube(a,W([[.03,.045,.045],[-.05,.061,.06],[-.15,.056,.056],[-.25,.046,.048],[-.3,.045,.046]]),o.s);
+  tube(e,W([[.03,.04,.04],[-.02,.046,.047],[-.1,.044,.045],[-.2,.035,.036],[-.235,.036,.037]]),o.s);tube(e,[[-.225,.024,.026],[-.26,.022,.027],[-.3,.02,.038],[-.34,.018,.036],[-.375,.013,.022]],o.glove?0xffffff:sk);tube(e,[[-.27,.012,.012,.03],[-.31,.011,.012,.05],[-.335,.007,.008,.056]],o.glove?0xffffff:sk,8);
+  tube(l,W([[.05,.07,.075],[-.03,.088,.092],[-.15,.082,.088],[-.3,.066,.07],[-.4,.057,.061],[-.45,.05,.054]]),o.p);tube(k,W([[.04,.05,.054],[-.02,.056,.06],[-.12,.056,.063,-.008],[-.26,.045,.05],[-.38,.05,.056],[-.4,.05,.056]]),o.p);
+  const sh=o.glove?0x2255bb:0x26211e;k.geo(SPB,0,-.402,.045,sh,.046,.042,.115);k.geo(SPB,0,-.385,-.015,sh,.043,.05,.055);k.box(0,-.436,.035,.088,.02,.245,o.vest?0xe9e6df:0x0e0d0c);
+  const r=[b,a,e,l,k].map(q=>q.build());for(const g of r){const p=g.attributes.position,u=g.attributes.uv;const head=g===r[0];for(let i=0;i<p.count;i++)if(!head||p.getY(i)<1.42)u.setXY(i,p.getX(i)+p.getZ(i),p.getY(i))}pg.set(o,r);return r}
+function mkBody(look,own){const G=personGeo(look),g=new T.Group(),i=new T.Group(),li=[],m=q=>{let n;if(own){n=new T.Mesh(G[q],own==1?OWN.cloth:CM_.cloth);n.castShadow=n.receiveShadow=true}else{n=new T.Object3D();li.push([n,G[q]])}return n},o={g,i,li,b:m(0),aL:m(1),aR:m(1),eL:m(2),eR:m(2),lL:m(3),lR:m(3),kL:m(4),kR:m(4),ph:Math.random()*6},w=look.big?1.2:1;
+  o.aL.position.set(.222*w,1.345,0);o.aR.position.set(-.222*w,1.345,0);o.lL.position.set(.088*w,.86,0);o.lR.position.set(-.088*w,.86,0);for(const e of[o.eL,o.eR])e.position.y=-.29;for(const k of[o.kL,o.kR])k.position.y=-.41;o.aL.add(o.eL);o.aR.add(o.eR);o.lL.add(o.kL);o.lR.add(o.kR);i.add(o.b,o.aL,o.aR,o.lL,o.lR);g.add(i);scene.add(g);return o}
+// 걷기와 달리기: 무릎과 팔꿈치가 굽는다
+function pose(b,sp,dt,act=0,down=0){b.ph+=sp*dt*(sp>4?1.55:2.2);const run=sp>4,k=min(1,sp/2)*(run?.85:.48),s=sin(b.ph),c=cos(b.ph),kn=min(1,sp/1.5)*(run?1.35:.75);b.lL.rotation.x=-s*k-(run?.12:0);b.lR.rotation.x=s*k-(run?.12:0);b.kL.rotation.x=max(0,c)*kn+.04;b.kR.rotation.x=max(0,-c)*kn+.04;b.aL.rotation.x=s*k*.9;b.aL.rotation.z=.07;b.aR.rotation.z=-.07;const el=run?-1.35:-.22-.2*k;b.eL.rotation.x=el-max(0,-s)*k*.4;if(act>0){const q=sin(min(1,act*3.4)*PI/2);b.aR.rotation.x=-1.5*q-.05;b.eR.rotation.x=-.12}else{b.aR.rotation.x=-s*k*.9;b.eR.rotation.x=el-max(0,s)*k*.4}b.i.position.y=(abs(s)*-.035*k+.012)*(1-down)+down*.13;b.i.rotation.x=lerp(run?.15:.02,-PI/2,down);b.b.rotation.y=s*k*.12}
+function sitPose(b){b.lL.rotation.x=b.lR.rotation.x=-1.32;b.kL.rotation.x=b.kR.rotation.x=1.25;b.aL.rotation.x=b.aR.rotation.x=-.95;b.eL.rotation.x=b.eR.rotation.x=-.45;b.i.rotation.x=.1;b.i.position.y=0;b.b.rotation.y=0}
 const peds=[];
 function mkPed(role,x,z,look){const o={role,x,z,h:0,b:mkBody(look),v:0,hp:role=='thug'?3:role=='cop'?4:1,st:'walk',t:0,down:0,vx:0,vz:0,y:0,sp:1.2+Math.random()*.7,cw:Math.random()<.5?1:-1,act:0};peds.push(o);return o}
 function rmPed(p){scene.remove(p.b.g);const i=peds.indexOf(p);if(i>=0)peds.splice(i,1)}
@@ -36,5 +50,5 @@ function pedStep(p,dt){let tx=0,tz=0,sp=0;const px=P.x,pz=P.z,d=hypot(px-p.x,pz-
     if(p.role!='ally')for(const c of cars){const cx=c.x-p.x,cz=c.z-p.z;if(c.y>hgt(p.x,p.z)+2.5)continue;if(abs(cx)>c.s.L||abs(cz)>c.s.L)continue;for(const o of c.off){const dx=p.x-c.x-sin(c.h)*o,dz=p.z-c.z-cos(c.h)*o,q=hypot(dx,dz)||.01;if(q<c.r+.32){p.x+=dx/q*(c.r+.32-q);p.z+=dz/q*(c.r+.32-q);const v=(c.vx*dx+c.vz*dz)/q;if(v>4.5){knock(p,c.vx*.8+dx/q*2,c.vz*.8+dz/q*2,v);if(c===P.car){if(p.role=='thug')p.hp-=3;addHeat(p.role=='cop'?1:p.role=='thug'?0:.6)}}break}}}
   }
   p.x=clamp(p.x,-MX+9,MX-9);p.z=clamp(p.z,-MZ+9,MZ-9);p.act=max(0,p.act-dt);p.v=sp;
-  const vis=!p.hide&&d<(touch?75:115);p.b.g.visible=vis;if(vis){p.b.g.position.set(p.x,p.y+foot(p.x,p.z),p.z);p.b.g.rotation.y=p.h;pose(p.b,sp,dt,p.act,p.down);if(p.st=='down'){const f=min(1,p.y*2+abs(p.tw||0)*.12),t=clockT*9;p.b.i.rotation.z=p.tr||0;p.b.aL.rotation.x=-1.2+sin(t)*f;p.b.aR.rotation.x=.6+cos(t*1.1)*f;p.b.lL.rotation.x=.35+sin(t*.9)*f*.7;p.b.lR.rotation.x=-.25+cos(t)*f*.7}else p.b.i.rotation.z=0}}
+  const vis=!p.hide&&d<(touch?75:115);p.b.g.visible=vis;if(vis){p.b.g.position.set(p.x,p.y+foot(p.x,p.z),p.z);p.b.g.rotation.y=p.h;pose(p.b,sp,dt,p.act,p.down);if(p.st=='down'){const f=min(1,p.y*2+abs(p.tw||0)*.12),t=clockT*9;p.b.i.rotation.z=p.tr||0;p.b.aL.rotation.x=-1.2+sin(t)*f;p.b.aR.rotation.x=.6+cos(t*1.1)*f;p.b.lL.rotation.x=.35+sin(t*.9)*f*.7;p.b.lR.rotation.x=-.25+cos(t)*f*.7;p.b.kL.rotation.x=.4+f*.5;p.b.kR.rotation.x=.25;p.b.eL.rotation.x=-.5;p.b.eR.rotation.x=-.3}else p.b.i.rotation.z=0}}
 

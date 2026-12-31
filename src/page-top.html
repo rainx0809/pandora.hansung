@@ -67,7 +67,7 @@ kbd{font:700 13px 'Noto Sans KR',sans-serif;background:#7d150d;border-radius:4px
 #say{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));text-align:center;font:700 18px/1.5 'Noto Sans KR',sans-serif;text-shadow:0 0 6px #000,0 2px 4px #000}
 #say b{color:var(--led);margin-right:8px}
 #big{position:absolute;top:32%;left:0;right:0;text-align:center;background:var(--red);padding:12px 16px;transform:skewY(-2deg)}
-#big b{display:block;font:400 clamp(40px,8vw,76px)/1.1 'Black Han Sans',sans-serif}
+#big b{display:block;word-break:keep-all;font:400 clamp(40px,8vw,76px)/1.1 'Black Han Sans',sans-serif}
 #big span{font-size:21px}
 #flash{position:absolute;inset:0;background:#c3170c;opacity:0}
 .bub{position:absolute;left:0;top:0;background:#fff;color:#16130f;border-radius:10px;padding:3px 10px;font-size:16px;white-space:nowrap}
@@ -132,7 +132,7 @@ body.touch #spd{bottom:auto;top:112px;right:16px}body.touch #spd b{font-size:34p
 <div id="pause" hidden><div class="in">
   <canvas id="full" width="1400" height="1073"></canvas>
   <div><h2>노선도</h2><p id="pinfo"></p><p id="ptok"></p><div id="chs"></div><div class="keys" id="keys2"></div>
-  <div class="go"><button id="resume">계속하기</button><button id="snd" class="b">소리 끄기</button></div></div>
+  <div class="go"><button id="resume">계속하기</button><button id="snd" class="b">소리 끄기</button><button id="gq" class="b">그래픽: 높음</button><button id="gm" class="b">모션 블러: 켬</button></div></div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

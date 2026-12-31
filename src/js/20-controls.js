@@ -16,5 +16,6 @@ if(touch){document.body.classList.add('touch');const j=$('joy'),n=j.firstElement
 function pause(v){if(cutQ||mg||!$('cr').hidden)return;paused=v;if(v)chapters();$('pause').hidden=!v;$('touch').hidden=!touch||v;if(v){if(document.pointerLockElement)document.exitPointerLock();drawMap(fullG,1400,1,true);$('pinfo').textContent=S.debt?`남은 빚 ${won(S.debt)}`:'빚 청산 완료';$('ptok').textContent=`이야기 ${min(S.mi,MIS.length)}/${MIS.length} · 결말 ${Object.keys(S.end||{}).length}/3 · 숨은 금화 ${S.tok.length}/20`;$('resume').focus();engineSnd();music()}else last=performance.now()}
 function chapters(){const e=$('chs');e.textContent='';MIS.forEach((m,i)=>{const b=document.createElement('button');b.textContent=i<=(S.max||0)?m.n:'???';b.disabled=i>(S.max||0);if(i==S.mi)b.className='on';b.onclick=()=>{pause(false);if(P.car)leave(true);[P.x,P.z]=m.at.p;P.gy=hgt(P.x,P.z);if(i>3)S.gun=1;startM(i)};e.append(b)})}
 $('resume').onclick=()=>pause(false);$('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'소리 켜기':'소리 끄기'};
+$('gq').onclick=()=>setGfx({q:(gfx.q+2)%3});$('gm').onclick=()=>setGfx({mb:!gfx.mb});if(!HQ)$('gm').hidden=$('gq').hidden=true;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!cutQ&&!mg)pause(true)});
 

@@ -1,6 +1,6 @@
 /* ───────── 주인공 ───────── */
 const START=rd('ssa','nhn',.24,1).p;
-const P={x:START[0],z:START[1],y:0,vy:0,h:0,hp:100,car:null,mag:12,wpn:0,b:mkBody(L_ME),act:0,down:0,gy:hgt(...START),money:30000,cd:0,sp:0};
+const P={x:START[0],z:START[1],y:0,vy:0,h:0,hp:100,car:null,mag:12,wpn:0,b:mkBody(L_ME,1),act:0,down:0,gy:hgt(...START),money:30000,cd:0,sp:0};
 const near=o=>hypot(o.x-P.x,o.z-P.z);
 let shake=0,flash=0,cy=0,cp=.28,camD=5,lookT=9,clockT=0,tod=17.9,night=0,started=false,paused=true,mute=false;
 const K={},joy={x:0,y:0};
