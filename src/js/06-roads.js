@@ -3,7 +3,7 @@ XF=null;const wuv=(p,k)=>p.map(q=>[q[0]/k,q[2]/k]);
 function strip(e,s0,s1,o0,o1,dy,mat,hex,k=8,step=3){const n=max(1,Math.ceil((s1-s0)/step)),c=col(hex);let pr=null;for(let i=0;i<=n;i++){const s=lerp(s0,s1,i/n),p=at(e,s),y=roadY(e,s)+dy,a=[p.x-p.tz*o0,y,p.z+p.tx*o0],b=[p.x-p.tz*o1,y,p.z+p.tx*o1];if(pr){const v=[pr[0],pr[1],b,a];chunk(a[0],a[2]);B[mat].poly(v,[0,1,0],c,wuv(v,k))}pr=[a,b]}}
 const lamps=[],TR=[[],[],[],[]],plates=[],signs=[],POLE=[];
 const tree=(x,z,s=1,k=0,c=1)=>{TR[k].push([x,z,s*rr(.85,1.2)]);if(c){const q=XF;XF={x,y:hgt(x,z),z,s:0,c:1};addCol(0,0,.5,.5,3);XF=q}};
-const drape=(x,z,w,hex)=>{const c=col(hex),n=4;chunk(x,z);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=[[i,j+1],[i+1,j+1],[i+1,j],[i,j]].map(([a,b])=>{const X=x+(a/n-.5)*w,Z=z+(b/n-.5)*w;return[X,hgt(X,Z)+.24,Z]});B.glow.poly(v,[0,1,0],c,[[i,j+1],[i+1,j+1],[i+1,j],[i,j]].map(([a,b])=>[a/n,b/n]))}};
+const drape=(x,z,w,hex)=>{const c=col(hex),n=HQ?4:2;chunk(x,z);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=[[i,j+1],[i+1,j+1],[i+1,j],[i,j]].map(([a,b])=>{const X=x+(a/n-.5)*w,Z=z+(b/n-.5)*w;return[X,hgt(X,Z)+.24,Z]});B.glow.poly(v,[0,1,0],c,[[i,j+1],[i+1,j+1],[i+1,j],[i,j]].map(([a,b])=>[a/n,b/n]))}};
 const LW=0xf2efe6,LY=0xf0b52c,LB=0x2f6fd6,setP=(x,y,z,ry)=>{XF={x,y,z,s:sin(ry),c:cos(ry)};chunk(x,z)};
 const decal=(e,s,o,w,l,c,dr)=>{const g=(ds,oo)=>{const[x,z]=off(e,s+dr*ds,o+dr*oo);return[x,roadY(e,clamp(s+dr*ds,0,e.L))+.055,z]},v=[g(-l/2,-w/2),g(l/2,-w/2),g(l/2,w/2),g(-l/2,w/2)];chunk(v[0][0],v[0][2]);B.dec.poly(v,[0,1,0],col(0xffffff),[[c/6,0],[c/6,1],[(c+1)/6,1],[(c+1)/6,0]])};
 const iron=(e,s,o,l,w,k)=>{const g=(d,q)=>{const[x,z]=off(e,s+d,o+q);return[x,roadY(e,clamp(s+d,0,e.L))+.048,z]},v=[g(-l/2,-w/2),g(l/2,-w/2),g(l/2,w/2),g(-l/2,w/2)];chunk(v[0][0],v[0][2]);B.iron.poly(v,[0,1,0],col(0xffffff),[[k/2,0],[k/2+.5,0],[k/2+.5,1],[k/2,1]])};
@@ -36,10 +36,10 @@ for(const e of E){const w=e.hw,a=e.j0,b=e.L-e.j1,big=w>=9;
   for(const[u,v]of e.sp){strip(e,max(0,u),v,-w-4,w+4,-1.1,'flat',0x8d887e);for(const q of[-1,1])for(let s=u;s<v;s+=4){const p=off(e,s,q*(w+3.9)),r=off(e,min(v,s+4),q*(w+3.9)),m=off(e,min(v,s+2),q*(w+3.9));if(inAs(m[0],m[1],e,2)||GK[gi(m[0]+0,m[1])]==2)continue;setP(m[0],roadY(e,min(v,s+2)),m[1],atan2(r[0]-p[0],r[1]-p[1]));B.flat.box(0,.2,0,.3,.9,4.1,0xd8d3c7);B.flat.box(0,1.1,0,.4,.12,4.1,0x6f7a80);addCol(0,0,.4,4.2,1.3);XF=null}}
   // 가로등, 가로수, 전봇대
   const mt=w==5;let k=0,last=[null,null];for(let s=a+9;s<b-6;s+=mt?16:11,k++)for(const q of[-1,1]){const[x,z,p]=off(e,s,q*(w+(e.br?1.2:.8))),h=atan2(p.tz*q,-p.tx*q);if(inAs(x,z,e,1))continue;const t=dis(x,z),pole=!e.br&&w<=7&&!mt&&(t=='v'||t=='k');
-    if((k+(q>0))%2==0){if(mt&&q<0)continue;setP(x,roadY(e,s)+.1,z,h);addCol(0,0,.3,.3,7);
+    if((k+(q>0))%2==0){if(mt&&q<0)continue;setP(x,roadY(e,s)+.1,z,h);colUp=e.el?1:0;addCol(0,0,.3,.3,7);colUp=0;
       if(pole&&q>0){B.flat.box(0,0,0,.3,9.4,.3,0x9a968e);B.flat.box(0,8.4,0,.14,.14,2.2,0x6b6f72);B.flat.box(.35,6.6,0,.6,1.1,.6,0x8b9094);const c=[x,roadY(e,s)+8.6,z];if(last[0]&&hypot(c[0]-last[0][0],c[2]-last[0][2])<34){const l=last[0];XF=null;for(const o of[-.9,0,.9]){let u=null;for(let i=0;i<=5;i++){const t=i/5,v=[lerp(l[0],c[0],t)+p.tz*o,lerp(l[1],c[1],t)-sin(t*PI)*1.1,lerp(l[2],c[2],t)-p.tx*o];if(u)B.flat.poly([u,v,[v[0],v[1]+.05,v[2]],[u[0],u[1]+.05,u[2]]],[p.tz,0,-p.tx],col(0x1c1c1e));if(u)B.flat.poly([u,v,[v[0],v[1]+.05,v[2]],[u[0],u[1]+.05,u[2]]],[-p.tz,0,p.tx],col(0x1c1c1e));u=v}}setP(x,roadY(e,s)+.1,z,h)}last[0]=c}
       else B.flat.box(0,0,0,.18,7.4,.18,0x4b5054);
-      B.flat.box(0,7.3,1.2,.13,.13,2.6,0x4b5054);B.neon.box(0,7.18,2.3,.34,.1,.9,0xffe3b0);XF=null;const g=off(e,s,q*(w-3));drape(g[0],g[1],e.n>3?27:19,HQ?0xffd2a0:0xffb765)}
+      B.flat.box(0,7.3,1.2,.13,.13,2.6,0x4b5054);B.neon.box(0,7.18,2.3,.34,.1,.9,0xffe3b0);XF=null;const g=off(e,s,q*(w-3));if(!e.el)drape(g[0],g[1],e.n>3?27:19,HQ?0xffd2a0:0xffb765)}
     else if(!e.br&&!mt)tree(x,z,.95,sr()<.62?0:1)}
 }
 for(const k in ND){const n=ND[k],r=max(...n.e.map(i=>E[i].hw))+(n.e.length>2?3.4:0),c=col(0xffffff),y=n.y+.02;chunk(n.x,n.z);const v=[];for(let i=0;i<20;i++){const a=i/20*6.2832;v.push([n.x+cos(a)*r,y,n.z+sin(a)*r])}B.road.poly(v,[0,1,0],new T.Color(.5,0,.5),wuv(v,8))}

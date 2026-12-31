@@ -104,7 +104,7 @@ const MIS=[
 {act:'3막 한성 타워의 주인',n:'한성 스카이타워',at:PL.yong,pay:0,tod:22,crew:[TS,J],steps:[
   {if:()=>S.rt!='B',t:'fight',p:LOC.pad,n:4,gun:3,look:L_MERC,ck:1,txt:'용산 헬기장의 경비를 제압하세요'},
   {if:()=>S.rt!='B',t:'get',v:'heli',p:LOC.pad,h:1.6,txt:'헬기에 타세요'},
-  {if:()=>S.rt!='B',t:'fly',p:[TWR[1],TWR[2]],y:222,ck:1,txt:touch?'한성 스카이타워 옥상으로! 점프 버튼 상승, 달리기 버튼 하강':'한성 스카이타워 옥상으로! Space 상승, Shift 하강',say:[[TS,'너 헬기 면허 있어?'],[D,'배달 앱에 헬기는 없던데요.']]},
+  {if:()=>S.rt!='B',t:'fly',p:[TWR[1],TWR[2]],y:326,ck:1,txt:touch?'한성 스카이타워 옥상으로! 점프 버튼 상승, 달리기 버튼 하강':'한성 스카이타워 옥상으로! Space 상승, Shift 하강',say:[[TS,'너 헬기 면허 있어?'],[D,'배달 앱에 헬기는 없던데요.']]},
   {if:()=>S.rt!='B',cut:[[D,'꽉 잡아요! 유리창 깹니다!'],[J,'이거 진짜 조회수 천만 각인데!!']]},
   {if:()=>S.rt=='B',t:'go',p:PL.tw.c,any:1,txt:'잠실 한성 스카이타워로 가세요'},
   {if:()=>S.rt=='B',cut:[[TS,'청소부 셋이 총을 숨기고 대걸레를 드는 날이 올 줄이야.'],[J,'명찰에 이름 뭐라고 쓸까요?'],[D,'먼지. 털러 왔으니까.']]},
@@ -162,7 +162,7 @@ function mgStep(dt){const g=mgx,W=600,H=240;g.fillStyle='#141821';g.fillRect(0,0
 // 비
 const RN=touch?500:1300,rg=new T.BufferGeometry(),rp0=new Float32Array(RN*6);rg.setAttribute('position',new T.BufferAttribute(rp0,3));const rainM=new T.LineSegments(rg,new T.LineBasicMaterial({color:0xb9cbe0,transparent:true,opacity:.42,fog:false}));rainM.frustumCulled=false;rainM.visible=false;scene.add(rainM);const rd0=Array.from({length:RN},()=>[Math.random()*60-30,Math.random()*30,Math.random()*60-30]);
 function rainStep(dt){rainT=lerp(rainT,rain,1-exp(-dt));rainM.visible=rainT>.05&&!indoor();if(!rainM.visible)return;rainM.material.opacity=.42*rainT;const c=cam.position;rd0.forEach((d,i)=>{d[1]-=34*dt;if(d[1]<-8){d[1]+=30;d[0]=Math.random()*60-30;d[2]=Math.random()*60-30}const x=c.x+d[0],y=c.y+d[1]-6,z=c.z+d[2];rp0.set([x,y,z,x+.06,y+.9,z],i*6)});rg.attributes.position.needsUpdate=true}
-const indoor=()=>P.x<-1800&&P.z<-1430;
+const indoor=()=>P.x<-1800+HID[0]&&P.z<-1430+HID[1];
 // 총
 const trs=[],trG=new T.BoxGeometry(.05,.05,1),trM=new T.MeshBasicMaterial({color:0xffe49a,transparent:true,opacity:.9,fog:false});for(let i=0;i<14;i++){const m=new T.Mesh(trG,trM);m.visible=false;scene.add(m);trs.push({m,t:0})}let tri=0;
 function tracer(a,b){const q=trs[tri=(tri+1)%14],l=hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);q.m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);q.m.lookAt(b[0],b[1],b[2]);q.m.scale.z=l;q.m.visible=true;q.t=.06}

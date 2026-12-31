@@ -13,7 +13,7 @@ function camTo(p,l,fov=40,tilt=0){cam.position.set(p[0],max(p[1],hgt(p[0],p[2])+
 // 화면이 멈춘 듯 보이지 않게, 연출 중에도 거리의 차와 사람은 움직인다
 function ambient(dt){DT=dt;clockT+=dt;for(const c of cars)if(c.role=='traffic'&&c.ai){aiDrive(c,dt);carStep(c,dt);carDraw(c,dt)}for(const p of peds)if(p.role=='walk')pedStep(p,dt);particles(dt);rainStep(dt);fountain();life(dt)}
 function drawFilm(dt){light();if(DTL)DTL.step();if(headL&&grade.key&&night>.1){const[x,y,z,a,b,c]=grade.key;headL.position.set(x,y,z);headL.target.position.set(a,b,c);headL.intensity=night*1.1}
-  if((chT-=dt)<0){chT=.2;for(const c of chunks)c.g.visible=hypot(c.x-cam.position.x,c.z-cam.position.z)<(c.r||FAR+130)}syncInst();if(ac){engineSnd();music();score()}if(post&&postOn)post.draw(dt);else ren.render(scene,cam)}
+  grow();if((chT-=dt)<0){chT=.2;cullChunks()}syncInst();if(ac){engineSnd();music();score()}if(post&&postOn)post.draw(dt);else ren.render(scene,cam)}
 
 /* 이어지는 장면들: shots = [{d:초, f:(진행 0~1, 초)=>…, in:시작할 때}] , live면 세상이 느리게 계속 움직인다 */
 function play(shots,cb,o={}){cine={q:shots,i:-1,t:1e9,cb,live:o.live||0,card:o.card};film(1);$('skip').textContent=touch?'화면을 누르면 건너뜁니다':'Space 건너뛰기';$('skip').hidden=!!o.live;if(o.card)card(...o.card)}

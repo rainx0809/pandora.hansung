@@ -178,7 +178,7 @@ const MAT={flat:M({vertexColors:true}),paint:HQ?new T.MeshPhysicalMaterial({vert
   road:HQ?roadPatch(M({vertexColors:true,map:roadT,roughness:.9,envMapIntensity:.55,normalMap:roadN,normalScale:NS(.6)})):M({map:roadT}),walk:HQ?grime(M({vertexColors:true,map:walkT,normalMap:walkN,normalScale:NS(.8),roughness:.82}),'.34',.74):M({vertexColors:true,map:walkT}),
   tile:facade('tile'),brick:facade('brick'),conc:facade('conc'),apt:facade('apt'),glass:facade('glass'),glassB:facade('glassB'),
   sf:M({map:sfT,emissiveMap:sfT,emissive:0xffffff,emissiveIntensity:.1,roughness:.3}),hs:signM(hT),vs:signM(vT),
-  neon:new T.MeshBasicMaterial({vertexColors:true}),glow:new T.MeshBasicMaterial({map:glowT,vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:0,fog:false,...PO(-3)}),
+  neon:new T.MeshBasicMaterial({vertexColors:true}),blink:new T.MeshBasicMaterial({vertexColors:true}),glow:new T.MeshBasicMaterial({map:glowT,vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:0,fog:false,...PO(-3)}),
 };
 for(const g of[0,1])for(const l of['R','Y','L','G','W','S'])MAT['sg'+g+l]=new T.MeshBasicMaterial({color:0x222222}); // 신호 묶음별 등: 빨강 노랑 좌회전 초록, 보행 초록 빨강
 // 노면 표시: 직진, 좌회전, 우회전, 직좌, 직우, 버스전용
@@ -192,8 +192,35 @@ const ironC=cv(1024,512,g=>{g.clearRect(0,0,1024,512);g.fillStyle='#3a3734';g.be
 MAT.iron=M({map:tex(ironC),alphaTest:.5,roughness:.52,metalness:.55,...(HQ?{normalMap:nrm(ironC,.9),normalScale:NS(1)}:{}),...PO(-3)});if(HQ)grime(MAT.iron,'.35');
 const tacC=cv(512,512,g=>{g.fillStyle='#d9a520';g.fillRect(0,0,512,512);g.fillStyle='#a87d16';for(const k of[0,256]){g.fillRect(k,0,4,512);g.fillRect(0,k,512,4)}g.fillStyle='#f0c247';for(let i=0;i<8;i++)for(let q=0;q<2;q++){g.beginPath();g.ellipse(q*256+130,i*64+32,96,13,0,0,7);g.fill()}for(let i=0;i<9000;i++){g.fillStyle=sr()<.5?'#0002':'#fff1';g.fillRect(sr()*512,sr()*512,2,2)}});
 MAT.tac=M({map:tex(tacC,1),roughness:.75,...(HQ?{normalMap:nrm(tacC,1.4),normalScale:NS(1)}:{}),...PO(-2)});if(HQ)grime(MAT.tac,'.35');
+// 아파트 동 번호 숫자판, 움직이는 전광판
+MAT.num=M({map:tex(cv(640,96,g=>{g.fillStyle='#2f4358';g.fillRect(0,0,640,96);g.fillStyle='#fff';g.font=`bold 84px 'Noto Sans KR','Noto Sans CJK KR',sans-serif`;g.textAlign='center';g.textBaseline='middle';for(let i=0;i<10;i++)g.fillText(i,i*64+32,52)}))});
+const mediaU={tm:{value:0},nt:{value:0},...T.UniformsUtils.clone(T.UniformsLib.fog)};
+MAT.media=new T.ShaderMaterial({uniforms:mediaU,fog:true,vertexColors:true,vertexShader:'varying vec2 U;varying vec3 C;varying float fogDepth;void main(){U=uv;C=color;vec4 q=modelViewMatrix*vec4(position,1.);fogDepth=-q.z;gl_Position=projectionMatrix*q;}',
+ fragmentShader:`uniform float tm,nt;uniform vec3 fogColor;uniform float fogNear,fogFar;varying vec2 U;varying vec3 C;varying float fogDepth;
+ vec3 hue(float h){return clamp(abs(fract(h+vec3(0.,.67,.33))*6.-3.)-1.,0.,1.);}float hs(float n){return fract(sin(n*127.1)*43758.5);}
+ void main(){float s=C.b*9.,t=tm*.5+s*7.,k=floor(mod(t/7.+s,4.)),f=fract(t/7.+s);vec2 p=U;vec3 c;
+ if(k<.5){float w=sin(p.x*3.+t*2.)+sin(p.y*4.-t*1.6)+sin((p.x+p.y)*2.5+t);c=mix(vec3(.02,.05,.3),hue(.55+.12*w+s),.5+.5*sin(w*2.));}
+ else if(k<1.5){float i=floor(p.x*4.),h=.25+1.6*abs(sin(t*(1.+hs(i))+i));c=p.y<h&&fract(p.x*4.)>.18&&fract(p.y*7.)>.2?hue(.95-p.y*.22+s):vec3(.015,.01,.04);}
+ else if(k<2.5){vec2 q=vec2(p.x-1.2,p.y-1.);float r=length(q),a=atan(q.y,q.x);c=hue(s+r*.3-t*.1)*(1.-smoothstep(0.,.1,abs(fract(r*1.6-t*.5)-.5)-.2))*(.6+.4*sin(a*6.+t));}
+ else{float y=p.y*3.,r=floor(y);float x=p.x*2.+t*(1.+hs(r))*(mod(r,2.)<.5?1.:-1.);c=hue(hs(floor(x)+r*7.)*.35+s)*step(.12,fract(x))*step(.1,fract(y));}
+ c*=smoothstep(0.,.05,f)*(1.-smoothstep(.95,1.,f));vec2 g=fract(p*46.)-.5;c*=mix(1.,1.35-2.4*dot(g,g),1.-smoothstep(20.,70.,fogDepth));c=pow(c,vec3(1.6))*mix(.75,1.5,nt);
+ c=mix(c,fogColor,smoothstep(fogNear,fogFar,fogDepth));gl_FragColor=vec4(c,1.);
+ #include <tonemapping_fragment>
+ #include <encodings_fragment>
+ ${HQ?'gl_FragColor.a=1./gl_FragCoord.w;':''}}`});
 // 구역별 묶음
 const CH=new Map(),CS=170;let B;
 function chunk(x,z){const k=floor(x/CS)+','+floor(z/CS);B=CH.get(k);if(!B){B={x:(floor(x/CS)+.5)*CS,z:(floor(z/CS)+.5)*CS};for(const m in MAT){B[m]=new Batch();if(['tile','brick','conc','apt','glass','glassB'].includes(m))B[m].fk=m}CH.set(k,B)}return B}
 const chunks=[];
-function flush(){for(const b of CH.values()){const g=new T.Group();for(const k in MAT){if(!b[k]||!b[k].i.length)continue;const m=new T.Mesh(b[k].pack(!MAT[k].map),MAT[k]);m.receiveShadow=k!='glow'&&k!='neon';m.castShadow=!['glow','neon','mark','dec','iron','tac','view','road','walk','hs','sf'].includes(k);if(k=='glow')m.renderOrder=2;m.matrixAutoUpdate=false;g.add(m)}scene.add(g);chunks.push({g,x:b.x,z:b.z})}CH.clear()}
+// 작은 것은 가까울 때만 그린다 (m)
+const LODR={mark:380,dec:190,iron:110,tac:150,walk:620,hs:560,vs:560,sf:480,glow:460,num:230,view:200};for(const k in MAT)if(k.startsWith('sg'))LODR[k]=280;
+function flush(out){for(const b of CH.values()){const g=new T.Group();for(const k in MAT){if(!b[k]||!b[k].i.length)continue;const m=new T.Mesh(b[k].pack(!MAT[k].map&&k!='media'),MAT[k]);m.receiveShadow=k!='glow'&&k!='neon';m.castShadow=!['glow','neon','blink','media','mark','dec','iron','tac','view','road','walk','hs','sf'].includes(k);if(k=='glow')m.renderOrder=2;m.matrixAutoUpdate=false;m.lr=LODR[k];m.sh=m.castShadow&&k!='neon'&&!k.startsWith('sg');m.castShadow=m.sh;g.add(m)}scene.add(g);const c={g,x:b.x,z:b.z,lod:1};chunks.push(c);if(out)out.push(c)}CH.clear()}
+// 보이는 범위: 멀리 있는 조각과, 멀어서 안 보이는 작은 부품과 그림자를 뺀다
+function cullChunks(){const X=cam.position.x,Z=cam.position.z,SR=sun.shadow.camera.right+CS*.75;for(const c of chunks){const d=hypot(c.x-X,c.z-Z),v=d<(c.r||FAR+130);c.g.visible=v;if(!v)continue;if(c.lod)for(const m of c.g.children){m.visible=!m.lr||d<m.lr+CS*.5;if(m.sh)m.castShadow=d<SR+60}else if(c.tree)c.g.castShadow=d<SR}}
+/* 골목 건물은 자리만 잡아 두고, 가까이 가면 짓고 멀어지면 치운다. 같은 씨앗(sd)을 써서 언제나 같은 건물이 선다 */
+const LATER=new Map(),LK=(x,z)=>floor(x/CS)+','+floor(z/CS);let genN=0;
+function later(x,z,ry,y,fn){const k=LK(x,z);let c=LATER.get(k);if(!c){c={x:(floor(x/CS)+.5)*CS,z:(floor(z/CS)+.5)*CS,l:[],on:null,col:0};LATER.set(k,c)}c.l.push({x,z,ry,y,fn,sd:floor(sr()*2e9)})}
+function raise(c){const s0=seed;noCol=c.col;const f0=FACE.length;for(const o of c.l){seed=o.sd;setP(o.x,o.y,o.z,o.ry);o.fn();XF=null}seed=s0;noCol=0;c.col=1;c.on=[];flush(c.on);if(DTL)DTL.add(c,FACE.splice(f0));else FACE.length=f0;genN++}
+function raze(c){for(const o of c.on){scene.remove(o.g);for(const m of o.g.children)m.geometry.dispose();const i=chunks.indexOf(o);if(i>=0)chunks.splice(i,1)}c.on=null;if(DTL)DTL.del(c);genN++}
+// near: 이 거리 안은 바로 짓는다. 그 밖은 한 번에 하나씩
+function grow(near=0){const X=near?P.x:cam.position.x,Z=near?P.z:cam.position.z;let b=null,bd=1e9;for(const c of LATER.values()){const d=hypot(c.x-X,c.z-Z);if(c.on){if(!near&&d>FAR+420)raze(c)}else if(near&&d<near)raise(c);else if(d<FAR+90&&d<bd){bd=d;b=c}}if(!near&&b){raise(b);return true}return false}

@@ -63,7 +63,7 @@
  // ── 서울대학교 관악캠퍼스 ──
  // 정문 '샤'를 지나 올라가면 총장잔디, 행정관, 아크로폴리스, 중앙도서관이 한 줄로 놓이고, 관정관이 도서관 위를 가로지른다.
  // (x: 중심축에서 동쪽, z: 남쪽 산 방향)
- {const[cx,cz]=LL(126.9500,37.4690),Y=24.06,G=0xc9c4b8,W0=0xe9e6dd;
+ {const cx=SNU[0]-54.6,cz=SNU[1]+1652.8,Y=24.06,G=0xc9c4b8,W0=0xe9e6dd;
   const at0=(x,z,ry,fn,y=Y)=>{setP(cx+x,y,cz+z,ry);fn();XF=null};
   const lot=(x,z,w,d,ry,y,n,fn,sg)=>{level(cx+x,cz+z,w+8,d+8,ry,y);const S=sin(ry),K=cos(ry);for(let a=-w/2-3;a<=w/2+3;a+=1)for(let b=-d/2-3;b<=d/2+5;b+=1){const q=gi(cx+x+a*K+b*S,cz+z-a*S+b*K);if(occ[q]!=1)occ[q]=3}
    at0(x,z,ry,()=>{foot(w+3,d+3,0xb5afa2);fn(w,d);if(n)nameP(n,sg?sg[0]:6,sg?sg[1]:d/2+.6)},y+.06);mapB.push([cx+x,cz+z,w,d,ry])};

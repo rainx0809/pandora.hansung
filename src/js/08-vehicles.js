@@ -28,8 +28,8 @@ function mkCar(t,x,z,h,c){const s=SPEC[t];c=c??(t=='taxi'?0xf28a1e:t=='cop'?0xf4
   let rot;if(t=='heli'){rot=new T.Mesh(rotG,MAT.flat);rot.position.set(0,3.05,.2);bd.add(rot)}scene.add(g);const r=s.w/2+.08,n=t=='bus'?4:bike?1:3,off=[];for(let i=0;i<n;i++)off.push(n==1?0:lerp(-s.L/2+r,s.L/2-r,i/(n-1)));
   const o={t,s,g,bd,body,steer,dr,da:0,dot:0,wh,bm,sir,rot,bike,col:c,x,z,y:hgt(x,z),vy:0,h,vx:0,vz:0,vf:0,th:0,st:0,hb:false,hp:s.hp,r,off,drv:null,ai:null,roll:0,stuck:0,w:0,ax:0,ay:0,gr:0,rpm:0,slip:0};cars.push(o);return o}
 function rmCar(c){if(c.dgs)for(const g of c.dgs)g.dispose();dropSolo(c);if(c.rider)scene.remove(c.rider.g);noNpc(c);scene.remove(c.g);const i=cars.indexOf(c);if(i>=0)cars.splice(i,1)}
-const roofAt=(x,z,y)=>{let m=max(hgt(x,z),WL+.6);for(const c of cellAt(x,z)){if(c.t>y+1.6||c.t<m)continue;const dx=x-c.x,dz=z-c.z;if(abs(dx*c.c-dz*c.s)<c.a+1&&abs(dx*c.s+dz*c.c)<c.b+1)m=c.t}return m};
-function heliStep(c,dt){const on=c===P.car&&c.hp>0,up=on?(K.Space?1:0)-(K.ShiftLeft||K.ShiftRight||joy.run?1:0):-.6;c.h-=c.st*c.s.yaw*dt;const v=c.th*c.s.max,k=1-exp(-.9*dt);c.vx=lerp(c.vx,sin(c.h)*v,k);c.vz=lerp(c.vz,cos(c.h)*v,k);c.vy=lerp(c.vy,up*(up>0?17:13),1-exp(-2*dt));c.x=clamp(c.x+c.vx*dt,-MX+20,MX-20);c.z=clamp(c.z+c.vz*dt,-MZ+20,MZ-20);const f=roofAt(c.x,c.z,c.y);c.y+=c.vy*dt;if(c.y<f){c.y=f;c.vy=max(0,c.vy);c.vx*=.9;c.vz*=.9}c.y=min(c.y,330);c.vf=c.vx*sin(c.h)+c.vz*cos(c.h);c.slip=0;const h=push(c,2.6,c.y+.6);if(h){const q=c.vx*h.x+c.vz*h.z;if(q<0){c.vx-=h.x*q*1.4;c.vz-=h.z*q*1.4;crash(c,-q)}}}
+const roofAt=(x,z,y)=>{let m=max(hgt(x,z,y),WL+.6);for(const c of cellAt(x,z)){if(c.t>y+1.6||c.t<m||y<c.lo)continue;const dx=x-c.x,dz=z-c.z;if(abs(dx*c.c-dz*c.s)<c.a+1&&abs(dx*c.s+dz*c.c)<c.b+1)m=c.t}return m};
+function heliStep(c,dt){const on=c===P.car&&c.hp>0,up=on?(K.Space?1:0)-(K.ShiftLeft||K.ShiftRight||joy.run?1:0):-.6;c.h-=c.st*c.s.yaw*dt;const v=c.th*c.s.max,k=1-exp(-.9*dt);c.vx=lerp(c.vx,sin(c.h)*v,k);c.vz=lerp(c.vz,cos(c.h)*v,k);c.vy=lerp(c.vy,up*(up>0?17:13),1-exp(-2*dt));c.x=clamp(c.x+c.vx*dt,-MX+20,MX-20);c.z=clamp(c.z+c.vz*dt,-MZ+20,MZ-20);const f=roofAt(c.x,c.z,c.y);c.y+=c.vy*dt;if(c.y<f){c.y=f;c.vy=max(0,c.vy);c.vx*=.9;c.vz*=.9}c.y=min(c.y,400);c.vf=c.vx*sin(c.h)+c.vz*cos(c.h);c.slip=0;const h=push(c,2.6,c.y+.6);if(h){const q=c.vx*h.x+c.vz*h.z;if(q<0){c.vx-=h.x*q*1.4;c.vz-=h.z*q*1.4;crash(c,-q)}}}
 /* 차량 물리: 두 바퀴 축 모델. 타이어 미끄럼각에 따른 옆힘(마찰원), 앞뒤 하중 이동, 변속기와 엔진 회전수,
    공기저항, 경사, 노면별 마찰, 현가장치, 회전관성이 있는 충돌을 1/120초 단위로 계산한다. 단위는 m, kg, s. */
 const G0=9.81,DRIVE={gran:'f',gen:'r',casp:'f',ev:'a',ioniq:'r',mini:'f',sedan:'f',hatch:'f',suv:'a',taxi:'r',truck:'r',bus:'r',scooter:'r',cub:'r',cop:'r',boss:'r',k5:'f',van:'f',tow:'r',super:'a',apc:'a'};
@@ -37,7 +37,7 @@ for(const k in SPEC){const s=SPEC[k],bike=k=='scooter'||k=='cub';s.kg=s.m*1000+(
 const GEAR=[.19,.34,.5,.68,.86,1.08];
 const torque=r=>r<.12?.62:.62+.38*sin(clamp((r-.12)/.75,0,1.12)*PI*.62);          // 회전수(0~1)에 따른 구동력
 const tyre=a=>sin(1.38*Math.atan(9.5*a-.35*(9.5*a-Math.atan(9.5*a))));               // 미끄럼각 → 옆힘 비율
-const surfMu=(x,z)=>GK[gi(x,z)]?1-.32*rainT:.56-.12*rainT;
+const surfMu=(x,z,y)=>GK[gi(x,z)]||deckAt(x,z,y)!==null?1-.32*rainT:.56-.12*rainT;
 function carStep(c,dt){if(c.t=='heli')return heliStep(c,dt);if(near(c)>420&&!c.ai)return;const n=max(1,Math.ceil(dt*(c.bike?150:120)-.01));for(let i=0;i<n;i++)carSub(c,dt/n);c.px=c.vx;c.pz=c.vz;
   // 벽 충돌: 닿은 점의 속도로 충격량을 구해 차를 밀고 돌린다
   const S=sin(c.h),Q=cos(c.h);for(const o of c.off){const p={x:c.x+S*o,z:c.z+Q*o},a=p.x,b=p.z,h=push(p,c.r,c.y+.4);if(!h)continue;c.x+=p.x-a;c.z+=p.z-b;if(arc(c)){easyWall(c,h,dt);continue}const rx=S*o-h.x*c.r,rz=Q*o-h.z*c.r,j=impulse(c,null,rx,rz,0,0,-h.x,-h.z,opt.easy&&c===P.car?.06:.18,opt.easy&&c===P.car?.12:.42);if(j&&opt.easy&&c===P.car)c.w*=.45;if(j)crash(c,j/c.s.kg,rx,rz)}
@@ -45,9 +45,9 @@ function carStep(c,dt){if(c.t=='heli')return heliStep(c,dt);if(near(c)>420&&!c.a
 /* 쉬운 운전: 운전 도움이 켜져 있으면 내 차(오토바이 제외)는 타이어 계산 대신 이 식으로 움직인다.
    핸들을 꺾은 만큼 바로 돌고 옆으로 밀리지 않는다. TURN이 클수록 빠른 속도에서도 잘 돈다 */
 const TURN=15,arc=c=>opt.easy&&c===P.car&&!c.bike&&!c.rot;
-function easySub(c,dt,u,v){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,au=abs(u),sg=u<0?-1:1,top=s.max*.86,S=sin(c.h),Q=cos(c.h),big=s.kg>1900?.82:1,A=TURN*big*(1-.12*rainT)*(GK[gi(c.x,c.z)]?1:.85);let a;
+function easySub(c,dt,u,v){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,au=abs(u),sg=u<0?-1:1,top=s.max*.86,S=sin(c.h),Q=cos(c.h),big=s.kg>1900?.82:1,A=TURN*big*(1-.12*rainT)*(GK[gi(c.x,c.z)]||deckAt(c.x,c.z,c.y)!==null?1:.85);let a;
   if(th>0)a=u<-.5?13*th:s.a0*1.35*th*(1-(u/top)**2);else if(th<0)a=u>.6?-13*-th:u>-9?s.a0*1.1*th:0;else a=-sg*min(au*3,2.4);if(c.hb||dead)a=-sg*min(au*6,5);
-  const e=1.4;a-=((hgt(c.x+e,c.z)-hgt(c.x-e,c.z))/(2*e)*S+(hgt(c.x,c.z+e)-hgt(c.x,c.z-e))/(2*e)*Q)*(!th&&au<1?0:3.5);
+  const e=1.4;a-=((hgt(c.x+e,c.z,c.y+.6)-hgt(c.x-e,c.z,c.y+.6))/(2*e)*S+(hgt(c.x,c.z+e,c.y+.6)-hgt(c.x,c.z-e,c.y+.6))/(2*e)*Q)*(!th&&au<1?0:3.5);
   const wm=min(au*.68/s.wb,A/max(au,1))*(c.hb?1.45:1);c.w=lerp(c.w||0,-c.st*wm*sg,1-exp(-(c.hb?6:11)*dt));c.de=lerp(c.de||0,-c.st*min(.55,Math.atan(s.wb*A/max(9,u*u))+.05),1-exp(-12*dt));
   const u1=u+(a+v*c.w)*dt,v1=(v-u*c.w*dt)*exp(-(c.hb?1.8:12)*dt);let g=0;while(g<5&&au>GEAR[g]*s.max*.9)g++;c.gr=g;c.rpm=lerp(c.rpm||0,clamp(au/(GEAR[g]*s.max)*.92+(au<4?abs(th)*.3:0),.13,1),1-exp(-10*dt));
   c.ws=0;c.lk=c.hb&&au>1;c.slip=max(abs(v)-1.8,0)+(c.hb&&au>5?1.5:0);return[u*u1<0&&!th?0:u1,au<.3?0:v1,a,u*c.w]}
@@ -55,9 +55,9 @@ function easySub(c,dt,u,v){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,au=abs(u),sg=
 function easyWall(c,h,dt){const n=c.vx*h.x+c.vz*h.z;if(n>=0)return;c.vx-=h.x*n*1.04;c.vz-=h.z*n*1.04;c.w*=.5;let x=-h.z,z=h.x;if(x*sin(c.h)+z*cos(c.h)<0){x=-x;z=-z}const a=ang(atan2(x,z)-c.h);if(abs(a)<1.15)c.h+=a*min(1,dt*7);else if(c.th>0&&abs(c.st)>.3)c.h-=Math.sign(c.st)*1.6*dt;crash(c,-n*.5,-h.x*c.r,-h.z*c.r)}
 function carSub(c,dt){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,S=sin(c.h),Q=cos(c.h);let u=c.vx*S+c.vz*Q,v=c.vx*Q-c.vz*S;const au=abs(u),sg=u<0?-1:1;
   // 지면과 수직 운동
-  const gy=hgt(c.x,c.z),air=c.y>gy+.08;if(gy-c.y>1.6&&hypot(c.vx,c.vz)>1){c.x-=c.vx*dt*1.5;c.z-=c.vz*dt*1.5;crash(c,hypot(c.vx,c.vz)*.8,S*2,Q*2);c.vx*=-.15;c.vz*=-.15;c.w*=.3;return}
+  const gy=hgt(c.x,c.z,c.y),air=c.y>gy+.08;if(gy-c.y>1.6&&hypot(c.vx,c.vz)>1){c.x-=c.vx*dt*1.5;c.z-=c.vz*dt*1.5;crash(c,hypot(c.vx,c.vz)*.8,S*2,Q*2);c.vx*=-.15;c.vz*=-.15;c.w*=.3;return}
   // 조향: 속도가 빠를수록 접지 한계에 맞춰 각도가 줄고, 핸들은 일정 속도로만 돌아간다
-  const ez=opt.easy&&c===P.car,mu=surfMu(c.x,c.z)*s.grip*(ez?c.bike?1.5:1.32:1),lim=min(s.dl,Math.atan(s.wb*mu*G0*(c.hb?1.7:ez?1.05:1.12)/max(9,u*u))+.012);c.de=(c.de||0)+clamp(-c.st*lim-(c.de||0),-(ez?3.6:2.6)*dt,(ez?3.6:2.6)*dt);const de=c.de;
+  const ez=opt.easy&&c===P.car,mu=surfMu(c.x,c.z,c.y)*s.grip*(ez?c.bike?1.5:1.32:1),lim=min(s.dl,Math.atan(s.wb*mu*G0*(c.hb?1.7:ez?1.05:1.12)/max(9,u*u))+.012);c.de=(c.de||0)+clamp(-c.st*lim-(c.de||0),-(ez?3.6:2.6)*dt,(ez?3.6:2.6)*dt);const de=c.de;
   let ax=0,ay=0;
   if(!air&&arc(c)){[u,v,ax,ay]=easySub(c,dt,u,v)}
   else if(!air){const W=s.kg*G0,tr=clamp(s.kg*(c.ax||0)*s.hc/s.wb,-W*.36,W*.36),Nf=W*s.b/s.wb-tr,Nr=W*s.a/s.wb+tr;
@@ -73,7 +73,7 @@ function carSub(c,dt){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,S=sin(c.h),Q=cos(c
     let Yf=-tyre(af)*sqrt(max(0,df*df-min(Ff*Ff,df*df*.9))),Yr=-tyre(ar)*sqrt(max(0,dr*dr-min(Fr*Fr,dr*dr*.9)));if(c.hb&&au>2)Yr*=ez?.55:.42;
     const roll=(GK[gi(c.x,c.z)]?.013:.055)*W*min(1,au),drag=s.kg*s.a0*.42/(s.max*s.max)*1.15*u*au,cd=cos(de),sd=sin(de);
     // 경사: 지면 기울기만큼 중력이 끌어당긴다
-    const e=1.4,gx=(hgt(c.x+e,c.z)-hgt(c.x-e,c.z))/(2*e),gz=(hgt(c.x,c.z+e)-hgt(c.x,c.z-e))/(2*e),sl=gx*S+gz*Q,sv=gx*Q-gz*S;
+    const e=1.4,gx=(hgt(c.x+e,c.z,c.y+.6)-hgt(c.x-e,c.z,c.y+.6))/(2*e),gz=(hgt(c.x,c.z+e,c.y+.6)-hgt(c.x,c.z-e,c.y+.6))/(2*e),sl=gx*S+gz*Q,sv=gx*Q-gz*S;
     let X=Ff*cd-Yf*sd+Fr-sg*roll-drag-W*sl*.92,Yy=Yf*cd+Ff*sd+Yr-W*sv*.35;let Mz=s.a*(Yf*cd+Ff*sd)-s.b*Yr;
     // 자세제어: 핸들이 가리키는 것보다 더 돌면 잡아 준다 (사이드 브레이크를 당기면 꺼진다)
     if(!c.hb&&au>4){const wr=clamp(u*Math.tan(de)/s.wb,-mu*G0/au,mu*G0/au);Mz-=(c.w-wr)*s.I*(c.bike?ez?10:7:ez?6:3.2)}
@@ -83,7 +83,7 @@ function carSub(c,dt){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,S=sin(c.h),Q=cos(c
   else{c.w*=exp(-.2*dt);c.slip=0}
   c.ax=lerp(c.ax||0,ax,1-exp(-18*dt));c.ay=lerp(c.ay||0,ay,1-exp(-14*dt));c.h+=c.w*dt;const S2=sin(c.h),Q2=cos(c.h);c.vf=u;c.vx=u*S2+v*Q2;c.vz=u*Q2-v*S2;c.x+=c.vx*dt;c.z+=c.vz*dt;
   // 낙하와 착지
-  const v0=c.y,g2=hgt(c.x,c.z);c.vy-=G0*1.15*dt;c.y+=c.vy*dt;if(c.y<=g2){const hit=-c.vy-max(0,(v0-g2)/dt*.0);if(air){c.hv=(c.hv||0)-min(3,-c.vy*.35);if(c.vy<-7)crash(c,(-c.vy-4)*1.1,0,0)}c.y=g2;c.vy=clamp((g2-v0)/dt,-9,6)}
+  const v0=c.y,g2=hgt(c.x,c.z,c.y+.6);c.vy-=G0*1.15*dt;c.y+=c.vy*dt;if(c.y<=g2){const hit=-c.vy-max(0,(v0-g2)/dt*.0);if(air){c.hv=(c.hv||0)-min(3,-c.vy*.35);if(c.vy<-7)crash(c,(-c.vy-4)*1.1,0,0)}c.y=g2;c.vy=clamp((g2-v0)/dt,-9,6)}
   // 현가장치: 가속하면 들리고, 제동하면 숙이고, 돌면 바깥으로 기운다
   const sp=(k,d,t,p,q)=>{c[q]=(c[q]||0)+(k*(t-(c[p]||0))-d*(c[q]||0))*dt;c[p]=(c[p]||0)+c[q]*dt};const soft=c.t=='super'?.55:c.t=='bus'||c.t=='van'||c.t=='suv'?1.5:1;sp(95,9,clamp(-c.ax*.0072*soft,-.09,.09),'pt','pv');sp(85,8,clamp(-c.ay*.0092*soft,-.13,.13),'rl','rv');sp(130,10,0,'hy','hv')}
 // 닿은 점에서의 충격량 (e 반발, f 마찰). b가 없으면 고정된 벽
@@ -100,7 +100,7 @@ function carHits(){for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++
     const sv=max(da,db);if(sv>2.5){a.daze=b.daze=1.4;const o2=a===P.car?b:b===P.car?a:null;if(o2){if(o2.role=='cop')addHeat(.6);else if(o2.ai&&o2.role!='prey'&&sv>4){addHeat(.2);say3(o2,pick(['아 내 범퍼!','운전 똑바로 해요!','블랙박스 다 찍혔어!','보험 불러요, 보험!']))}}}}}}
 // 타이어 자국
 const SKN=700,skP=new Float32Array(SKN*12),skG=new T.BufferGeometry();{const ix=[];for(let i=0;i<SKN;i++)ix.push(i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3);skG.setAttribute('position',new T.BufferAttribute(skP,3));skG.setIndex(ix)}const skM=new T.Mesh(skG,new T.MeshBasicMaterial({color:0x08080a,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide,...PO(-4)}));skM.frustumCulled=false;scene.add(skM);let ski=0;
-function skid(c){const on=c.slip>1.4&&c.y<hgt(c.x,c.z)+.1&&GK[gi(c.x,c.z)]&&near(c)<120,S=sin(c.h),Q=cos(c.h),b=c.s.b,h=c.s.w/2-.12,W=c.bike?[0]:[-1,1],now=W.map(q=>[c.x-S*b+Q*h*q,c.z-Q*b-S*h*q]);if(on&&c.sk)W.forEach((q,i)=>{const a=c.sk[i],e=now[i],dx=e[0]-a[0],dz=e[1]-a[1],l=hypot(dx,dz);if(l<.12||l>5)return;const px=-dz/l*.11,pz=dx/l*.11,ya=hgt(...a)+.06,ye=hgt(...e)+.06;skP.set([a[0]+px,ya,a[1]+pz,a[0]-px,ya,a[1]-pz,e[0]-px,ye,e[1]-pz,e[0]+px,ye,e[1]+pz],ski*12);ski=(ski+1)%SKN;skG.attributes.position.needsUpdate=true});c.sk=on?now:null;if(on&&c!==P.car&&Math.random()<.12)puff(now[0][0],.2,now[0][1],0xd8d8d8,.7)}
+function skid(c){const on=c.slip>1.4&&c.y<hgt(c.x,c.z,c.y)+.1&&(GK[gi(c.x,c.z)]||deckAt(c.x,c.z,c.y)!==null)&&near(c)<120,S=sin(c.h),Q=cos(c.h),b=c.s.b,h=c.s.w/2-.12,W=c.bike?[0]:[-1,1],now=W.map(q=>[c.x-S*b+Q*h*q,c.z-Q*b-S*h*q]);if(on&&c.sk)W.forEach((q,i)=>{const a=c.sk[i],e=now[i],dx=e[0]-a[0],dz=e[1]-a[1],l=hypot(dx,dz);if(l<.12||l>5)return;const px=-dz/l*.11,pz=dx/l*.11,ya=hgt(...a,c.y)+.06,ye=hgt(...e,c.y)+.06;skP.set([a[0]+px,ya,a[1]+pz,a[0]-px,ya,a[1]-pz,e[0]-px,ye,e[1]-pz,e[0]+px,ye,e[1]+pz],ski*12);ski=(ski+1)%SKN;skG.attributes.position.needsUpdate=true});c.sk=on?now:null;if(on&&c!==P.car&&Math.random()<.12)puff(now[0][0],.2,now[0][1],0xd8d8d8,.7)}
 /* 문과 탄 사람. c.dot: 문을 열어 둘 시간, c.da: 문이 열린 각도 */
 const noNpc=c=>{if(c.npc){scene.remove(c.npc.g);c.npc=null}};
 function doorStep(c,dt){if(!c.dr)return;const o=c.dot>0;if(o)c.dot-=dt;if(!o&&!c.da)return;c.da=lerp(c.da,o?1.12:-.06,1-exp(-(o?9:11)*dt));if(!o&&c.da<=0){c.da=0;if(c===P.car||near(c)<14)sfx.door()}const q=c.ds||'L';for(const k of['L','R'])c.dr[k].parent.rotation.y=(k=='L'?-1:1)*(k==q?c.da:0)}
@@ -115,7 +115,7 @@ function seat(b,c,slot=0,add=0){const s=c.s,B=c.bike,K=cabin(c.t),k=B?1:.92,S=!B
   for(const q of[1,-1]){let g,f;if(B){const[gx,gy,gz]=s.hnd,y0=gy+.02-s.H[0],z0=gz-.03-s.H[1],a=c.sa||0,rc=cos(s.rk),rs=sin(s.rk),ly=y0*rc-z0*rs,lz=y0*rs+z0*rc,X=q*gx*cos(a)+lz*sin(a),Z=-q*gx*sin(a)+lz*cos(a);g=[X,s.H[0]+ly*rc+Z*rs,s.H[1]-ly*rs+Z*rc];f=[q*s.foot[0],s.foot[1],s.foot[2]]}
     else if(!slot){const a=clamp((c.de||0)*2.2,-.9,.9),r=c.t=='bus'?.22:.17,tl=c.t=='bus'?1.1:.42,u=sin(a)*q*r;g=[K.sw[0]+q*cos(a)*r,K.sw[1]+u*cos(tl)+.01,K.sw[2]+K.oz-.02+u*sin(tl)];f=[hx+q*.11,K.fl+.03,hz+.62]}else{g=[hx+q*.1,hy+.12,hz+.27];f=[hx+q*.11,K.fl+.03,hz+(slot>1?.42:.55)]}
     const A=q>0?'L':'R',h=T1(...g,q*.222*w,1.345),e=T1(...f,q*.088*w,.86);ik(b['a'+A],b['e'+A],...h,.29,.315,-1);ik(b['l'+A],b['k'+A],...e,.41,.435,1)}}
-function carDraw(c,dt){c.g.visible=near(c)<FAR*.8;const pS=sin(c.h),pQ=cos(c.h),pl=c.s.L*.36,pw=.8;c.g.position.set(c.x,c.y+.02,c.z);c.g.rotation.y=c.h;if(c.rot){c.g.rotation.x=0;c.g.rotation.z=0}else if(c.y-hgt(c.x,c.z)<.3){const k=1-exp(-14*dt);c.g.rotation.x=lerp(c.g.rotation.x,-atan2(hgt(c.x+pS*pl,c.z+pQ*pl)-hgt(c.x-pS*pl,c.z-pQ*pl),pl*2),k);c.g.rotation.z=lerp(c.g.rotation.z,atan2(hgt(c.x+pQ*pw,c.z-pS*pw)-hgt(c.x-pQ*pw,c.z+pS*pw),pw*2),k)}if(c.rot)c.rot.rotation.y+=dt*(c.drv||c.y>hgt(c.x,c.z)+1?26:0);const sc=c.bike;if(c.rot){c.roll=lerp(c.roll,c.st*.3,1-exp(-3*dt));c.bd.rotation.z=c.roll;c.bd.rotation.x=lerp(c.bd.rotation.x,c.th*.2,.1)}else if(sc){c.roll=lerp(c.roll,clamp(-Math.atan(c.vf*(c.w||0)/G0),-.8,.8),1-exp(-9*dt));c.bd.rotation.z=c.roll;c.body.rotation.x=(c.pt||0)*.35}else{c.bd.rotation.z=0;c.bd.rotation.x=(c.pt||0)*.5;c.bd.position.y=c.hy||0}if(c.fall){c.lay=lerp(c.lay||0,c.fall*1.36,1-exp(-7*dt));c.g.rotation.z=c.lay;c.g.position.y+=abs(c.lay)*.13;c.bd.rotation.z=0}else c.lay=0;skid(c);
+function carDraw(c,dt){c.g.visible=near(c)<FAR*.8;const pS=sin(c.h),pQ=cos(c.h),pl=c.s.L*.36,pw=.8;c.g.position.set(c.x,c.y+.02,c.z);c.g.rotation.y=c.h;if(c.rot){c.g.rotation.x=0;c.g.rotation.z=0}else if(c.y-hgt(c.x,c.z,c.y)<.3){const k=1-exp(-14*dt);c.g.rotation.x=lerp(c.g.rotation.x,-atan2(hgt(c.x+pS*pl,c.z+pQ*pl,c.y+1)-hgt(c.x-pS*pl,c.z-pQ*pl,c.y+1),pl*2),k);c.g.rotation.z=lerp(c.g.rotation.z,atan2(hgt(c.x+pQ*pw,c.z-pS*pw,c.y+1)-hgt(c.x-pQ*pw,c.z+pS*pw,c.y+1),pw*2),k)}if(c.rot)c.rot.rotation.y+=dt*(c.drv||c.y>hgt(c.x,c.z)+1?26:0);const sc=c.bike;if(c.rot){c.roll=lerp(c.roll,c.st*.3,1-exp(-3*dt));c.bd.rotation.z=c.roll;c.bd.rotation.x=lerp(c.bd.rotation.x,c.th*.2,.1)}else if(sc){c.roll=lerp(c.roll,clamp(-Math.atan(c.vf*(c.w||0)/G0),-.8,.8),1-exp(-9*dt));c.bd.rotation.z=c.roll;c.body.rotation.x=(c.pt||0)*.35}else{c.bd.rotation.z=0;c.bd.rotation.x=(c.pt||0)*.5;c.bd.position.y=c.hy||0}if(c.fall){c.lay=lerp(c.lay||0,c.fall*1.36,1-exp(-7*dt));c.g.rotation.z=c.lay;c.g.position.y+=abs(c.lay)*.13;c.bd.rotation.z=0}else c.lay=0;skid(c);
   for(const w of c.wh){w.rotation.x+=(c.lk&&!w.front?0:c.vf+(c.ws||0)*6)*dt/(c.bike?c.s.R:.34);if(w.front&&!c.bike)w.rotation.y=c.de||0}if(c.steer){c.sa=lerp(c.sa||0,clamp((c.de||0)*1.15-(abs(c.vf)>4?c.roll*.1:0),-.6,.6),1-exp(-14*dt));c.steer.rotation.y=c.sa}doorStep(c,dt);
   c.bm.visible=!c.rot&&night>.2&&!!c.drv&&c.hp>0;if(c.sir){const on=c.role=='cop'&&wanted>0||c.chase,k=(performance.now()/160|0)%2;c.sir[0].visible=!on||k;c.sir[1].visible=!on||!k}
   if(c.rider)seat(c.rider,c);riders(c)
