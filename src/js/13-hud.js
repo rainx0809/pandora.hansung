@@ -22,5 +22,5 @@ function drawMap(g,S,sc,full){const cx=S/2,t=target();g.save();const K2=g.canvas
   for(const c of cars)if(c.role=='cop'&&wanted)dot(c.x,c.z,'#2456e0',8);for(const c of cars)if(c.role=='hunter')dot(c.x,c.z,'#15161a',8);else if(c.role=='prey')dot(c.x,c.z,'#e8b52c',9);for(const p of peds)if(foe(p))dot(p.x,p.z,'#5a1fa8',7);
   if(t)dot(t[0],t[1],'#e23a2e',full?18:13,'!');
   g.translate(P.x,P.z);g.rotate(PI-P.h);g.scale(u,u);g.fillStyle='#16130f';g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(0,-16);g.lineTo(11,12);g.lineTo(0,6);g.lineTo(-11,12);g.closePath();g.stroke();g.fill();g.restore()}
-const miniG=$('mini').getContext('2d'),fullG=$('full').getContext('2d');
+const miniG=$('mini').getContext('2d');
 

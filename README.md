@@ -24,6 +24,7 @@ node build.mjs
 | 건물, 특별한 장소 | `src/js/07-buildings.js` |
 | 차체와 바퀴 모델, 재질, 그래픽 품질 | `src/js/07b-models.js` |
 | 탈것 성능과 물리 | `src/js/08-vehicles.js` |
+| 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
 | 화면 구성과 스타일 | `src/page-top.html` |
 
 `src/js`의 파일은 번호 순서대로 이어져 하나의 스크립트가 됩니다. 파일을 따로 실행할 수는 없습니다.
