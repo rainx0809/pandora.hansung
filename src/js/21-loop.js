@@ -19,7 +19,7 @@ function begin(s){if(s&&Array.isArray(s.tok)){s={...s,max:Math.max(s.max|0,s.mi|
 $('start').onclick=()=>begin(load());$('fresh').onclick=()=>{try{localStorage.removeItem(SK)}catch{}begin(null)};
 $('start').disabled=false;$('tled').textContent='긴급 퀵  강남 → 인천항  수수료 300만 원';
 if(document.fonts)Promise.all([document.fonts.load('40px "Black Han Sans"','판도라한성시'+SIGNS.join('')),new Promise(r=>setTimeout(r,300))]).then(()=>{paintSigns();labels.forEach(l=>l.draw())}).catch(()=>{});
-if(HQ)fixT(scene);
-window.game={gfx,setGfx,POOLS,syncInst,follow,curveV,mkCar,carStep,rmCar,PL,LOC,TWR,shoot,strike,set heat(v){heat=v;wanted=floor(v)},advCut,mgPress,get cutQ(){return cutQ},get mg(){return mg},mgStep,get crew(){return crew},portrait,CAST,PLZ,LMK,MKX,MKZ,dRiv,dStr,ren,scene,cam,MIS,SP,E,ND,route,nearRoad,hgt,solid,off,inRiver,occ,set post(v){postOn=v},set cy(v){cy=v},set cp(v){cp=v},P,cars,peds,K,step,startM,enter,key,get mis(){return mis},get S(){return S},addHeat,set tod(v){tod=v},get wanted(){return wanted}};
+if(HQ){MAT.glow.mul=beamM.mul=1;fixT(scene)}
+window.game={set rain(v){rain=v},gfx,setGfx,POOLS,syncInst,follow,curveV,mkCar,carStep,rmCar,PL,LOC,TWR,shoot,strike,set heat(v){heat=v;wanted=floor(v)},advCut,mgPress,get cutQ(){return cutQ},get mg(){return mg},mgStep,get crew(){return crew},portrait,CAST,PLZ,LMK,MKX,MKZ,dRiv,dStr,ren,scene,cam,MIS,SP,E,ND,route,nearRoad,hgt,solid,off,inRiver,occ,set post(v){postOn=v},set cy(v){cy=v},set cp(v){cp=v},P,cars,peds,K,step,startM,enter,key,get mis(){return mis},get S(){return S},addHeat,set tod(v){tod=v},get wanted(){return wanted}};
 requestAnimationFrame(t=>{last=t;frame(t)});
 }
