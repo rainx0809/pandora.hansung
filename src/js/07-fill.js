@@ -35,7 +35,7 @@ for(let k=0;k<(HQ?250000:110000);k++){const x=rr(-MX+40,MX-40),z=rr(-MZ+50,MZ-50
 // 길에서 먼 들판은 숲과 풀밭
 const wildS=new Uint8Array(WW*WW);function wild(x,z){return!wildS[clamp(floor((x+MX)/32),0,WW-1)+clamp(floor((z+MZ)/32),0,WW-1)*WW]}
 for(const e of E)for(let s=0;s<=e.L;s+=30){const p=at(e,s);for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const i=floor((p.x+MX)/32)+a,j=floor((p.z+MZ)/32)+b;if(i>=0&&j>=0&&i<WW&&j<WW&&hypot(a,b)<3.2)wildS[i+j*WW]=1}}
-for(let i=0;i<GW;i++)for(let j=0;j<GH;j++){const x=i*GC-MX-GMP[0],z=j*GC-MZ-GMP[1];if(x+GMP[0]-HID[0]>-2110&&x+GMP[0]-HID[0]<-1800&&z+GMP[1]-HID[1]>-1735&&z+GMP[1]-HID[1]<-1500){occ[i+j*GW]=3;continue}if(x<-2222&&x>-2330&&z>74&&z<460&&!occ[i+j*GW]){occ[i+j*GW]=3;continue}if(x>-2290&&x<-2080&&z>-340&&z<80&&!(x>-2282&&x<-2110)&&occ[i+j*GW]==3&&(x>-2095||x<-2285))occ[i+j*GW]=4}
+for(let i=0;i<GW;i++)for(let j=0;j<GH;j++){const x=i*GC-MX-GMP[0],z=j*GC-MZ-GMP[1];if(x+GMP[0]-HID[0]>-2110&&x+GMP[0]-HID[0]<-1800&&z+GMP[1]-HID[1]>-1735&&z+GMP[1]-HID[1]<-1500){occ[i+j*GW]=3;continue}if(x<-2222&&x>-2330&&z>74&&z<460&&!occ[i+j*GW]){occ[i+j*GW]=3;continue}if(x>-2290&&x<-2080&&z>-340&&z<80&&!(x>-2282&&x<-2110)&&occ[i+j*GW]==3&&x<-2285)occ[i+j*GW]=4}
 // 숲과 녹지
 for(let k=0;k<(HQ?260000:70000);k++){const x=rr(-MX,MX),z=rr(-MZ,MZ),y=hgt(x,z);if(occ[gi(x,z)]||y<.9||x-GMP[0]<-2010&&x-GMP[0]>-2300&&z-GMP[1]>-350&&z-GMP[1]<90)continue;const f=y>13&&hill(x,z)>2.6||y>32,rv=y<2.2&&dRiv(x,z)<104;if(f||wild(x,z)&&sr()<.62)tree(x,z,rr(1.1,1.9),sr()<.5?2:3,k%3==0);else if(rv?sr()<.08:sr()<.06)tree(x,z,rr(.8,1.3),rp([0,1,1]))}
 // 정류장 쉼터
