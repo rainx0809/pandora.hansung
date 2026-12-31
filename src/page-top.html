@@ -169,6 +169,7 @@ body.film #hud:not(.dim) #big,body.film #hud:not(.dim) #say{opacity:1}
   <div id="nav"><div id="rname"></div><canvas id="mini" width="380" height="380"></canvas><div class="bar"><i id="hp"></i></div><div id="car" hidden><div class="bar"><i id="chp"></i></div></div></div>
   <div id="spd" hidden><svg viewBox="0 0 168 150" aria-hidden="true"><path d="M34 126A66 66 0 1 1 134 126"/><path id="arc" pathLength="100" stroke-dasharray="0 200" d="M34 126A66 66 0 1 1 134 126"/></svg><b id="kmh">0</b><small>km/h</small><div id="bst"><i></i></div><div id="cname"></div><div id="radio"></div></div>
   <div id="cross" hidden></div><div id="ammo"></div>
+  <div id="swh" hidden></div>
   <div id="say"></div><div id="hint" hidden></div>
   <div id="big" hidden><b></b><span></span></div>
   <div id="svd" hidden>저장됨</div>
@@ -200,6 +201,7 @@ body.touch #say{bottom:auto;top:66%;font-size:16px}
 #bst{width:96px;height:6px;border-radius:3px;background:#0009;margin:3px auto 0;overflow:hidden}#bst i{display:block;height:100%;background:#59c8ff;transform-origin:0 50%}#bst.on i{background:#ffb02e}
 #touch #bbt{background:#1d6fa8cc}#touch #bbt.no{opacity:.45}
 #lines{position:absolute;inset:0;pointer-events:none;opacity:0;--a:0deg;background:repeating-conic-gradient(from var(--a) at 50% 52%,#fff0 0 4deg,#ffffff59 4.5deg 4.8deg,#fff0 5.4deg 7deg,#ffffff38 7.3deg 7.5deg,#fff0 8deg 13deg);-webkit-mask:radial-gradient(ellipse 62% 66% at 50% 52%,#0000 62%,#000 118%);mask:radial-gradient(ellipse 62% 66% at 50% 52%,#0000 62%,#000 118%)}
+#swh{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:11px;padding:9px 18px 9px 10px;border-radius:16px;background:var(--glass);white-space:nowrap}#swh[hidden],body.sub #mini,body.touch.sub #rname{display:none}i.ln{flex:none;width:20px;height:20px;border-radius:50%}#swh i{font-style:normal;font-weight:700;color:#fff;min-width:38px;height:38px;border-radius:19px;padding:0 9px;display:grid;place-items:center;font-size:17px}#swh b{display:block;font-size:19px}#swh small{display:block;font-size:14px;color:#e4e7ee;line-height:1.35;font-variant-numeric:tabular-nums}#swh em{font-style:normal;font-size:14px;font-weight:700;color:var(--amber);padding-left:11px;border-left:1px solid #fff3}
 #stn{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 8px #000a;animation:stn .22s ease-out}#stn b{display:block;font-size:26px;font-weight:700}#stn span{font-size:17px;font-weight:700;color:var(--amber)}@keyframes stn{from{transform:translateX(-50%) scale(1.5);opacity:0}}body.film #stn,body.film #lines{visibility:hidden}
 /* 가로 화면: 지도는 왼쪽 위, 할 일은 그 옆, 엄지가 닿는 아래 두 구석에 조작을 모은다 */
 @media(orientation:landscape){body.touch{--e:14px}body.touch #hud{--e:14px}

@@ -49,7 +49,9 @@ node build.mjs
 | 건물 채우기, 숲, 이름표, 지도 그림 | `src/js/07-fill.js` |
 | 창틀, 실외기 같은 건물 부품 | `src/js/07z-detail.js` |
 | 창문 속 실내와 가게 진열창 | `src/js/03b-facade.js` |
-| 가게 이용, 지하철과 버스 타기, 공연 | `src/js/16d-life.js` |
+| 가게 이용, 버스 타기, 공연 | `src/js/16d-life.js` |
+| 지하철: 승강장, 열차, 노선도 앱 | `src/js/16g-subway.js` |
+| 지하철 노선 자료(역 이름, 순서, 위치) | `src/js/04b-subway-data.js` |
 | 교통과 경찰 | `src/js/10-traffic-police.js` |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
 | 화면 구성과 스타일 | `src/page-top.html` |
@@ -59,5 +61,6 @@ node build.mjs
 ## 데이터 출처
 
 - 지하철역 좌표: [nemorize](https://gist.github.com/nemorize/ac5f39ff62b6bf82dc496d10c69b2b46) (CC0 1.0)
+- 지하철 노선과 역 위치, 영문 이름: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [korea-mcp](https://www.npmjs.com/package/korea-mcp)(MIT)가 정리한 자료에서 골라 `src/js/04b-subway-data.js`에 담았다
 - 한강과 하천 물길: [southkorea/seoul-maps](https://github.com/southkorea/seoul-maps) (Apache 2.0)의 행정구역 경계에서 추출해 단순화
 - 3D 렌더링: [Three.js](https://threejs.org) r128 (MIT)
