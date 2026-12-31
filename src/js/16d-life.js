@@ -34,7 +34,7 @@ const EXTRA={photo:['네컷사진 찍기 (₩4,000)',()=>{if(!pay(4000,'네컷�
 function lifeUse(q){if(P.car||P.fly||P.down||ride||cutQ||cine)return null;
   if(inR&&indoor()){const R=RM[inR.k];if(hypot(P.x-R.out[0],P.z-R.out[1])<1.5)return{txt:'나가기',fn:goOut};let b=null,bd=1.7;for(const p of R.pt){const d=hypot(P.x-p[0],P.z-p[1]);if(d<bd){bd=d;b=p}}if(b){const a=b[3];return{txt:b[2],fn:a.startsWith('wear')?()=>{const i=+a.slice(4),l=WEAR[i];if(S.fit==i)return news('이미 입고 있다');S.wr=S.wr||{};if(l.f&&!S.wr[i]){if(!pay(l.f,l.n))return;S.wr[i]=1}wear(i);sfx.coin();news(`${l.n}, 갈아입었다`);save()}:ACT[a]}}return null}
   if(indoor())return null;const at2=(l,r)=>{let b=null,d=r;for(const s of l){const x=s.x??s[0],e=abs(x-P.x);if(e>d)continue;const f=hypot(e,(s.z??s[1])-P.z);if(f<d){d=f;b=s}}return b},busy=wanted||q&&!(q.st&&q.st.t=='go'&&!q.hunt);
-  let s=at2(DOORS,1.8);if(s){const e=EXTRA[s.k];if(e)return busy?null:{txt:e[0],fn:e[1]};return{txt:busy?`${DN[s.k]} (지금은 들어갈 수 없다)`:`${DN[s.k]} 들어가기`,fn:()=>busy?news(wanted?'경찰부터 따돌리자':'하던 일부터 끝내자'):goIn(s.k,[s.x,s.z,s.h??P.h+PI])}}
+  let s=at2(DOORS,1.8);if(s){const e=EXTRA[s.k];if(e)return busy?null:{txt:e[0],fn:e[1]};return{txt:busy?`${s.n||DN[s.k]} (지금은 들어갈 수 없다)`:`${s.n||DN[s.k]} 들어가기`,fn:()=>busy?news(wanted?'경찰부터 따돌리자':'하던 일부터 끝내자'):goIn(s.k,[s.x,s.z,s.h??P.h+PI])}}
   if(s=at2(entL,2.6))return{txt:`${s.n}역 들어가기`,fn:()=>busy?news(wanted?'경찰부터 따돌리자':'하던 일부터 끝내자'):(S.sub=s.k,goIn('sub',[s.x,s.z,s.h]))};
   if(s=at2(STP,3.2))return{txt:`버스 타기 (${s.n})`,fn:()=>{busAt=s;openFon('bus')}};
   if(s=at2(STAL,2))return{txt:s[2],fn:food2(s[2].replace(/ [(].*/,''),s[3],s[4])};

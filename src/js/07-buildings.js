@@ -67,7 +67,7 @@ const WEAR=[{n:'배달 조끼',f:0,s:0x33363d,p:0x23262c,h:0x2a1c14,vest:0xe8702
 const RM={},SUB=[],STP=[],BIG=[],SPB2=new T.SphereGeometry(1,22,16);
 // 들어가는 문, 사람들이 모이는 곳, 지하철 입구, 노점, 거리 공연
 const DOORS=[],CROWD=[],STAL=[],BUSK=[],ENT={};
-const xw=(x,z)=>[XF.x+x*XF.c+z*XF.s,XF.z-x*XF.s+z*XF.c],door=(k,x,z)=>{const[a,b]=xw(x,z);DOORS.push({k,x:a,z:b,h:atan2(XF.s,XF.c)})};
+const xw=(x,z)=>[XF.x+x*XF.c+z*XF.s,XF.z-x*XF.s+z*XF.c],door=(k,x,z,n)=>{const[a,b]=xw(x,z);DOORS.push({k,n,x:a,z:b,h:atan2(XF.s,XF.c)})};
 const sub=(x,z,ry,fn)=>{const X=XF,[a,b]=xw(x,z);setP(a,X.y,b,atan2(X.s,X.c)+ry);fn();XF=X;chunk(X.x,X.z)};
 const stall=(x,z,ry,c,txt,p,h)=>{sub(x,z,ry,()=>{B.flat.box(0,0,0,3.2,1,1.5,0xe4ded0);B.flat.box(0,1,0,3.3,.06,1.6,0xb9bec2);B.flat.prism([[-1.3,2.25],[0,2.9],[1.3,2.25]],3.9,c);for(const a of[-1.55,1.55])for(const b of[-.8,.8])B.flat.box(a,0,b,.07,2.3,.07,0xdddddd);for(let i=0;i<4;i++){B.flat.geo(CYL,-1.1+i*.74,1.1,.1,0x9aa1a5,.3,.14,.3);B.flat.geo(CYL,-1.1+i*.74,1.18,.1,[0xd8402a,0xe8a53a,0xb5622f,0xd98a4a][i],.26,.04,.26)}for(let i=-1;i<2;i++)B.neon.geo(SPH,i*1.1,2.15,.5,0xffe2a0,.11,.13,.11);B.glow.flat(0,.24,1.4,8,7,0xffb060);addCol(0,0,3.2,1.5,2.2);if(txt){const[a,b]=xw(0,1.7);STAL.push([a,b,txt,p,h])}})};
 // 둥근 네모꼴 단면을 쌓아 올린 탑: f(t)=[가로, 세로, 모서리 둥글기 0~1, 돌림]
@@ -143,16 +143,6 @@ const LOC={};{const rel=(a,x,z)=>[a[0]+x,a[1]+z];
  const crown=(x,y,z,w,c)=>{for(const a of[-1,0,1])for(const b of[-1,0,1])if(a||b)box(x+a*(w/2-.4),y,z+b*(w/2-.4),.9,1.3,.9,c)};
  const mark=(n,lon,lat,w,d,fn,ry)=>{const[x,z]=LL(lon,lat);if(ry==null){const r=nearRoad(x,z,e=>!e.br),p=at(r.e,r.s);ry=atan2(p.x-x,p.z-z)}const up=(x,z)=>{const S=sin(ry),K=cos(ry);let y=hgt(x,z),m=y;for(const a of[-.5,0,.5])for(const b of[-.5,0,.5])m=max(m,hgt(x+a*w*K+b*d*S,z-a*w*S+b*d*K));return min(m+.05,y+1.2)},q=place(lon,lat,w,d,ry,()=>{foot(w-1,d-1);fn()},up);if(q)LMK.push([n,...q]);return q};
  const inv=(x,z)=>[(x-DX)/13581+127.0035,37.533-(z-DZ)/17075];
-
- // 서울대학교: 정문 '샤', 행정관, 중앙도서관, 잔디광장
- {const e=E.find(e=>e.b===ND.gwa),[x,z,p]=off(e,e.L-34,0),h=atan2(-p.tx,-p.tz);setP(x,roadY(e,e.L-34),z,h);const c=0x8fa3b0;beam(0,15,-11.5,-1,1.5,1.5,c);beam(0,15,11.5,-1,1.5,1.5,c);beam(0,17.5,0,14,1.5,1.5,c);box(15.5,-1,0,1.5,18.5,1.5,c);box(18,8.2,0,4,1.4,1.4,c);box(18,12,0,4,1.4,1.4,c);for(const q of[-11.3,11.3,15.5])addCol(q,0,1.6,1.6,14);B.neon.box(0,14.2,.9,1,1,.1,0xe6f2ff);const X=XF;plates.push([X.x+15*X.c+1.2*X.s,X.y+3.6,X.z-15*X.s+1.2*X.c,h,'서울대학교']);XF=null;
-  const G=ND.gwa,cx=G.x,cz=G.z,A=[];
-  A.push(place(...inv(cx,cz+52),42,14,PI,()=>{foot(41,13);B.conc.box(0,0,0,38,17,10,0xd8cdb8,0,12);box(0,17,0,39.5,1.4,11.5,0x9b8d78);box(0,0,5.6,13,5,3,0xc9bda6);for(let i=0;i<9;i++)box((i-4)*4.5,0,5.3,.8,17,.8,0xe8dfcd);addCol(0,0,38,11,18);nameP('행정관',5.6,7.3)}));
-  A.push(place(...inv(cx-46,cz+18),46,18,PI/2,()=>{foot(45,17);for(const s of[-1,1]){B.brick.box(s*15,0,0,14,24,13,0xa9705a,0,12);addCol(s*15,0,14,13,25)}B.glass.box(0,12,0,18,12,12,0xaecbdc,0,12);box(0,24,0,46,1.6,14.5,0xd8d2c6);box(0,11.2,0,17,1,13,0xd8d2c6);wins(16,13,9,6.2,7,0xffe2b0);nameP('중앙도서관',26.6,7.4)}));
-  A.push(place(...inv(cx+44,cz+16),34,16,-PI/2,()=>{foot(33,15);B.conc.box(0,0,0,31,21,11,0xe6e1d5,0,12);box(0,21,0,32,1.2,12,0x9fb0a4);addCol(0,0,31,11,22);nameP('자연과학대학',5.6,5.8)}));
-  place(...inv(cx,cz+27),34,18,0,()=>{lawn(0,0,32,16);for(const s of[-1,1])box(s*13,.2,9.4,5,.5,.8,0xa67c4e);cyl(.12,.12,11,0,0,-6,0xd9dde0);box(1.5,9,-6,2.8,1.8,.08,0xf4f4f2)});
-  for(const[X,Z,R]of[[cx,cz+30,66],[x,z,24]])for(let a=-R;a<=R;a+=2)for(let b=-R;b<=R;b+=2)if(a*a+b*b<R*R){const q=gi(X+a,Z+b);if(!occ[q])occ[q]=4}for(let i=0;i<34;i++){const a=i*2.4,r=26+i%7*5,X=cx+cos(a)*r,Z=cz+30+sin(a)*r;if(occ[gi(X,Z)]==4)tree(X,Z,1.1+i%4*.12,i%3)}
-  LMK.push(['서울대학교',cx,cz-6])}
 
  // 홍대: 정문이 뚫린 홍문관, 걷고 싶은 거리 무대
  mark('홍익대학교',126.9252,37.5513,46,20,()=>{for(const s of[-1,1]){B.conc.box(s*15.5,0,0,13,46,15,0xd3cdc1,0,12);addCol(s*15.5,0,13,15,47)}B.conc.box(0,19,0,18.2,27,15,0xc9c3b6,0,12);box(0,18.2,0,18,.9,15.4,0x7c7469);box(0,46,0,45,1.4,16,0x8d867b);for(const s of[-1,1])for(let k=0;k<5;k++)B.neon.box(s*8.8,3+k*3,7.6,.18,1.8,.1,0xffe2b0);B.glow.flat(0,.2,6,20,16,0xffd9a0);nameP('홍익대학교',20.4,7.8)});
