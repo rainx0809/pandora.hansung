@@ -13,7 +13,7 @@ const SETS=[['게임',[['운전 도움','쉽고 안 미끄러지는 운전. 끄�
  ['소리',[['전체 소리','','rg',()=>opt.vol,v=>setOpt({vol:v}),[0,100]],['음악','라디오와 배경 음악','rg',()=>opt.mus,v=>setOpt({mus:v}),[0,100]]]]];
 const syncs=[];const menuSync=()=>syncs.forEach(f=>f());
 const PANEL={
- map(b){const c=mel('canvas');c.width=1400;c.height=1017;c.id='full';b.append(c);const l=mel('div','leg');for(const[i,k,n]of[['!','#e23a2e','목적지'],['식','#d2691e','포장마차'],['차','#8a7a12','정비소'],['집','#111','아지트']]){const s=mel('span'),d=mel('i','',i);d.style.background=k;s.append(d,n);l.append(s)}b.append(l);drawMap(c.getContext('2d'),1400,1,true)},
+ map(b){mapUI(b,{w:1500,h:900,big:1,go:()=>{const y=b.scrollTop;openPan('map',false);b.scrollTop=y}})},
  // 저장 칸: 지우기, 덮어쓰기, 불러오기는 한 번 더 눌러야 실행된다
  sav(b){const at=t=>new Date(t).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}),pt=t=>t>=3600?`${floor(t/3600)}시간 ${floor(t%3600/60)}분`:`${max(1,floor((t||0)/60))}분`,re=(m,i)=>{const y=b.scrollTop;openPan('sav',false);b.scrollTop=y;$('svm').textContent=m;const e=b.querySelectorAll('.slot')[i-1];const f=e&&e.querySelector('button');if(f)f.focus({preventScroll:true})};
   for(let i=1;i<=SLOTS;i++){const s=slot(i),e=mel('div','slot'),t=mel('div','tx'),g=mel('div','bs');if(s&&s.th&&/^data:image\/jpeg/.test(s.th)){const m=mel('img');m.src=s.th;m.alt='';e.append(m)}else e.append(mel('span','no',i));
@@ -43,6 +43,7 @@ function pause(v){if(cutQ||cine||mg||!$('cr').hidden)return;if(v&&started&&!paus
 function playCh(i){if(!started)return begin(load(),i);$('menu').hidden=true;pause(false);if(P.car)leave(true);unfly();[P.x,P.z]=MIS[i].at.p;P.gy=hgt(P.x,P.z);if(i>3)S.gun=1;startM(i)}
 for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(!started)audio()},{once:true});
 $('ver').textContent='버전 '+VER;
+$('mini').onclick=()=>{if(started&&!paused&&!SW.on){pause(true);openPan('map')}};
 $('mback').onclick=()=>openPan('');
 // 방향키, Enter, Esc로도 고를 수 있다
 $('menu').addEventListener('pointerover',e=>{if(e.pointerType=='mouse'){const b=e.target.closest('#mnav button,.ch,.row');if(b&&!b.disabled&&b.tagName=='BUTTON'&&document.activeElement!==b)b.focus({preventScroll:true})}});

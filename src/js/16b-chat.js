@@ -17,7 +17,7 @@ const CHAT=[
  [{l:[[0,'지금 몇 시예요? 아니, 며칠이에요?'],[1,'하늘 본 지 오래되셨구나.'],[0,'하늘이 원래 저렇게 해상도가 높았어요?']],q:[['산책 좀 하세요','지금 그게 산책이었어요. 편의점까지요.'],['저도 어제 처음 알았어요','동지네요. 이거 받으세요, 쿠폰이에요.',tip(3000,'쿠폰을 현금으로 바꿨다')]]}],
  [{l:[[0,'한 바퀴만 봐 주실래요? 다음 주가 공연이라서요.'],[1,'전 춤은 몰라요. 넘어지는 건 전문인데.'],[0,'넘어졌다가 일어나는 게 춤이에요.']]}]];
 let guest=null;const canChat=p=>p.role=='walk'&&p.st=='walk'&&!p.down&&!p.hide&&near(p)<2.4;
-function chat(p){const i=max(0,LOOKS.indexOf(p.look)),n=WHO[i],c=pick(CHAT[i]);if(p.quiet>clockT){say3(p,pick(['또 만났네요!','이제 가 봐야 해서요.','몸조심해요!']));return}p.quiet=clockT+90;guest=p;p.who=n;p.role='guest';P.mx=P.mz=0;P.sp=0;P.h=atan2(p.x-P.x,p.z-P.z);
+function chat(p){const i=VLOOK.has(p.look)?3:max(0,LOOKS.indexOf(p.look)),n=WHO[i],c=pick(CHAT[i]);if(p.quiet>clockT){say3(p,pick(['또 만났네요!','이제 가 봐야 해서요.','몸조심해요!']));return}p.quiet=clockT+90;guest=p;p.who=n;p.role='guest';P.mx=P.mz=0;P.sp=0;P.h=atan2(p.x-P.x,p.z-P.z);
   const L=a=>a.map(([k,t])=>[k?D:n,t]),bye=()=>{p.role='walk';p.st='walk';guest=null};cut(L(c.l),k=>{if(!c.q)return bye();const o=c.q[k];cut(L([[1,o[0]],[0,o[1]]]),()=>{bye();if(o[2])o[2]()})},c.q&&{who:D,q:'뭐라고 할까?',o:c.q.map((o,k)=>[k,o[0]])})}
 const RIDE={'야근한 회사원':[['기사님, 회사만 아니면 어디든 좋아요…','일단 집으로 모실게요.']],'등산객 어르신':[['기사 양반, 내가 길은 다 알아!','네, 내비 끄겠습니다.']],'늦은 수험생':[['저 늦으면 인생이 끝나요!','안 끝나요. 벨트부터 매요.']],'공항 가는 손님':[['비행기가 한 시간 남았는데, 될까요?','꽉 잡으세요.']]};
 const HAND=[['어? 벌써 왔어요? 아직 배도 안 고픈데!','식기 전에 드세요.'],['국물 안 샜어요?','제 목숨보다 소중히 들고 왔습니다.'],['리뷰에 별 다섯 개 드릴게요!','별 말고 젓가락 확인부터요.']];

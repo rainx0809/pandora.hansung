@@ -113,19 +113,76 @@ function facade(kind){
   const orm=tex(cv(S,S,g=>{g.fillStyle=n==8?'rgb(0,120,150)':'rgb(0,225,0)';g.fillRect(0,0,S,S);for(const[X,Y,a,b]of win){g.fillStyle=n==8?`rgb(0,${rr(14,34)|0},190)`:'rgb(0,28,120)';g.fillRect(X,Y,a,b);if(n!=8){g.fillStyle='rgb(0,110,40)';for(let q=0;q<=pane;q++)g.fillRect(X+a*q/pane-1.6,Y,3.2,b)}}}),1,1);
   return M({map:tex(map,1),emissiveMap:tex(em,1),emissive:0xffffff,emissiveIntensity:0,vertexColors:true,normalMap:nt,normalScale:new T.Vector2(1,1),roughnessMap:orm,metalnessMap:orm,roughness:1,metalness:1,envMapIntensity:n==8?1.15:.9})
 }
-const SIGNS='닭치고배달,커피한사발,할매순대국,왕대박노래방,렉걸려PC방,가람약국,형제철물,산골막국수,영수학원,한판당구,눈물의떡볶이,버거워버거,참새포차,번개세탁소,천원도없소,미소치과,새벽감자탕,호랑이도장,우주전당포,복권명당,불가마찜질방,별채고시원,영끌부동산,또왔네편의점,분칠나라,북극냉면,김밥지옥,소라횟집,연탄구이,오락실,꽃마을,막내곱창'.split(',');
-const SC=[['#e2231a','#fff'],['#0e7a4b','#fff'],['#ffd21f','#201a10'],['#1b3fae','#fff'],['#fff','#d0211a'],['#f26a1b','#fff'],['#d61f73','#fff'],['#161616','#7ff5d2'],['#fff','#1b3fae'],['#5a1fa8','#ffe34d']];
+// 동네 가게 간판: 이름|작은 글씨|바탕|글씨|종류|그림|글꼴|포인트 색
+// 종류: p 플렉스(뒤에서 빛나는 판), c 입체 글자, w 나무판, n 네온, m 흰 판에 색 띠(병원, 약국, 학원)
+const SHP=`닭치고배달|치킨 · 호프|#d9261c|#fff|p|닭|do|#ffd21f
+커피한사발|COFFEE & DESSERT|#3b2a20|#f3e6cf|c|잔|do|#c98a4a
+할매순대국|since 1978 · 24시|#f7c81e|#a3160f|p|그릇|bh|#a3160f
+왕대박 노래방|최신 반주기 · 지하 1층|#1a1030|#ff5ad0|n|음표|gu|#5ae0ff
+렉걸려 PC방|RTX 전 좌석 · 24시|#10141c|#6af0ff|n|모니터|gu|#ff4a6a
+가람약국|처방 조제 · 건강 상담|#fff|#138a4a|m|십자|bh|#138a4a
+형제철물|열쇠 · 수도 · 전기|#1b4fa8|#fff|p|공구|bh|#ffd21f
+산골막국수|직접 뽑은 메밀|#5a3b22|#f6ead2|w|그릇|na|#d9b06a
+수학의 정상|초 · 중 · 고 입시 전문|#fff|#1d3f9a|m|책|bh|#e0332a
+한판당구|대대 · 중대 전 테이블|#0f5a3a|#fff|p|공|do|#ffd21f
+눈물의 떡볶이|순대 · 튀김 · 어묵|#e8371f|#fff|p|그릇|ju|#ffe04a
+버거워버거|HANDMADE BURGER|#1f1d1b|#ffb62e|c|빵|do|#ffb62e
+참새포차|안주 일절 · 소주 한잔|#7a1f18|#ffe7b0|w|잔|na|#ffd21f
+번개세탁소|운동화 · 이불 · 수선|#1677c8|#fff|p|옷|ju|#fff36a
+천원도 없소|생활용품 백화점|#e01f2d|#fff|p|별|bh|#fff
+미소치과의원|임플란트 · 교정 · 야간진료|#fff|#1f8fc0|m|이|do|#1f8fc0
+새벽감자탕|뼈해장국 · 24시간|#a81a14|#ffe34d|p|그릇|bh|#fff
+호랑이 태권도|유치부 · 초등부 모집|#f6f4ee|#16181c|m|별|bh|#d8262a
+우주전당포|금 · 명품 · 시계 대출|#111317|#ffd24a|c|별|bh|#ffd24a
+복권명당|1등 7번 배출점|#0f6ab4|#fff|p|별|bh|#ffe04a
+불가마 찜질방|사우나 · 수면실|#b9281c|#fff|p|불|bh|#ffc23a
+별채고시원|월 35만원부터|#f3efe4|#2b5a3a|m|집|do|#2b5a3a
+영끌부동산|매매 · 전세 · 월세|#17803f|#fff|p|집|bh|#ffe04a
+또왔네 편의점|24 HOURS|#f2f4f2|#0f7a4a|m|봉투|do|#f0672a
+분칠나라|화장품 할인 매장|#ef8fb4|#fff|c|꽃|ju|#fff
+북극냉면|물냉면 · 비빔냉면|#e8f1f5|#1b4a86|m|그릇|bh|#c9302a
+김밥지옥|24시 분식|#f2751d|#fff|p|김밥|ju|#1f6a34
+소라횟집|활어 · 모둠회 · 매운탕|#0d3f7a|#fff|p|물고기|bh|#ffe04a
+연탄구이|생고기 · 껍데기|#1d1a18|#ff6a2e|c|불|na|#ff6a2e
+오락실|GAME ZONE|#1a1440|#ffe14a|n|별|gu|#ff5ad0
+꽃마을|꽃다발 · 화환 전국 배달|#f4efe4|#c2417a|m|꽃|ju|#4f9a4a
+막내곱창|소곱창 · 막창|#2a1a14|#ffd9a0|w|불|na|#e8502a
+튼튼 정형외과|도수치료 · 물리치료|#fff|#0e6e8c|m|십자|do|#0e6e8c
+한빛안과|라식 · 백내장|#fff|#2450b0|m|눈|do|#2450b0
+고운 피부과|3F · 레이저|#f7f1ee|#8a4a6a|c|꽃|my|#8a4a6a
+영어의 신|중고등 내신 · 수능|#14285a|#fff|p|책|bh|#ffd21f
+피아노 마을|음악학원|#fff7e2|#5a3a8a|m|음표|ju|#e07a2a
+전주콩나물국밥|아침 식사 됩니다|#f4c21a|#3a2212|p|그릇|bh|#b0201a
+황금마차 족발|보쌈 · 막국수 배달|#1e5a34|#ffe24a|p|불|bh|#fff
+원조 닭한마리|칼국수 사리|#8a1a14|#fff|p|닭|na|#ffd21f
+스시 하루|SUSHI & SAKE|#22201e|#e9dcc2|w|물고기|my|#c9302a
+만리장성|중화요리 · 신속 배달|#b3141a|#ffd84a|p|그릇|my|#ffd84a
+헤어 가위손|HAIR SALON|#f3f1ec|#1c1c1e|c|가위|gu|#d0437a
+네일해|NAIL & LASH|#f6d4dc|#7a2f4a|c|꽃|ju|#fff
+근육공장 휘트니스|1년 회원권 특가|#101214|#c8f03a|c|힘|gu|#c8f03a
+24시 코인빨래방|SELF LAUNDRY|#19b0c8|#fff|p|옷|ju|#fff
+아랫목 삼겹살|국내산 생삼겹|#c23a1a|#fff|p|불|do|#ffe04a
+월세왕 공인중개사|상가 · 오피스텔|#1d57b8|#fff|p|집|bh|#ffe04a`.split('\n').map(l=>l.split('|')),SIGNS=SHP.map(s=>s[0]);
 const FONT="'Black Han Sans','Noto Sans KR','Noto Sans CJK KR',sans-serif";
-const SX=HQ?2:1,hAtlas=cv(1024*SX,1024*SX,g=>g.scale(SX,SX)),vAtlas=cv(1024*SX,1024*SX,g=>g.scale(SX,SX));let hT,vT;
-function paintSigns(ov){
-  let g=hAtlas.getContext('2d');g.textAlign='center';g.textBaseline='middle';
-  SIGNS.forEach((s0,i)=>{const s=ov?ov[i%ov.length]:s0;const x=i%4*256,y=floor(i/4)*128,c=SC[(i*7+3)%SC.length];g.fillStyle=c[0];g.fillRect(x,y,256,128);{const r=g.createLinearGradient(0,y,0,y+128);r.addColorStop(0,'#ffffff38');r.addColorStop(.45,'#fff0');r.addColorStop(1,'#00000042');g.fillStyle=r;g.fillRect(x,y,256,128)}g.strokeStyle='#0006';g.lineWidth=5;g.strokeRect(x+2,y+2,252,124);g.strokeStyle=c[1];g.lineWidth=2.5;if(i%3)g.strokeRect(x+9,y+10,238,108);const sb=['24시 영업','2층','since 1998','포장 됩니다','원조','신장개업','단체 환영','주차 가능'][i%8];g.fillStyle='#0005';g.font=`${i%3?56:62}px ${FONT}`;g.fillText(s,x+131,y+(i%3?58:67),218);g.fillStyle=c[1];g.fillText(s,x+128,y+(i%3?55:64),218);if(i%3){g.font=`17px ${FONT}`;g.globalAlpha=.88;g.fillText(sb+'  ·  '+(i*137%900+100)+'-'+(i*7919%9000+1000),x+128,y+101,220);g.globalAlpha=1}});
+const FN={bh:FONT,do:`'Do Hyeon',${FONT}`,ju:`'Jua',${FONT}`,gu:`'Gugi',${FONT}`,na:`'East Sea Dokdo','Nanum Brush Script',${FONT}`,my:`'Song Myung','Nanum Myeongjo','Noto Serif KR',serif`},SFN="700 1px 'Noto Sans KR','Noto Sans CJK KR',sans-serif";
+const SX=HQ?1:.5,hAtlas=cv(2048*SX,2048*SX,g=>g.scale(SX,SX)),vAtlas=cv(2048*SX,1024*SX,g=>g.scale(SX,SX));let hT,vT;
+// 간판 그림: 가운데 (0,0), 반지름 40 안에 그린다
+const ICO={닭:g=>{g.beginPath();g.ellipse(-2,8,26,21,0,0,7);g.arc(20,-14,13,0,7);g.fill();g.beginPath();g.moveTo(-22,2);g.lineTo(-42,-22);g.lineTo(-14,-10);g.fill();g.fillRect(-6,26,4,14);g.fillRect(6,26,4,14);g.beginPath();g.moveTo(32,-15);g.lineTo(42,-11);g.lineTo(32,-7);g.fill();for(let i=0;i<3;i++){g.beginPath();g.arc(13+i*7,-28,5,0,7);g.fill()}},잔:g=>{g.beginPath();g.moveTo(-26,-16);g.lineTo(20,-16);g.lineTo(14,30);g.lineTo(-20,30);g.fill();g.lineWidth=6;g.beginPath();g.arc(20,2,11,-1.5,1.5);g.stroke();for(let i=0;i<3;i++){g.lineWidth=4;g.beginPath();g.moveTo(-16+i*12,-22);g.quadraticCurveTo(-22+i*12,-30,-16+i*12,-38);g.stroke()}},그릇:g=>{g.beginPath();g.arc(0,2,34,0,PI);g.fill();g.fillRect(-14,34,28,6);g.fillRect(-38,-4,76,6);g.lineWidth=4;for(let i=0;i<3;i++){g.beginPath();g.moveTo(-14+i*14,-10);g.quadraticCurveTo(-22+i*14,-22,-14+i*14,-34);g.stroke()}},음표:g=>{g.beginPath();g.ellipse(-16,24,13,10,-.3,0,7);g.ellipse(20,16,13,10,-.3,0,7);g.fill();g.fillRect(-8,-30,6,54);g.fillRect(28,-38,6,54);g.beginPath();g.moveTo(-8,-30);g.lineTo(34,-38);g.lineTo(34,-24);g.lineTo(-8,-16);g.fill()},모니터:g=>{g.lineWidth=6;g.strokeRect(-36,-30,72,46);g.fillRect(-6,16,12,14);g.fillRect(-22,30,44,6);g.beginPath();g.moveTo(-8,-18);g.lineTo(14,-7);g.lineTo(-8,4);g.fill()},십자:g=>{g.fillRect(-12,-36,24,72);g.fillRect(-36,-12,72,24)},공구:g=>{g.rotate(.7);g.fillRect(-6,-20,12,58);g.fillRect(-24,-36,48,18)},책:g=>{g.beginPath();g.moveTo(0,-20);g.quadraticCurveTo(-20,-34,-40,-24);g.lineTo(-40,24);g.quadraticCurveTo(-20,14,-2,28);g.lineTo(-2,-18);g.moveTo(2,-18);g.quadraticCurveTo(20,-34,40,-24);g.lineTo(40,24);g.quadraticCurveTo(20,14,2,28);g.fill()},공:g=>{g.beginPath();g.arc(0,0,34,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(0,0,17,0,7);g.fill();g.fillStyle='#111';g.font='800 26px sans-serif';g.fillText('8',0,2)},빵:g=>{g.beginPath();g.arc(0,-4,36,PI,0);g.fill();g.fillRect(-38,2,76,9);g.beginPath();g.moveTo(-36,16);g.lineTo(36,16);g.lineTo(28,34);g.lineTo(-28,34);g.fill()},옷:g=>{g.beginPath();g.moveTo(-14,-32);g.lineTo(14,-32);g.lineTo(40,-16);g.lineTo(30,2);g.lineTo(20,-4);g.lineTo(20,34);g.lineTo(-20,34);g.lineTo(-20,-4);g.lineTo(-30,2);g.lineTo(-40,-16);g.fill()},별:g=>{g.beginPath();for(let k=0;k<10;k++){const a=k*PI/5-PI/2,r=k%2?16:40;g.lineTo(cos(a)*r,sin(a)*r)}g.fill()},이:g=>{g.beginPath();g.moveTo(-30,-22);g.quadraticCurveTo(-16,-40,0,-28);g.quadraticCurveTo(16,-40,30,-22);g.quadraticCurveTo(36,0,22,14);g.lineTo(16,38);g.quadraticCurveTo(8,38,6,16);g.quadraticCurveTo(0,6,-6,16);g.quadraticCurveTo(-8,38,-16,38);g.lineTo(-22,14);g.quadraticCurveTo(-36,0,-30,-22);g.fill()},불:g=>{g.beginPath();g.moveTo(2,-40);g.quadraticCurveTo(34,-10,28,14);g.quadraticCurveTo(22,40,0,38);g.quadraticCurveTo(-26,38,-28,12);g.quadraticCurveTo(-26,-6,-12,-14);g.quadraticCurveTo(-8,-2,-2,-4);g.quadraticCurveTo(8,-18,2,-40);g.fill()},집:g=>{g.beginPath();g.moveTo(0,-38);g.lineTo(42,-2);g.lineTo(30,-2);g.lineTo(30,34);g.lineTo(8,34);g.lineTo(8,10);g.lineTo(-8,10);g.lineTo(-8,34);g.lineTo(-30,34);g.lineTo(-30,-2);g.lineTo(-42,-2);g.fill()},봉투:g=>{g.fillRect(-28,-12,56,48);g.lineWidth=6;g.beginPath();g.arc(0,-12,16,PI,0);g.stroke()},꽃:g=>{for(let k=0;k<6;k++){g.beginPath();g.ellipse(cos(k*PI/3)*20,sin(k*PI/3)*20,15,11,k*PI/3,0,7);g.fill()}g.globalAlpha=.55;g.fillStyle='#fff';g.beginPath();g.arc(0,0,10,0,7);g.fill();g.globalAlpha=1},김밥:g=>{g.beginPath();g.arc(0,0,37,0,7);g.fill();g.fillStyle='#fbf6e8';g.beginPath();g.arc(0,0,29,0,7);g.fill();for(const[x,y,c]of[[-9,-6,'#f2b21a'],[9,-6,'#e2542a'],[0,9,'#3f8f3f']]){g.fillStyle=c;g.beginPath();g.arc(x,y,9,0,7);g.fill()}},물고기:g=>{g.beginPath();g.ellipse(-6,0,30,18,0,0,7);g.fill();g.beginPath();g.moveTo(18,0);g.lineTo(42,-18);g.lineTo(42,18);g.fill();g.fillStyle='#0006';g.beginPath();g.arc(-22,-4,4,0,7);g.fill()},눈:g=>{g.lineWidth=7;g.beginPath();g.moveTo(-40,0);g.quadraticCurveTo(0,-38,40,0);g.quadraticCurveTo(0,38,-40,0);g.stroke();g.beginPath();g.arc(0,0,13,0,7);g.fill()},가위:g=>{g.lineWidth=6;for(const s of[-1,1]){g.beginPath();g.arc(s*16,24,11,0,7);g.stroke();g.beginPath();g.moveTo(s*10,15);g.lineTo(-s*16,-36);g.stroke()}},힘:g=>{g.fillRect(-20,-5,40,10);for(const s of[-1,1]){g.fillRect(s*24-6,-26,12,52);g.fillRect(s*35-4,-17,8,34)}}};
+const icon=(g,k,x,y,s,c)=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=g.strokeStyle=c;g.lineCap=g.lineJoin='round';(ICO[k]||ICO.별)(g);g.restore()};
+// 글자 한 줄을 종류에 맞게: 입체 글자는 옆면과 그림자, 네온은 번지는 빛
+function sgText(g,t,x,y,mw,px,ty,fg,f,ac){g.font=`${px}px ${FN[f]||FONT}`;g.lineJoin='round';const T1=(c,dx,dy)=>{g.fillStyle=c;g.fillText(t,x+dx,y+dy,mw)};if(ty=='c'){g.save();g.shadowColor=ac;g.shadowBlur=22;T1(fg,0,0);g.restore();for(let k=6;k>0;k--)T1('#0000002e',k*.8,k);for(let k=3;k>0;k--)T1('#8d8a84',k*.7,k*.8);T1(fg,0,0)}else if(ty=='n'){g.save();g.shadowColor=fg;for(const b of[34,16,6]){g.shadowBlur=b;T1(fg,0,0)}g.restore();g.globalAlpha=.6;g.strokeStyle='#fff';g.lineWidth=2.2;g.strokeText(t,x,y,mw);g.globalAlpha=1}else if(ty=='w'){T1('#0008',3,4);T1(fg,0,0)}else{T1('#00000030',2.5,3.5);T1(fg,0,0)}}
+function sgBack(g,w,h,ty,bg,ac,i,v){g.fillStyle=bg;g.fillRect(0,0,w,h);if(ty=='p'){const q=v?g.createLinearGradient(0,0,w,0):g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#00000026');q.addColorStop(.22,'#ffffff24');q.addColorStop(.5,'#ffffff10');q.addColorStop(.8,'#ffffff1c');q.addColorStop(1,'#00000030');g.fillStyle=q;g.fillRect(0,0,w,h);for(let k=1;k<(v?6:4);k++){g.fillStyle='#ffffff12';v?g.fillRect(0,h*k/6-14,w,28):g.fillRect(w*k/4-26,0,52,h)}}else if(ty=='w'){for(let k=0;k<(v?4:5);k++){const a=(v?w:h)/(v?4:5);g.fillStyle=k%2?'#0000001e':'#ffffff10';v?g.fillRect(k*a,0,a,h):g.fillRect(0,k*a,w,a);g.fillStyle='#00000055';v?g.fillRect(k*a,0,2,h):g.fillRect(0,k*a,w,2)}g.strokeStyle='#00000022';g.lineWidth=1.4;for(let k=0;k<26;k++){const y=(k*37.7+i*13)%(v?w:h);g.beginPath();if(v){g.moveTo(y,0);g.bezierCurveTo(y+7,h*.3,y-7,h*.6,y+3,h)}else{g.moveTo(0,y);g.bezierCurveTo(w*.3,y+7,w*.6,y-7,w,y+3)}g.stroke()}}else if(ty=='c'||ty=='n'){for(let k=0;k<(v?h:w);k+=v?64:128){g.fillStyle='#0000002c';v?g.fillRect(0,k,w,2):g.fillRect(k,0,2,h);g.fillStyle='#ffffff10';v?g.fillRect(0,k+2,w,2):g.fillRect(k+2,0,2,h)}if(ty=='n'){g.save();g.strokeStyle=ac;g.shadowColor=ac;g.shadowBlur=14;g.lineWidth=3.5;g.strokeRect(9,9,w-18,h-18);g.restore()}}else{g.fillStyle=ac;v?(g.fillRect(0,0,w,10),g.fillRect(0,h-26,w,26)):(g.fillRect(0,h-13,w,13),g.fillRect(0,0,w,5))}}
+function paintSigns(ov){let g=hAtlas.getContext('2d');g.textBaseline='middle';const tel=i=>`02)${i*137%900+100}-${i*7919%9000+1000}`;
+  SHP.forEach((S0,i)=>{const[,sb,bg,fg,ty,ic,f,ac]=S0,s=ov?ov[i%ov.length]:S0[0],H=2048/12,W=512;g.save();g.translate(i%4*W,floor(i/4)*H);g.beginPath();g.rect(0,0,W,H);g.clip();sgBack(g,W,H,ty,bg,ac,i);const L=i%5!=3,x0=L?118:26,cx=L?300:W/2,mw=L?360:460,tl=(ty=='p'||ty=='m')&&i%3!=1,n=[...s].length,px=min(tl?84:94,mw/n*1.12+8);
+   if(L){if(ty=='p'&&i%2){g.fillStyle=ac;g.beginPath();g.arc(62,H*.47,47,0,7);g.fill();icon(g,ic,62,H*.47,.84,ac=='#fff'||ac=='#ffd21f'||ac=='#ffe04a'||ac=='#ffd84a'||ac=='#fff36a'||ac=='#ffc23a'||ac=='#ffe34d'?bg:'#fff')}else icon(g,ic,62,H*(ty=='p'&&i%4==2?.35:.47),ty=='p'&&i%4==2?1:1.12,ty=='p'||ty=='n'?ac:fg)}
+   g.textAlign='center';sgText(g,s,cx,H*(ty=='m'?.4:.41),mw,ty=='c'&&f=='my'?px*.9:f=='na'?px*1.16:px,ty,fg,f,ac);g.font=SFN.replace('1px',(ty=='c'?21:24)+'px');const y=H*.81;if(ty=='p'&&i%4==2){g.fillStyle='#fff';g.fillRect(0,H*.7,W,H*.3);g.fillStyle='#c4161c';g.fillText(sb+'   ☎ '+tel(i),W/2,H*.85,480)}else{g.fillStyle=ty=='p'?(ac=='#fff'?fg:ac):fg;g.globalAlpha=.94;g.fillText(tl?sb+'   ☎ '+tel(i):sb,cx,y,mw);g.globalAlpha=1}g.restore()});
+  // 세로로 튀어나온 간판
   g=vAtlas.getContext('2d');g.textAlign='center';g.textBaseline='middle';
-  SIGNS.forEach((s0,i)=>{const s=ov?ov[(i*3+1)%ov.length].replace(/ /g,''):s0;const x=i%16*64,y=floor(i/16)*512,c=SC[(i*3+1)%SC.length];g.fillStyle=c[0];g.fillRect(x,y,64,512);const k=min(80,480/s.length);g.fillStyle=c[1];g.font=`${min(52,k*.85)}px ${FONT}`;[...s].forEach((ch,j)=>g.fillText(ch,x+32,y+256+(j-(s.length-1)/2)*k,56))});
+  for(let i=0;i<32;i++){const S0=SHP[(i*3+1)%SHP.length],[,sb,bg,fg,ty,ic,f,ac]=S0,s=(ov?ov[(i*3+1)%ov.length]:S0[0]).replace(/ /g,''),W=128,H=512;g.save();g.translate(i%16*W,floor(i/16)*H);g.beginPath();g.rect(0,0,W,H);g.clip();sgBack(g,W,H,ty,bg,ac,i,1);g.fillStyle=ty=='m'?ac:'#ffffff';if(ty=='p'){g.beginPath();g.arc(64,62,45,0,7);g.fill();icon(g,ic,64,62,.8,bg)}else icon(g,ic,64,64,.98,ty=='n'?ac:fg);const c=[...s],k=min(92,360/c.length);c.forEach((ch,j)=>sgText(g,ch,64,304+(j-(c.length-1)/2)*k-4,112,min(92,k*1.02),ty,fg,f,ac));g.font=SFN.replace('1px','19px');g.fillStyle=ty=='m'?'#fff':fg;g.fillText(`${i%4+2}층`,64,497,110);g.restore()}
   if(hT)hT.needsUpdate=vT.needsUpdate=true;
 }
 paintSigns();hT=tex(hAtlas);vT=tex(vAtlas);
-const hUV=i=>{const u=i%4/4,v=1-floor(i/4)/8;return[[u,v-.125],[u+.25,v-.125],[u+.25,v],[u,v]]},vUV=i=>{const u=i%16/16,v=1-floor(i/16)/2;return[[u,v-.5],[u+1/16,v-.5],[u+1/16,v],[u,v]]};
+const hUV=i=>{const u=i%4/4,v=1-floor(i/4)/12,e=.0012;return[[u+e,v-1/12+e],[u+.25-e,v-1/12+e],[u+.25-e,v-e],[u+e,v-e]]},vUV=i=>{const u=i%16/16,v=1-floor(i/16)/2,e=.001;return[[u+e,v-.5+e],[u+1/16-e,v-.5+e],[u+1/16-e,v-e],[u+e,v-e]]};
 // 가게 앞면 8종
 const sfC=cv(1024,1024,g=>{for(let k=0;k<8;k++){const x=k%2*512,y=floor(k/2)*256,w=['#ffe9c0','#e8f4ff','#ffd9a0','#fff6e0','#ffcf9a','#f5fbff','#ffe2b8','#f2e2ff'][k];g.fillStyle=['#2b2622','#e9e6df','#4a2f1f','#22313a','#6b1f1a','#dfe3e4','#3a3f2a','#1c1c20'][k];g.fillRect(x,y,512,256);
   const r=g.createLinearGradient(0,y,0,y+256);r.addColorStop(0,w);r.addColorStop(1,'#8a6a48');for(const[a,b]of[[14,300],[330,166]]){g.fillStyle=r;g.fillRect(x+a,y+16,b,b==166?236:206)}

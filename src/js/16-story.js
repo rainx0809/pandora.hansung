@@ -136,7 +136,7 @@ const MIS=[
 
 /* ═════ 진행 장치 ═════ */
 let mis=null,job=null,use=null,cutQ=null,crew=[],rain=0,rainT=0,shotT=0;
-const target=()=>{if(mis)return mis.tg||way;if(job)return job.p;if(ev)return ev.tg;if(way)return way;const m=MIS[S.mi];return m?m.at.p:null};
+const target=()=>{if(way&&way.u)return way;if(mis)return mis.tg||way;if(job)return job.p;if(ev)return ev.tg;if(way)return way;const m=MIS[S.mi];return m?m.at.p:null};
 const markG=new T.CylinderGeometry(2.6,2.6,3.2,28,1,true),markM=new T.MeshBasicMaterial({color:0xe23a2e,transparent:true,opacity:.42,side:T.DoubleSide,depthWrite:false,fog:false}),mark=new T.Mesh(markG,markM);
 const arrow=new T.Mesh(new T.ConeGeometry(1,1.8,4),new T.MeshBasicMaterial({color:0xffc257,fog:false}));arrow.rotation.x=PI;scene.add(mark,arrow);
 const boxG=(()=>{const b=new Batch();b.box(0,0,0,.9,.55,.6,0x3c4a35);b.box(0,.55,0,.94,.1,.64,0x2b3626);b.box(0,.25,.31,.2,.16,.04,0xd9b35c);return b.build()})();

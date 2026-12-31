@@ -53,6 +53,15 @@ node build.mjs
 | 지하철: 승강장, 열차, 노선도 앱 | `src/js/16g-subway.js` |
 | 지하철 노선 자료(역 이름, 순서, 위치) | `src/js/04b-subway-data.js` |
 | 교통과 경찰 | `src/js/10-traffic-police.js` |
+| 버스 노선, 정류장에서 타고 내리는 사람 | `src/js/10b-bus.js` |
+| 전동킥보드, 불법주차, 꼬리물기, 무단횡단 | `src/js/08c-kick.js` |
+| 경복궁과 광화문 | `src/js/07-c-gyeongbok.js` (광화문 건물은 `05c-korean.js`의 `gwanghwa`) |
+| 홍대 / 신촌 / 상암 방송국 | `src/js/07-c-hongdae.js` / `07-c-sinchon.js` / `07-c-dmc.js` |
+| 명소 정문과 표지석 | `src/js/07-d-front.js` |
+| 상표 패러디 간판 | `src/js/05d-brands.js`, `03-scene.js`의 `SHP` |
+| 지하철 입구 기둥 | `src/js/05-signs.js`의 `subPole` |
+| 대학 과잠 | `src/js/09b-varsity.js` |
+| 큰 지도 | `src/js/16e-map.js` |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
 | 화면 구성과 스타일 | `src/page-top.html` |
 

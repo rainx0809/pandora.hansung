@@ -54,3 +54,27 @@ function placeSigns(){for(const e of E)for(const f of[0,1]){const n=f?e.b:e.a,dr
   if(!HQ&&e.hw<8||e.L<70)continue;
   const ms=(s0,k)=>{let s=s0;for(const q of[0,2.5,-2.5,4.5,-4.5]){const[a,b]=off(e,s0+q,dr*(e.hw+.75));if(!TR.some(l=>l.some(t=>abs(t[0]-a)+abs(t[1]-b)<2.6))){s=s0+q;break}}const[x,z,p]=off(e,s,dr*(e.hw+.75));if(!inAs(x,z,e,1))miniSign(x,roadY(e,s)+.1,z,atan2(p.tx*dr,p.tz*dr)+PI,k)};
   ms(S(J+11),[4]);const o=f?e.j0:e.j1;ms(S(e.L-o-15.5),[e.hw>=9?0:1,...(e.hw>=10&&e.i%3==0?[7]:[])]);if(e.L>130)ms(S(e.L*.5+3),e.hw>=9&&e.i%2?[3,2]:[2])}}
+
+/* 지하철 입구 기둥 (실물 사진을 보고 만들었다): 모서리가 둥근 짙은 회색 기둥에 노란 전동차 표시, 출입구 번호, 세로로 쓴 역 이름, 영문, 노선 동그라미.
+   SBC: 역 번호를 이어 세는 기준 [첫 역, 번호, 방향]. 확실한 노선만 적었다 */
+const sbN=new Set(),SBF="'Noto Sans KR','Noto Sans CJK KR',sans-serif",SBC={'2호선':['시청',201,1],'3호선':['종로3가',329,1],'4호선':['서울역',426,1],'5호선':['광화문',533,1],'6호선':['합정',622,1],'7호선':['도봉산',710,1]},SBA={서울역:'A01',공덕:'A02',홍대입구:'A03',디지털미디어시티:'A04',김포공항:'A05'},SB1={서울역:133,시청:132,종각:131,종로3가:130,종로5가:129,동대문:128,동묘앞:127,신설동:126,제기동:125,청량리:124};
+const sbCode=(l,k)=>{if(/공항/.test(l.n))return SBA[k]||'';if(l.n=='1호선')return SB1[k]||'';if(l.n=='경의중앙선'&&k=='홍대입구')return'K314';const a=SBC[l.n];if(!a)return'';const i=l.l.indexOf(k),j=l.l.indexOf(a[0]);return i<0||j<0?'':a[1]+(i-j)*a[2]};
+function subPole(k,ls){for(const s of[-1,1])B.flat.box(s*1.06,0,3.32,.36,2.72,.36,0x3a3b3e);const X=XF,W=1.02,D=.46,H=5.4,px=2.05,pz=3.3,nm=stN(k).replace(/역$/,'')||k,nM=k=='서울역'?'서울역':nm,ex=1+floor(hs2(k.length*7+k.charCodeAt(0)%97,k.charCodeAt(k.length-1)%89)*8),L=ls.slice(0,4),en=(STN[k].en||'').replace(/University|Univ\.?/,'Univ.');
+ // 몸통: 둥근 모서리, 옆면은 금속
+ {const r=.13,q=[];for(const[cx,cz,a0]of[[W/2-r,D/2-r,0],[-W/2+r,D/2-r,PI/2],[-W/2+r,-D/2+r,PI],[W/2-r,-D/2+r,PI*1.5]])for(let i=0;i<=(touch?2:5);i++){const a=a0+i/(touch?2:5)*PI/2;q.push([cx+cos(a)*r,cz+sin(a)*r])}
+  for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],l=hypot(b[0]-a[0],b[1]-a[1])||1,N=[(b[1]-a[1])/l,0,-(b[0]-a[0])/l];B.paint.poly([[px+a[0],0,pz+a[1]],[px+a[0],H,pz+a[1]],[px+b[0],H,pz+b[1]],[px+b[0],0,pz+b[1]]].reverse(),N,col(abs(N[2])>.98?0x2c2d30:0x74706a))}
+  B.flat.poly(q.map(([a,b])=>[px+a,H,pz+b]).reverse(),[0,1,0],col(0x55524d))}
+ B.flat.box(px,-.1,pz,W+.24,.2,D+.24,0x6d7073);B.flat.box(px,H,pz,W-.1,.05,D-.1,0x8d8982);addCol(px,pz,W+.1,D+.1,5.4);
+ if(sbN.has(k))return;sbN.add(k);const ry=atan2(X.s,X.c),at=(x,z)=>[X.x+x*X.c+z*X.s,X.z-x*X.s+z*X.c];
+ const face=(g,w,h)=>{const u=w/200,Y='#f6a81c',tx=(t,y,p,c='#f2f2f0',f=700,mw=184)=>{g.fillStyle=c;g.font=`${f} ${p*u}px ${SBF}`;g.fillText(t,w/2,y*u,mw*u)};g.fillStyle='#2c2d30';g.fillRect(0,0,w,h);g.fillStyle='#ffffff0a';g.fillRect(0,0,3*u,h);g.fillRect(w-3*u,0,3*u,h);g.textAlign='center';g.textBaseline='middle';
+  // 노란 바탕 전동차: M 글자와 선로
+  g.fillStyle=Y;g.fillRect(24*u,14*u,152*u,104*u);const K='#26272a';g.strokeStyle=g.fillStyle=K;g.lineWidth=7*u;g.beginPath();g.roundRect(62*u,26*u,76*u,56*u,15*u);g.stroke();g.font=`900 ${30*u}px Arial,${SBF}`;g.fillText('M',w/2,46*u);g.fillRect(64*u,60*u,72*u,5*u);for(const q of[80,120]){g.beginPath();g.arc(q*u,72*u,4.5*u,0,7);g.fill()}g.lineWidth=5*u;for(const q of[-1,1]){g.beginPath();g.moveTo((100+q*22)*u,84*u);g.lineTo((100+q*46)*u,110*u);g.stroke()}for(const[y,a]of[[92,34],[104,46]]){g.fillRect((100-a)*u,y*u,a*2*u,4.5*u)}
+  tx(ex,168,92,Y,900);tx('출입구',222,30,Y,800);tx('Entrance',251,23,Y,600);
+  // 세로 역 이름
+  const n=L.length,cr=min(74,(h/u-16-272-44-min(82,120)*[...nM].length)/n/2-4,n>3?48:74)<38?40:min(74,(h/u-332-82*[...nM].length)/n/2-4),y1=h/u-16-n*(cr*2+8),T=[...nM],y0=272,eh=34,p=min(82,(y1-eh-y0-10)/T.length);T.forEach((c,i)=>tx(c,y0+p*(i+.5),min(78,p*.95),'#f4f4f2',800));tx(en,y0+p*T.length+eh*.62,25,'#e8e8e6',600);
+  // 노선 동그라미
+  const yy=max(y1,y0+p*T.length+eh+6);L.forEach((l,i)=>{const y=yy+cr+i*(cr*2+8),c=sbCode(l,k),t=l.n.replace(/^경의중앙선$/,'경의·중앙').replace(/^수인분당선$/,'수인·분당').replace(/공항철도.*/,'공항철도').replace(/ .*방면/,'');g.fillStyle=l.c;g.beginPath();g.arc(w/2,y*u,cr*u,0,7);g.fill();g.strokeStyle='#f2f2f0';g.lineWidth=4*u;g.stroke();if(c)tx(c,y-cr*.34,cr*.56,'#fff',700,cr*1.5);tx(t,y+(c?cr*.24:0),cr*(t.length>4?.5:t.length>3?.54:.66),'#fff',800,cr*1.78)})};
+ // 계단 앞기둥: 짙은 바탕에 흰 세로 글씨
+ const sd=(g,w,h)=>{g.fillStyle='#2c2d30';g.fillRect(0,0,w,h);g.fillStyle='#f4f4f2';g.textAlign='center';g.textBaseline='middle';const T=[...nM],p=min(w*1.02,h*.94/T.length);T.forEach((c,i)=>{g.font=`800 ${min(w*.8,p*.92)}px ${SBF}`;g.fillText(c,w/2,h/2+(i-(T.length-1)/2)*p)})};
+ for(const s of[1,-1]){const[a,b]=at(px,pz+s*(D/2+.012));label(W-.26,H-.24,a,X.y+H/2,b,ry+(s>0?0:PI),face,1)}
+ for(const s of[-1,1]){const[a,b]=at(s*1.06,3.505);label(.3,1.45,a,X.y+1.95,b,ry,sd,1)}}

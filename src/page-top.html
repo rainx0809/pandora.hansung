@@ -14,7 +14,7 @@ if(matchMedia('(pointer:coarse)').matches&&!/[?&]wide\b/.test(location.search)&&
 </script>
 <title>판도라: 한성시</title>
 <meta name="claude:search" content="판도라: 한성시는 서울 지리를 축약한 가상의 도시에서 펼쳐지는 3D 오픈월드 범죄 액션 게임이다. 라이더 강도현이 되어 운전, 추격전, 총격전, 잠입, 헬기 조종, 미니게임으로 된 3막 15개 임무를 진행하고 선택에 따라 세 가지 결말을 본다. 키보드와 터치를 지원한다. Korean open-world crime action story game.">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=East+Sea+Dokdo&family=Gugi&family=Jua&family=Song+Myung&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#ff4a36;--amber:#ffc257;--ink:#0b0d12;--line:#ffffff24;--glass:#0b0d12b8;--dim:#c3c8d2;--ui:'IBM Plex Sans KR','Noto Sans KR',sans-serif;--ttl:'Black Han Sans',sans-serif;--bar:11vh}
 *{box-sizing:border-box;min-width:0}
@@ -67,7 +67,7 @@ body.film .lb{height:var(--bar)}
 #mpb{overflow:auto;min-height:0;flex:0 1 auto;padding:3px 10px 3px 3px;margin-left:-3px;scrollbar-width:thin;scrollbar-color:#ffffff40 #0000}
 #mpb h3{margin:14px 0 4px;font-size:14px;font-weight:700;color:var(--amber)}#mpb h3:first-child{margin-top:4px}
 #mpb canvas{display:block;width:100%;border-radius:10px}
-.p-map #mpb{overflow:visible}.p-map canvas{max-height:calc(100vh - 230px);width:auto!important;max-width:100%}
+.p-map #mpb{overflow:auto}.p-map canvas{height:calc(100vh - 290px);min-height:210px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:14px;color:var(--dim)}.leg span{display:flex;align-items:center;gap:7px}.leg i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;color:#fff;font:400 12px/18px var(--ttl);text-align:center}
 .ch,.row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border-radius:8px;padding:6px 14px;min-height:50px}
 .ch:focus,.row:focus,.row:focus-within{outline:none;background:#ffffff1f}
@@ -94,9 +94,9 @@ body.film .lb{height:var(--bar)}
  #menu,#menu.pause{grid-template-columns:minmax(0,1fr)}
  #menu.open #ml{display:none}#mback{display:block}#menu.title.open{background:#0b0d12d9}
  #menu.pause #ml{justify-content:flex-start}
- .p-map canvas{max-height:none}
+ .p-map canvas{height:56vh}
 }
-@media(max-height:480px){#menu{padding-top:16px;padding-bottom:10px}#ml{flex-direction:row;align-items:flex-end;justify-content:flex-start!important;gap:44px}#ml h1{align-self:flex-start;font-size:84px}#menu.pause h1{font-size:40px;min-width:200px}#mnav{min-width:250px}#mnav button{padding:5px 16px}#mnav b{font-size:19px}#mfoot{margin-top:6px}.p-map canvas{max-height:calc(100vh - 150px)}#menu.title{background:linear-gradient(90deg,#0b0d12e6,#0b0d1299 55%,#0b0d1200)}}
+@media(max-height:480px){#menu{padding-top:16px;padding-bottom:10px}#ml{flex-direction:row;align-items:flex-end;justify-content:flex-start!important;gap:44px}#ml h1{align-self:flex-start;font-size:84px}#menu.pause h1{font-size:40px;min-width:200px}#mnav{min-width:250px}#mnav button{padding:5px 16px}#mnav b{font-size:19px}#mfoot{margin-top:6px}.p-map canvas{height:calc(100vh - 205px);min-height:120px}#menu.title{background:linear-gradient(90deg,#0b0d12e6,#0b0d1299 55%,#0b0d1200)}}
 @media(max-width:600px){#menu.title{background:linear-gradient(0deg,#0b0d12f2 8%,#0b0d12b3 38%,#0b0d1200 62%),linear-gradient(#0b0d1299,#0b0d1200 30%)}#mpb dl{grid-template-columns:128px 1fr}.row .ch i{padding:5px 10px}.row,.ch{padding:8px 10px}#mnav button{padding:11px 16px}}
 </style>
 <div id="load"><b>판도라</b><i></i>한성시를 불러오는 중</div>
@@ -273,7 +273,8 @@ body.touch #spd{top:auto;bottom:4px;right:calc(50% - 56px)}body.touch.car #say,b
 .lines{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.lines p{margin:0;max-width:84%;padding:8px 13px;border-radius:17px 17px 17px 5px;background:#2b303c;font-size:15px;line-height:1.45}.lines p.me{align-self:flex-end;background:#2f6fdb;border-radius:17px 17px 5px 17px}.th{padding:6px 0 10px}
 .a-live{align-items:center;padding-top:22px!important;background:linear-gradient(#26344a,#14171e 70%)}.a-live>.fc{width:92px;height:92px;font-size:36px}.a-live h3{margin:10px 0 0;font-size:23px}.cst{color:var(--dim);font-size:14px}
 .a-live .lines{width:100%;flex:1 1 0!important;min-height:76px;overflow:auto;margin:14px 0 8px;scrollbar-width:none}.ops{width:100%;max-height:50%;overflow:auto;scrollbar-width:none}.ops .fr{background:#ffffff1a;margin-bottom:5px;min-height:46px;padding:5px 14px}.hang{position:sticky;bottom:0;margin-top:6px;min-height:46px;padding:0 34px;background:var(--red);font-weight:700;border-radius:23px!important}
-.mapw{position:relative}.mapw canvas{display:block;width:100%;border-radius:14px;touch-action:none;cursor:crosshair}.zm{position:absolute;right:8px;bottom:8px;display:grid;gap:6px}.zm button{width:38px;height:38px;background:#0b0d12d9;font-size:19px;font-weight:700}
+.mapw{position:relative}.mapw canvas{display:block;width:100%;border-radius:14px;touch-action:none;cursor:crosshair;user-select:none}.zm{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.zm button,.mfl button{color:#fff;border:0;background:#10141ce0;border-radius:12px;cursor:pointer}.zm button{width:44px;height:44px;font-size:21px;font-weight:700}.mfl{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}.mfl button{padding:8px 13px;font-size:14px;font-weight:700;opacity:.92}.mfl button[aria-pressed=false]{background:#f4f1eae0;color:#4a4438}
+.mdst{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:12px;background:#ffffff14}.mdst div{flex:1;min-width:0}.mdst b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdst small,.mrs small{color:var(--dim);font-size:14px}.mdst button,.mrs button{border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:700;color:#fff;background:#ffffff22;cursor:pointer}.mdst .pri{background:#1f6fe5}.mq{width:100%;box-sizing:border-box;margin-top:8px;padding:11px 14px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff12;color:#fff;font:inherit;font-size:16px}.mrs{display:grid;gap:6px;margin-top:6px}.mrs button{display:flex;justify-content:space-between;text-align:left}#mini{pointer-events:auto;cursor:pointer}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gal button{padding:0;overflow:hidden}.gal img,.full{display:block;width:100%;border-radius:12px}
 .fr.on{background:#ffffff1f}
 .bal{padding:18px 16px;border-radius:16px;background:#1f7f86}.bal small,.bal span{display:block;font-size:14px}.bal b{font-size:27px;font-variant-numeric:tabular-nums}
