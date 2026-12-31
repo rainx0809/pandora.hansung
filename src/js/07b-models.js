@@ -167,7 +167,7 @@ function setSolo(c,own){if(c.solo&&c.solo.own===own&&c.solo.dg===c.dgs)return;dr
   carParts(c.t,c.col,2).forEach((p,i)=>add(p.s=='st'?c.steer:p.s?c.dr[p.s]:c.body,c.dgs?c.dgs[i]:p.g,p.m=='paint'?paintFor(c.col,own):K[p.m],!noSh(p.m)));if(own)for(const w of c.wh)(c.bike?BWH[c.t]:WHG)[0].forEach((q,i)=>add(w,q,OWN[i?'rim':'tyre'],true));c.solo={own,dg:c.dgs,ms}}
 const colC=new Map(),colOf=c=>{if(!colC.has(c))colC.set(c,col(c));return colC.get(c)},LODD=HQ?38:18;
 function syncInst(){poolStart();for(const c of cars){const own=c===P.car;if(own||c.dgs||c.da>.002)setSolo(c,own);else if(c.solo)dropSolo(c);if(!c.g.visible)continue;c.g.updateMatrixWorld(true);const d=hypot(c.x-cam.position.x,c.z-cam.position.z),hi=HQ&&d<LODD?1:0;if(!c.solo)for(const p of carParts(c.t,c.col,hi))put3(pool(p.g,CM_[p.m],24,!noSh(p.m)),(p.s=='st'?c.steer:c.body).matrixWorld,p.m=='paint'?colOf(c.col):null);if(!own&&d<260)for(const w of c.wh)(c.bike?BWH[c.t]:WHG)[hi?0:1].forEach((g,i)=>put3(pool(g,CM_[i?'rim':'tyre'],180),w.matrixWorld));if(c.rider&&d<130)putBody(c.rider);if(c.npc)putBody(c.npc)}
-  for(const p of peds)if(p.b.g.visible)putBody(p.b);poolEnd()}
+  for(const p of peds)if(p.b.g.visible)putBody(p.b);for(const b of XB)if(b.g.visible)putBody(b);poolEnd()}
 function putBody(b){b.g.updateMatrixWorld(true);for(const[n,g]of b.li)put3(pool(g,CM_.cloth,24),n.matrixWorld);if(b.helOn)put3(pool(HELM,CM_.vpaint,8),b.b.matrixWorld)}
 /* 풀잎: 주인공 둘레의 녹지에만 심고 바람에 흔든다 */
 let grass=null,gx0=1e9,gz0=1e9;const windU={value:0},GN=HQ?7500:0;
@@ -177,7 +177,9 @@ if(GN){const b=new Batch(),A=[0x3f5f24,0x86a84a].map(col);for(let i=0;i<5;i++){c
 const isGreen=(x,z)=>{const q=gi(x,z);if(GK[q]||occ[q]&&occ[q]!=4)return false;const y=GY[q];if(y<.7)return false;return occ[q]==4||dRiv(x,z)<104&&y<3.2||y>13||dis(x,z)=='a'};
 function grassStep(dt){windU.value+=dt;if(!grass)return;grass.visible=gfx.q>0;if(!grass.visible||hypot(P.x-gx0,P.z-gz0)<7)return;gx0=P.x;gz0=P.z;let n=0;const X=new T.Matrix4(),q=new T.Quaternion(),U=new T.Vector3(0,1,0),v=new T.Vector3(),s=new T.Vector3(),R=gfx.q>1?40:26,st=.82,k=new T.Color();for(let i=Math.ceil((P.x-R)/st);i*st<P.x+R&&n<GN;i++)for(let j=Math.ceil((P.z-R)/st);j*st<P.z+R&&n<GN;j++){const a=hs2(i,j),x=(i+a-.5)*st,z=(j+hs2(j,i)-.5)*st;if((x-P.x)**2+(z-P.z)**2>R*R||!isGreen(x,z))continue;const e=.7+a*.8;q.setFromAxisAngle(U,a*40);X.compose(v.set(x,hgt(x,z)-.02,z),q,s.set(e,e*(.8+hs2(i+3,j)*.6),e));grass.setMatrixAt(n,X);grass.setColorAt(n,k.setRGB(.8+a*.5,.85+a*.3,.7));n++}grass.count=n;grass.instanceMatrix.needsUpdate=true;if(grass.instanceColor)grass.instanceColor.needsUpdate=true}
 // 그래픽 설정: 2 높음, 1 보통, 0 낮음
-const gfx={q:2,mb:!matchMedia('(prefers-reduced-motion:reduce)').matches};try{Object.assign(gfx,JSON.parse(localStorage.getItem('pandora-gfx')||'{}'))}catch{}
-function setGfx(s){const old=gfx.q;if(s){Object.assign(gfx,s);try{localStorage.setItem('pandora-gfx',JSON.stringify(gfx))}catch{}}dpr=min(devicePixelRatio||1,touch?1.4:[.8,1,1.6][gfx.q]);postOn=gfx.q>0;sun.castShadow=HQ&&gfx.q>0;size();gx0=1e9;menuSync()}
+const gfx={q:3,mb:!matchMedia('(prefers-reduced-motion:reduce)').matches};try{Object.assign(gfx,JSON.parse(localStorage.getItem('pandora-gfx')||'{}'));if(!gfx.v){gfx.q=3;gfx.v=2}}catch{}
+function setGfx(s){const old=gfx.q;if(s){Object.assign(gfx,s);try{localStorage.setItem('pandora-gfx',JSON.stringify(gfx))}catch{}}dpr=min(devicePixelRatio||1,touch?1.4:[.8,1,1.6,2][gfx.q]);setQ();size();menuSync()}
+// 단계에 따라 그림자 넓이와 부품 거리를 바꾼다
+function setQ(){postOn=gfx.q>0;sun.castShadow=HQ&&gfx.q>0;gx0=1e9;if(DTL)DTL.x=1e9;const R=gfx.q>2?100:72,m=!HQ?1024:gfx.q>2&&ren.capabilities.maxTextureSize>=8192?6144:4096,c=sun.shadow.camera;if(c.right!=R||sun.shadow.mapSize.x!=m){Object.assign(c,{left:-R,right:R,top:R,bottom:-R});c.updateProjectionMatrix();sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
 let postOn=true;
 

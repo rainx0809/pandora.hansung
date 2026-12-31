@@ -28,6 +28,12 @@ node build.mjs
 | 오토바이와 스쿠터 모형, 헬멧 | `src/js/08b-bikes.js` |
 | 휴대폰 앱, 메시지, 전화 대사, 뉴스 | `src/js/16c-phone.js` |
 | 실제 명소의 위치와 모양 | `src/js/07-buildings.js`의 '실제 명소' |
+| 홍대와 이태원 거리, 김포공항, 한강공원, 추가 명소, 지하철역, 중앙 정류장, 가게 실내 | `src/js/07-city.js` |
+| 건물 채우기, 숲, 이름표, 지도 그림 | `src/js/07-fill.js` |
+| 창틀, 실외기 같은 건물 부품 | `src/js/07z-detail.js` |
+| 창문 속 실내와 가게 진열창 | `src/js/03b-facade.js` |
+| 가게 이용, 지하철과 버스 타기, 공연 | `src/js/16d-life.js` |
+| 교통과 경찰 | `src/js/10-traffic-police.js` |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
 | 화면 구성과 스타일 | `src/page-top.html` |
 

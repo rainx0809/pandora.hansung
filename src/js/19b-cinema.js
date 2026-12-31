@@ -11,8 +11,8 @@ function tscale(dt){slowT-=dt;slowCd-=dt;slowV=lerp(slowV,slowT>0?slowK:1,1-exp(
 function sight(a,b,skip,people=true){const d=hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),n=max(1,Math.ceil(d/.3));for(let i=1;i<=n;i++){const t=i/n,x=lerp(a[0],b[0],t),y=lerp(a[1],b[1],t),z=lerp(a[2],b[2],t);if(y<hgt(x,z)+.25||solid(x,z,y))return(i-1)/n;if(people&&d<30){for(const c of cars)if(c!==skip&&y<c.y+2&&abs(c.x-x)<6&&abs(c.z-z)<6)for(const o of c.off)if(hypot(c.x+sin(c.h)*o-x,c.z+cos(c.h)*o-z)<c.r+.25)return(i-1)/n;for(const p of peds)if(p!==skip&&!p.hide&&hypot(p.x-x,p.z-z)<.42&&hypot(p.x-a[0],p.z-a[2])>.6&&y<hgt(p.x,p.z)+1.95)return(i-1)/n}}return 1}
 function camTo(p,l,fov=40,tilt=0){cam.position.set(p[0],max(p[1],hgt(p[0],p[2])+.3),p[2]);cam.lookAt(l[0],l[1],l[2]);if(tilt)cam.rotateZ(tilt);cam.fov=fov;cam.updateProjectionMatrix();sky.position.copy(cam.position);grade.fd=cam.position.distanceTo(H3.set(...l))}
 // 화면이 멈춘 듯 보이지 않게, 연출 중에도 거리의 차와 사람은 움직인다
-function ambient(dt){DT=dt;clockT+=dt;for(const c of cars)if(c.role=='traffic'&&c.ai){aiDrive(c,dt);carStep(c,dt);carDraw(c,dt)}for(const p of peds)if(p.role=='walk')pedStep(p,dt);particles(dt);rainStep(dt);fountain()}
-function drawFilm(dt){light();if(headL&&grade.key&&night>.1){const[x,y,z,a,b,c]=grade.key;headL.position.set(x,y,z);headL.target.position.set(a,b,c);headL.intensity=night*1.1}
+function ambient(dt){DT=dt;clockT+=dt;for(const c of cars)if(c.role=='traffic'&&c.ai){aiDrive(c,dt);carStep(c,dt);carDraw(c,dt)}for(const p of peds)if(p.role=='walk')pedStep(p,dt);particles(dt);rainStep(dt);fountain();life(dt)}
+function drawFilm(dt){light();if(DTL)DTL.step();if(headL&&grade.key&&night>.1){const[x,y,z,a,b,c]=grade.key;headL.position.set(x,y,z);headL.target.position.set(a,b,c);headL.intensity=night*1.1}
   if((chT-=dt)<0){chT=.2;for(const c of chunks)c.g.visible=hypot(c.x-cam.position.x,c.z-cam.position.z)<(c.r||FAR+130)}syncInst();if(ac){engineSnd();music();score()}if(post&&postOn)post.draw(dt);else ren.render(scene,cam)}
 
 /* 이어지는 장면들: shots = [{d:초, f:(진행 0~1, 초)=>…, in:시작할 때}] , live면 세상이 느리게 계속 움직인다 */

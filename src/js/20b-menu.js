@@ -9,7 +9,7 @@ const saveOpt=()=>{try{localStorage.setItem('pandora-opt',JSON.stringify(opt))}c
 function setOpt(s){Object.assign(opt,s);saveOpt();mute=!opt.vol;if(ac)mast.gain.setTargetAtTime(.55*opt.vol/100,ac.currentTime,.03);menuSync()}
 // 설정: [이름, 설명, 종류, 값 읽기, 값 쓰기, 선택지]
 const SETS=[['게임',[['운전 도움','쉽고 안 미끄러지는 운전. 끄면 사실적인 물리','sw',()=>opt.easy,v=>setOpt({easy:v})],['영화 연출','장면 카메라, 슬로 모션, 배경 음악','sw',()=>opt.cin,v=>setOpt({cin:v})]]],
- ['화면',[...(HQ?[['그래픽','버벅거리면 낮춰 보세요','ch',()=>gfx.q,v=>setGfx({q:v}),['낮음','보통','높음']],['모션 블러','빠르게 달릴 때 번지는 효과','sw',()=>gfx.mb,v=>setGfx({mb:v})]]:[]),['시점 감도','화면이 돌아가는 빠르기','rg',()=>opt.sens,v=>setOpt({sens:v}),[30,250]],['위아래 반전','시점의 위아래를 뒤집습니다','sw',()=>opt.inv,v=>setOpt({inv:v})]]],
+ ['화면',[...(HQ?[['그래픽','버벅거리면 낮춰 보세요','ch',()=>gfx.q,v=>setGfx({q:v}),['낮음','보통','높음','최상']],['모션 블러','빠르게 달릴 때 번지는 효과','sw',()=>gfx.mb,v=>setGfx({mb:v})]]:[]),['시점 감도','화면이 돌아가는 빠르기','rg',()=>opt.sens,v=>setOpt({sens:v}),[30,250]],['위아래 반전','시점의 위아래를 뒤집습니다','sw',()=>opt.inv,v=>setOpt({inv:v})]]],
  ['소리',[['전체 소리','','rg',()=>opt.vol,v=>setOpt({vol:v}),[0,100]],['음악','라디오와 배경 음악','rg',()=>opt.mus,v=>setOpt({mus:v}),[0,100]]]]];
 const syncs=[];const menuSync=()=>syncs.forEach(f=>f());
 const PANEL={

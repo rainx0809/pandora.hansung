@@ -1,5 +1,6 @@
 /* ───────── 메시 묶음 ───────── */
 const SPH=new T.SphereGeometry(1,10,8),CYL=new T.CylinderGeometry(1,1,1,9);
+const FACE=[];let shopN=0; // 벽면 목록: 가까운 건물에 창틀 같은 부품을 붙일 때 쓴다
 let XF=null; // 건물 배치용 지역 좌표
 class Batch{
   constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[]}
@@ -11,6 +12,7 @@ class Batch{
   }
   box(x,y,z,w,h,d,hex,ry=0,us=0){
     const k=col(hex),a=w/2,b=d/2,S=sin(ry),Q=cos(ry),P=(px,py,pz)=>[x+px*Q+pz*S,y+py,z-px*S+pz*Q],M=(nx,ny,nz)=>[nx*Q+nz*S,ny,-nx*S+nz*Q];
+    if(us&&!touch&&this.fk&&XF&&h>2.9&&!this.noF){const X=XF,o=ry+atan2(X.s,X.c);for(let i=0;i<4;i++){const an=o+[0,PI,PI/2,-PI/2][i],nx=sin(an),nz=cos(an),tx=nz,tz=-nx,W=i<2?w:d,D=(i<2?d:w)/2,cx=X.x+x*X.c+z*X.s,cz=X.z-x*X.s+z*X.c;if(W<2.5)continue;FACE.push({k:this.fk,x:cx+nx*D-tx*W/2,z:cz+nz*D-tz*W/2,tx,tz,nx,nz,a:an,y:X.y+y,w:W,h,low:y<1,shop:i==0&&shopN&&y<1?shopN:0,c:k})}}
     const U=q=>us?[[0,0],[Math.round(q/us)||1,0],[Math.round(q/us)||1,h/us],[0,h/us]]:null;
     this.poly([P(-a,0,b),P(a,0,b),P(a,h,b),P(-a,h,b)],M(0,0,1),k,U(w));
     this.poly([P(a,0,-b),P(-a,0,-b),P(-a,h,-b),P(a,h,-b)],M(0,0,-1),k,U(w));
@@ -33,6 +35,8 @@ class Batch{
   geo(g,x,y,z,hex,sx=1,sy=1,sz=1){const k=col(hex),s=this.p.length/3,p=g.attributes.position,n=g.attributes.normal;
     const X=XF||{x:0,y:0,z:0,s:0,c:1};for(let i=0;i<p.count;i++){const a=x+p.getX(i)*sx,b=z+p.getZ(i)*sz,na=n.getX(i),nb=n.getZ(i);this.p.push(X.x+a*X.c+b*X.s,X.y+y+p.getY(i)*sy,X.z-a*X.s+b*X.c);this.n.push(na*X.c+nb*X.s,n.getY(i),-na*X.s+nb*X.c);this.c.push(k.r,k.g,k.b);this.u.push(0,0)}
     for(const i of g.index.array)this.i.push(s+i)}
+  // 큰 도시 묶음용: 자료를 절반 크기로 줄이고, 그래픽카드로 보낸 뒤에는 비운다
+  pack(noUV){const g=new T.BufferGeometry(),n=this.p.length/3,free=function(){this.array=new this.array.constructor(0)},il=(A,src,k)=>{const a=new A(n*4);for(let i=0;i<n;i++)for(let j=0;j<3;j++)a[i*4+j]=clamp(src[i*3+j],-1,1)*k;const b=new T.InterleavedBuffer(a,4);b.onUpload(free);return new T.InterleavedBufferAttribute(b,3,0,true)},P=new T.Float32BufferAttribute(this.p,3),I=new T.BufferAttribute(n>65535?new Uint32Array(this.i):new Uint16Array(this.i),1);g.setAttribute('position',P);g.setAttribute('normal',il(Int8Array,this.n,127));g.setAttribute('color',il(Uint16Array,this.c,65535));if(!noUV){const U=new T.Float32BufferAttribute(this.u,2);U.onUpload(free);g.setAttribute('uv',U)}g.setIndex(I);g.computeBoundingSphere();P.onUpload(free);I.onUpload(free);this.p=this.n=this.u=this.c=this.i=null;return g}
   build(){const g=new T.BufferGeometry(),f=(n,a,s)=>g.setAttribute(n,new T.Float32BufferAttribute(a,s));f('position',this.p,3);f('normal',this.n,3);f('uv',this.u,2);f('color',this.c,3);g.setIndex(this.i);return g}
 }
 
