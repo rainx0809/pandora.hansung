@@ -40,6 +40,7 @@ node build.mjs
 | 서울대 배치 자료(공식 캠퍼스맵을 보고 옮김) | `src/js/03b-snu-map.js` |
 | 도로표지(방향, 도로명, 속도·주차금지 등) | `src/js/05-signs.js` |
 | 상가와 빌라 양식, 옥상, 난간, 큰 창 | `src/js/07-a-lowrise.js` |
+| 추가 차종 26종 (제원·차체·덧붙임) | `src/js/07b2-morecars.js` |
 | 저장 | `src/js/15-save.js` |
 | 버전 번호 | `src/js/01-core.js`의 `VER` |
 | 김포공항 비행기의 운항과 출발 안내판 | `src/js/16e-air.js` |
