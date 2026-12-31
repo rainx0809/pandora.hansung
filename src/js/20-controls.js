@@ -19,5 +19,5 @@ if(touch){document.body.classList.add('touch');
  const j=$('joy'),n=j.firstElementChild;const mv=e=>{const r=j.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width*.38),y=(e.clientY-r.top-r.height/2)/(r.width*.38);const l=hypot(x,y);if(l>1){x/=l;y/=l}joy.x=abs(x)<.12?0:x;joy.y=abs(y)<.12?0:-y;n.style.transform=`translate(${x*40}px,${y*40}px)`};
   grab(j,mv,mv,()=>{joy.x=joy.y=0;n.style.transform=''});
   document.querySelectorAll('#touch [data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();if(k=='ShiftLeft'){joy.run=!joy.run;b.classList.toggle('m',joy.run);return}K[k]=true;key(k)});for(const q of['pointerup','pointercancel','pointerleave'])b.addEventListener(q,()=>{if(k!='ShiftLeft')K[k]=false})})}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused&&!cutQ&&!mg&&!cine)pause(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)save();if(document.hidden&&started&&!paused&&!cutQ&&!mg&&!cine)pause(true)});
 

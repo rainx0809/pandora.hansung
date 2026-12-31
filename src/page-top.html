@@ -76,6 +76,8 @@ body.film .lb{height:var(--bar)}
 .ch .no{width:1.5em;font-size:20px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
 .ch em{font-style:normal;font-size:14px;color:var(--dim);white-space:nowrap}.ch.now em,.ch.now .no{color:var(--amber);font-weight:700}
 .ch:disabled{opacity:.38;cursor:default;min-height:42px}
+.slot{display:flex;align-items:center;gap:14px;padding:8px;border-radius:10px;background:#ffffff12;margin-bottom:8px;min-height:80px}.slot img,.slot>.no{width:112px;height:63px;border-radius:6px;flex:none;object-fit:cover}.slot>.no{display:grid;place-items:center;background:#ffffff14;color:var(--dim);font-size:22px;font-weight:700}.slot .tx{flex:1;min-width:0}.slot b{display:block;font-size:17px;line-height:1.35}.slot small{display:block;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+.slot .bs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.slot button{min-height:44px;padding:0 14px;border-radius:8px;background:#ffffff24;font-weight:700;white-space:nowrap}.slot button:focus-visible{outline:2px solid #fff}.slot button.pri{background:var(--amber);color:var(--ink)}.slot button.sure{background:var(--red);color:#fff}#svm:empty{display:none}#svm{color:#fff;font-weight:700}
 .note{margin:16px 14px 4px;font-size:14px;color:var(--dim)}
 .sw{width:50px;height:28px;border-radius:14px;background:#ffffff33;padding:3px;transition:background .2s}.sw i{display:block;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
 [aria-checked=true] .sw{background:var(--amber)}[aria-checked=true] .sw i{transform:translateX(22px);background:var(--ink)}
@@ -87,7 +89,7 @@ body.film .lb{height:var(--bar)}
 #mpb dl{display:grid;grid-template-columns:132px 1fr 116px 1fr;gap:9px 16px;margin:0;align-items:center;font-size:16px}#mpb dt{white-space:nowrap;font-weight:700}#mpb dt kbd{margin-right:4px}#mpb dd{margin:0;color:#e2e5ec}
 .ask{margin:6px 0 20px;max-width:26em;font-size:19px;text-wrap:pretty}.yn{display:flex;gap:10px}.yn button{min-height:50px;padding:0 26px;border-radius:8px;font-weight:700;font-size:17px;background:#ffffff24}.yn button:last-child{background:var(--red)}.yn button:focus-visible{outline:2px solid #fff}
 #mfoot{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;margin-top:clamp(8px,2.4vh,22px);font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
-body.touch #mhelp{display:none}
+#ver{margin-left:auto}body.touch #mhelp{display:none}
 @media(max-width:860px),(max-height:480px){
  #menu,#menu.pause{grid-template-columns:minmax(0,1fr)}
  #menu.open #ml{display:none}#mback{display:block}#menu.title.open{background:#0b0d12d9}
@@ -101,7 +103,7 @@ body.touch #mhelp{display:none}
 <section id="menu" hidden>
   <div id="ml"><h1><span id="mtt"></span><small id="msub"></small></h1><nav id="mnav" aria-label="메뉴"></nav></div>
   <div id="mp" hidden><header><button id="mback">뒤로</button><h2 id="mph"></h2></header><div id="mpb"></div></div>
-  <div id="mfoot"><span id="minfo"></span><span id="mhelp"><kbd>↑↓</kbd>고르기 &nbsp; <kbd>Enter</kbd>결정 &nbsp; <kbd>Esc</kbd>뒤로</span></div>
+  <div id="mfoot"><span id="minfo"></span><span id="ver"></span><span id="mhelp"><kbd>↑↓</kbd>고르기 &nbsp; <kbd>Enter</kbd>결정 &nbsp; <kbd>Esc</kbd>뒤로</span></div>
 </section>
 
 <style>
@@ -169,6 +171,7 @@ body.film #hud:not(.dim) #big,body.film #hud:not(.dim) #say{opacity:1}
   <div id="cross" hidden></div><div id="ammo"></div>
   <div id="say"></div><div id="hint" hidden></div>
   <div id="big" hidden><b></b><span></span></div>
+  <div id="svd" hidden>저장됨</div>
   <div id="lines"></div><div id="stn" hidden><b></b><span></span></div>
   <div id="bubs"></div>
 </div>
@@ -192,6 +195,7 @@ body.touch #ammo,body.touch.car #ammo{bottom:auto;top:150px;right:136px;font-siz
 body.touch #hint{bottom:auto;top:58%}
 body.touch #say{bottom:auto;top:66%;font-size:16px}
 @media(orientation:portrait){body.touch #say{top:52%}body.touch #hint{top:46%}#tr{bottom:174px}}
+#svd{position:absolute;right:var(--e);top:50%;font-size:14px;font-weight:700;opacity:.85}
 /* 부스터, 속도선, 묘기 */
 #bst{width:96px;height:6px;border-radius:3px;background:#0009;margin:3px auto 0;overflow:hidden}#bst i{display:block;height:100%;background:#59c8ff;transform-origin:0 50%}#bst.on i{background:#ffb02e}
 #touch #bbt{background:#1d6fa8cc}#touch #bbt.no{opacity:.45}

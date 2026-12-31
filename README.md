@@ -30,6 +30,9 @@ node build.mjs
 | 오토바이와 스쿠터 모형, 헬멧 | `src/js/08b-bikes.js` |
 | 휴대폰 앱, 메시지, 전화 대사, 뉴스 | `src/js/16c-phone.js` |
 | 연세대학교, 서울대학교 | `src/js/07-campus.js` |
+| 한강 다리 | `src/js/05b-bridge.js` |
+| 저장 | `src/js/15-save.js` |
+| 버전 번호 | `src/js/01-core.js`의 `VER` |
 | 김포공항 비행기의 운항과 출발 안내판 | `src/js/16e-air.js` |
 | 가게, 대학 건물, 공항의 실내 | `src/js/07-city.js`의 `room2` |
 | 실제 명소의 위치와 모양 | `src/js/07-buildings.js`의 '실제 명소' |

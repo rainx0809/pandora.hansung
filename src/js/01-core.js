@@ -2,6 +2,7 @@ await new Promise(r=>setTimeout(r,60));
 {
 /* ───────── 기본 도구 ───────── */
 const $=i=>document.getElementById(i),T=THREE,{sin,cos,abs,min,max,PI,hypot,floor,sqrt,atan2,exp}=Math;
+const VER='2.0';   // 게임 버전: 올릴 때마다 바꾼다. 메뉴 아래에 표시된다
 const MX=2296,MZ=1740,DX=672,DZ=560;   // 도시 반폭 (동서, 남북)
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ang=a=>atan2(sin(a),cos(a));
 let seed=20;const sr=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};

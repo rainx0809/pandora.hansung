@@ -46,8 +46,23 @@ const shelter=p=>{const[x,z]=off(p.e,p.s+7,p.side*(p.e.hw+1.8));setP(x,roadY(p.e
 // 먼 산 능선
 {const b=new Batch();for(let l=0;l<3;l++){const n=90;for(let i=0;i<n;i++){const f=i=>{const a=i/n*6.2832,r=2470+l*150,h=(40+l*42)*(.5+fbm(cos(a)*4+l*9+9,sin(a)*4+9)*1.5)*(abs(cos(a))>.9?.45:1);return[cos(a)*r*1.05,h*1.5,sin(a)*r*.86]},p=f(i),q=f((i+1)%n);b.poly([[p[0],-30,p[2]],[q[0],-30,q[2]],q,p],[-p[0]/1100,.3,-p[2]/1100],col([0x4a6a4c,0x567a70,0x6d8c96][l]))}}const m=new T.Mesh(b.build(),new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,fog:false}));scene.add(m);scene.farM=m}
 // 한강
-const wavC=cv(256,256,g=>{const d=g.createImageData(256,256),f=(x,y)=>{let v=0;for(const[a,b,k]of[[3,1,1],[2,5,.7],[7,3,.4],[5,-8,.3],[12,7,.2]])v+=sin((x*a+y*b)/256*6.2832+k*9)*k;return v};for(let y=0;y<256;y++)for(let x=0;x<256;x++){const i=(x+y*256)*4,q=f(x,y);d.data[i]=128+(q-f(x+1,y))*320;d.data[i+1]=128+(q-f(x,y+1))*320;d.data[i+2]=255;d.data[i+3]=255}g.putImageData(d,0,0)}),wavT=tex(wavC,1,1);wavT.repeat.set(340,272);
-const water=new T.Mesh(new T.PlaneGeometry(6000,4800),HQ?new T.MeshStandardMaterial({color:0x173f4c,roughness:.1,metalness:.55,normalMap:wavT,normalScale:new T.Vector2(.28,.28),envMapIntensity:1.7}):new T.MeshPhongMaterial({color:0x2d6a86,normalMap:wavT,shininess:90}));water.rotation.x=-PI/2;water.position.set(0,WL,0);scene.add(water);
+// 강바닥 깊이: 물가는 얕고 맑게, 가운데는 깊고 어둡게
+const depT=(()=>{const d=new Uint8Array(TW*TH*4);for(let i=0;i<TW*TH;i++){d[i*4]=clamp((WL-TY[i])/6*200+40,0,255);d[i*4+3]=255}const t=new T.DataTexture(d,TW,TH,T.RGBAFormat);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t})();
+const waterU={nt:{value:wavT},dt:{value:depT},a:skyU.a,b:skyU.b,c:skyU.c,d:skyU.d,tm:{value:0},rn:{value:0},sz:{value:new T.Vector4(MX,MZ,TC*TW,TC*TH)},...T.UniformsUtils.clone(T.UniformsLib.fog)};
+const water=new T.Mesh(new T.PlaneGeometry(6000,4800,60,48),new T.ShaderMaterial({uniforms:waterU,fog:true,vertexShader:'varying vec3 W;varying float fogDepth;void main(){vec4 q=modelMatrix*vec4(position,1.);W=q.xyz;q=viewMatrix*q;fogDepth=-q.z;gl_Position=projectionMatrix*q;}',
+ fragmentShader:`uniform sampler2D nt,dt;uniform vec3 a,b,c,d;uniform float tm,rn;uniform vec4 sz;uniform vec3 fogColor;uniform float fogNear,fogFar;varying vec3 W;varying float fogDepth;${WVN(p=>`texture2D(nt,${p}).xy`)}
+ void main(){float l=length(cameraPosition-W);vec3 V=(cameraPosition-W)/l;vec2 n=wv(W.xz,tm)*mix(1.,.38,smoothstep(20.,300.,l));if(rn>.05)n+=(texture2D(nt,W.xz*.9+tm*vec2(.23,-.31)).xy-.5)*rn*.3*smoothstep(60.,8.,l);
+ vec3 N=normalize(vec3(n.x,1.,n.y)),R=reflect(-V,N);float ry=max(R.y,.012),F=.03+.97*pow(1.-clamp(dot(V,N),0.,1.),5.);F*=mix(1.,.72,smoothstep(40.,400.,l));
+ float dp=clamp((texture2D(dt,(W.xz+sz.xy+4.)/sz.zw).r*255.-40.)/200.,0.,1.),lu=dot(a*.6+b*.6+c*.35,vec3(.3,.59,.11));
+ vec3 S=mix(b,a,pow(smoothstep(0.,.6,ry),.7))*.92;vec3 body=mix(vec3(.13,.15,.09),vec3(.026,.066,.064),smoothstep(0.,.42,dp))*(lu*.95+.004);body+=vec3(.02,.1,.08)*c*max(0.,dot(N.xz,d.xz))*.45+body*(texture2D(nt,W.xz*.031).b-.5)*.35;
+ vec3 o=mix(body,S,F);float g=max(dot(normalize(R),d),0.);o+=c*(pow(g,mix(1100.,180.,smoothstep(10.,300.,l)))*mix(6.,1.6,smoothstep(10.,300.,l))+pow(g,14.)*.1)*(1.-rn*.85);
+ // 물가의 잔거품
+ float fm=smoothstep(.075,.0,abs(dp-.03-.02*sin(tm*.7+W.x*.05)))*smoothstep(.5,.72,texture2D(nt,W.xz*.16+tm*.01).b);o=mix(o,vec3(lu*1.5),fm*.55*smoothstep(220.,40.,l));
+ o=mix(o,fogColor,smoothstep(fogNear,fogFar,fogDepth));gl_FragColor=vec4(o,1.);
+ #include <tonemapping_fragment>
+ #include <encodings_fragment>
+ ${HQ?'gl_FragColor.a=1./gl_FragCoord.w;':''}}`}));
+let nearW=true;water.rotation.x=-PI/2;water.position.set(0,WL,0);scene.add(water);
 flush();
 // 나무: 덩어리 잎
 {// 잎 뭉치 그림을 붙인 판을 구면에 심은 나무 (잎마다 알파 텍스처)
