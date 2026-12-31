@@ -209,18 +209,29 @@ MAT.media=new T.ShaderMaterial({uniforms:mediaU,fog:true,vertexColors:true,verte
  #include <encodings_fragment>
  ${HQ?'gl_FragColor.a=1./gl_FragCoord.w;':''}}`});
 // 구역별 묶음
-const CH=new Map(),CS=170;let B;
-function chunk(x,z){const k=floor(x/CS)+','+floor(z/CS);B=CH.get(k);if(!B){B={x:(floor(x/CS)+.5)*CS,z:(floor(z/CS)+.5)*CS};for(const m in MAT){B[m]=new Batch();if(['tile','brick','conc','apt','glass','glassB'].includes(m))B[m].fk=m}CH.set(k,B)}return B}
+const CH=new Map(),CS=170;let B,bPh=0; // bPh 1: 건물만, 2: 잔부품만 (나머지는 계산하지 않는다)
+const NOP={i:[]};for(const k of Object.getOwnPropertyNames(Batch.prototype))if(k!='constructor')NOP[k]=()=>{};
+function chunk(x,z){const k=floor(x/CS)+','+floor(z/CS);B=CH.get(k);if(!B){B={x:(floor(x/CS)+.5)*CS,z:(floor(z/CS)+.5)*CS};for(const m in MAT){if(bPh&&(m=='det')!=(bPh==2)){B[m]=NOP;continue}B[m]=new Batch();if(['tile','brick','conc','apt','glass','glassB'].includes(m))B[m].fk=m}CH.set(k,B)}return B}
 const chunks=[];
 // 작은 것은 가까울 때만 그린다 (m)
-const LODR={mark:380,dec:190,iron:110,tac:150,walk:620,hs:560,vs:560,sf:480,glow:460,num:230,view:200};for(const k in MAT)if(k.startsWith('sg'))LODR[k]=280;
+// 불 켜진 큰 창과 현관: 낮에는 방 안이 비치는 유리, 밤에는 따뜻한 불빛
+{const c=cv(512,256,g=>{for(let k=0;k<2;k++){const x=k*256;let r=g.createLinearGradient(0,0,0,256);r.addColorStop(0,'#8f7a5c');r.addColorStop(.7,'#6a5842');r.addColorStop(1,'#4a3a2a');g.fillStyle=r;g.fillRect(x,0,256,256);g.fillStyle='#ffe9bd';g.fillRect(x+40,14,60,7);g.fillRect(x+156,14,60,7);if(k){g.fillStyle='#5a4632';g.fillRect(x+20,60,90,150);g.fillStyle='#b08a5a';for(let i=0;i<4;i++)g.fillRect(x+24,90+i*34,82,4);['#8f4a3a','#3f6a78','#c9a45a','#5a7a4a'].forEach((q,i)=>{g.fillStyle=q;g.fillRect(x+30+i*18,68+i%3*34,12,22)});g.fillStyle='#7a8f98';g.fillRect(x+140,170,96,40)}else{g.fillStyle='#d9cdb8';g.fillRect(x,30,44,226);g.fillRect(x+212,30,44,226);g.fillStyle='#0002';for(let i=0;i<5;i++){g.fillRect(x+i*9,30,3,226);g.fillRect(x+214+i*9,30,3,226)}g.fillStyle='#3f5a3a';g.beginPath();g.arc(x+80,170,24,0,7);g.fill();g.fillStyle='#8a5a3a';g.fillRect(x+110,190,90,12);g.fillRect(x+116,200,6,40);g.fillRect(x+188,200,6,40)}g.fillStyle='#ffffff1c';g.beginPath();g.moveTo(x+20,0);g.lineTo(x+110,0);g.lineTo(x+40,256);g.lineTo(x-0,256);g.fill()}}),t=tex(c,1);MAT.lit=M({map:t,emissiveMap:t,emissive:0xffdcaa,emissiveIntensity:.12,color:0xb8bcc0,roughness:.18,metalness:.1})}
+MAT.det=MAT.flat; // 가까이서만 보이는 잔부품
+const LODR={det:210,mark:380,dec:190,iron:110,tac:150,walk:620,hs:560,vs:560,sf:480,glow:460,num:230,view:200};for(const k in MAT)if(k.startsWith('sg'))LODR[k]=280;
 function flush(out){for(const b of CH.values()){const g=new T.Group();for(const k in MAT){if(!b[k]||!b[k].i.length)continue;const m=new T.Mesh(b[k].pack(!MAT[k].map&&k!='media'),MAT[k]);m.receiveShadow=k!='glow'&&k!='neon';m.castShadow=!['glow','neon','blink','media','mark','dec','iron','tac','view','road','walk','hs','sf'].includes(k);if(k=='glow')m.renderOrder=2;m.matrixAutoUpdate=false;m.lr=LODR[k];m.sh=m.castShadow&&k!='neon'&&!k.startsWith('sg');m.castShadow=m.sh;g.add(m)}scene.add(g);const c={g,x:b.x,z:b.z,lod:1};chunks.push(c);if(out)out.push(c)}CH.clear()}
 // 보이는 범위: 멀리 있는 조각과, 멀어서 안 보이는 작은 부품과 그림자를 뺀다
 function cullChunks(){const X=cam.position.x,Z=cam.position.z,SR=sun.shadow.camera.right+CS*.75;for(const c of chunks){const d=hypot(c.x-X,c.z-Z),v=d<(c.r||FAR+130);c.g.visible=v;if(!v)continue;if(c.lod)for(const m of c.g.children){m.visible=!m.lr||d<m.lr+CS*.5;if(m.sh)m.castShadow=d<SR+60}else if(c.tree)c.g.castShadow=d<SR}}
 /* 골목 건물은 자리만 잡아 두고, 가까이 가면 짓고 멀어지면 치운다. 같은 씨앗(sd)을 써서 언제나 같은 건물이 선다 */
 const LATER=new Map(),LK=(x,z)=>floor(x/CS)+','+floor(z/CS);let genN=0;
 function later(x,z,ry,y,fn){const k=LK(x,z);let c=LATER.get(k);if(!c){c={x:(floor(x/CS)+.5)*CS,z:(floor(z/CS)+.5)*CS,l:[],on:null,col:0};LATER.set(k,c)}c.l.push({x,z,ry,y,fn,sd:floor(sr()*2e9)})}
-function raise(c){const s0=seed;noCol=c.col;const f0=FACE.length;for(const o of c.l){seed=o.sd;setP(o.x,o.y,o.z,o.ry);o.fn();XF=null}seed=s0;noCol=0;c.col=1;c.on=[];flush(c.on);if(DTL)DTL.add(c,FACE.splice(f0));else FACE.length=f0;genN++}
-function raze(c){for(const o of c.on){scene.remove(o.g);for(const m of o.g.children)m.geometry.dispose();const i=chunks.indexOf(o);if(i>=0)chunks.splice(i,1)}c.on=null;if(DTL)DTL.del(c);genN++}
+// 짓기: ph 1 건물, 2 잔부품. ms를 주면 그 시간만큼만 짓고 다음 프레임에 이어서 한다. 다 지으면 true
+function build(c,ph,ms=1e9){const J=c['j'+ph]||(c['j'+ph]={n:0,m:[],f:[]}),t0=performance.now(),s0=seed,f0=FACE.length,p0=plates.length;for(const[a,b]of J.m)CH.set(a,b);noCol=ph==2?1:c.col;bPh=ph;
+  while(J.n<c.l.length){const o=c.l[J.n++];seed=o.sd;setP(o.x,o.y,o.z,o.ry);o.fn();XF=null;if(performance.now()-t0>ms)break}
+  seed=s0;noCol=0;bPh=0;if(ph==1)J.f.push(...FACE.splice(f0));else{FACE.length=f0;plates.length=p0}
+  if(J.n<c.l.length||(ms<1e9&&performance.now()-t0>ms&&!J.w)){J.w=J.n>=c.l.length;J.m=[...CH];CH.clear();return false}
+  const out=[];flush(out);c['j'+ph]=null;if(ph==1){c.col=1;c.on=out;if(DTL)DTL.add(c,J.f)}else c.fx=out;genN++;return true}
+const raise=c=>build(c,1);
+function unfine(c){for(const o of c.fx){scene.remove(o.g);for(const m of o.g.children)m.geometry.dispose();const i=chunks.indexOf(o);if(i>=0)chunks.splice(i,1)}c.fx=null}
+function raze(c){if(c.fx)unfine(c);for(const o of c.on){scene.remove(o.g);for(const m of o.g.children)m.geometry.dispose();const i=chunks.indexOf(o);if(i>=0)chunks.splice(i,1)}c.on=null;if(DTL)DTL.del(c);genN++}
 // near: 이 거리 안은 바로 짓는다. 그 밖은 한 번에 하나씩
-function grow(near=0){const X=near?P.x:cam.position.x,Z=near?P.z:cam.position.z;let b=null,bd=1e9;for(const c of LATER.values()){const d=hypot(c.x-X,c.z-Z);if(c.on){if(!near&&d>FAR+420)raze(c)}else if(near&&d<near)raise(c);else if(d<FAR+90&&d<bd){bd=d;b=c}}if(!near&&b){raise(b);return true}return false}
+function grow(near=0){const X=near?P.x:cam.position.x,Z=near?P.z:cam.position.z;let b=null,bd=1e9;for(const c of LATER.values()){const d=hypot(c.x-X,c.z-Z);if(c.on){if(!near&&d>FAR+420)raze(c)}else if(near&&d<near)raise(c);else if(d<FAR+90&&d<bd){bd=d;b=c}}if(!near&&b){build(b,1,7);return true}if(!near&&!touch){b=null;bd=270;for(const c of LATER.values()){const d=hypot(c.x-X,c.z-Z);if(c.fx){if(d>400)unfine(c)}else if(c.j2&&d>400)c.j2=null;else if(c.on&&d<bd){bd=d;b=c}}if(b){build(b,2,6);return true}}return false}
