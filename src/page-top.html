@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0b0d12">
+<script>
+// 휴대폰은 늘 가로 화면: 게임을 안쪽 창에 띄우고, 세로로 들고 있으면 그 창을 통째로 눕힌다 (안쪽 창 주소에는 ?wide가 붙는다)
+if(matchMedia('(pointer:coarse)').matches&&!/[?&]wide\b/.test(location.search)&&/^(https?|file):/.test(location.protocol)){
+ window.full=function(){try{var d=document.documentElement,q=!document.fullscreenElement&&d.requestFullscreen&&d.requestFullscreen({navigationUI:'hide'});if(q&&q.then)q.then(function(){return screen.orientation.lock('landscape')}).catch(function(){})}catch(e){}};
+ window.fit=function(){var f=document.getElementById('wide');if(!f)return;var w=innerWidth,h=innerHeight,p=h>w;f.style.width=(p?h:w)+'px';f.style.height=(p?w:h)+'px';f.style.transform=p?'translateX('+w+'px) rotate(90deg)':'none'};
+ addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300)});
+ document.write('<title>판도라: 한성시</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;touch-action:none}#wide{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#0b0d12}</style></head><body><iframe id="wide" allow="fullscreen; autoplay; gamepad" src="'+location.pathname.split('/').pop()+(location.search?location.search+'&':'?')+'wide"></iframe><script>fit();document.getElementById("wide").onload=function(){this.contentWindow.focus()}<\/script><plaintext hidden>')}
+</script>
 <title>판도라: 한성시</title>
 <meta name="claude:search" content="판도라: 한성시는 서울 지리를 축약한 가상의 도시에서 펼쳐지는 3D 오픈월드 범죄 액션 게임이다. 라이더 강도현이 되어 운전, 추격전, 총격전, 잠입, 헬기 조종, 미니게임으로 된 3막 15개 임무를 진행하고 선택에 따라 세 가지 결말을 본다. 키보드와 터치를 지원한다. Korean open-world crime action story game.">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
@@ -156,10 +165,11 @@ body.film #hud:not(.dim) #big,body.film #hud:not(.dim) #say{opacity:1}
   <div id="obj"></div>
   <div id="rt"><div id="money">₩0</div><div id="clock"></div><div id="heat" aria-label="수배 단계"><i></i><i></i><i></i><i></i><i></i></div></div>
   <div id="nav"><div id="rname"></div><canvas id="mini" width="380" height="380"></canvas><div class="bar"><i id="hp"></i></div><div id="car" hidden><div class="bar"><i id="chp"></i></div></div></div>
-  <div id="spd" hidden><svg viewBox="0 0 168 150" aria-hidden="true"><path d="M34 126A66 66 0 1 1 134 126"/><path id="arc" pathLength="100" stroke-dasharray="0 200" d="M34 126A66 66 0 1 1 134 126"/></svg><b id="kmh">0</b><small>km/h</small><div id="cname"></div><div id="radio"></div></div>
+  <div id="spd" hidden><svg viewBox="0 0 168 150" aria-hidden="true"><path d="M34 126A66 66 0 1 1 134 126"/><path id="arc" pathLength="100" stroke-dasharray="0 200" d="M34 126A66 66 0 1 1 134 126"/></svg><b id="kmh">0</b><small>km/h</small><div id="bst"><i></i></div><div id="cname"></div><div id="radio"></div></div>
   <div id="cross" hidden></div><div id="ammo"></div>
   <div id="say"></div><div id="hint" hidden></div>
   <div id="big" hidden><b></b><span></span></div>
+  <div id="lines"></div><div id="stn" hidden><b></b><span></span></div>
   <div id="bubs"></div>
 </div>
 
@@ -182,12 +192,28 @@ body.touch #ammo,body.touch.car #ammo{bottom:auto;top:150px;right:136px;font-siz
 body.touch #hint{bottom:auto;top:58%}
 body.touch #say{bottom:auto;top:66%;font-size:16px}
 @media(orientation:portrait){body.touch #say{top:52%}body.touch #hint{top:46%}#tr{bottom:174px}}
-@media(orientation:landscape){body.touch #say{top:auto;bottom:18px;width:42vw}body.touch #hint{top:auto;bottom:84px}body.touch #nav{top:86px;width:96px}#tt{max-width:none}body.touch #spd{top:auto;bottom:8px;right:calc(50% - 56px)}body.touch.car #say{bottom:112px}body.touch.car #hint{bottom:112px}}
+/* 부스터, 속도선, 묘기 */
+#bst{width:96px;height:6px;border-radius:3px;background:#0009;margin:3px auto 0;overflow:hidden}#bst i{display:block;height:100%;background:#59c8ff;transform-origin:0 50%}#bst.on i{background:#ffb02e}
+#touch #bbt{background:#1d6fa8cc}#touch #bbt.no{opacity:.45}
+#lines{position:absolute;inset:0;pointer-events:none;opacity:0;--a:0deg;background:repeating-conic-gradient(from var(--a) at 50% 52%,#fff0 0 4deg,#ffffff59 4.5deg 4.8deg,#fff0 5.4deg 7deg,#ffffff38 7.3deg 7.5deg,#fff0 8deg 13deg);-webkit-mask:radial-gradient(ellipse 62% 66% at 50% 52%,#0000 62%,#000 118%);mask:radial-gradient(ellipse 62% 66% at 50% 52%,#0000 62%,#000 118%)}
+#stn{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 8px #000a;animation:stn .22s ease-out}#stn b{display:block;font-size:26px;font-weight:700}#stn span{font-size:17px;font-weight:700;color:var(--amber)}@keyframes stn{from{transform:translateX(-50%) scale(1.5);opacity:0}}body.film #stn,body.film #lines{visibility:hidden}
+/* 가로 화면: 지도는 왼쪽 위, 할 일은 그 옆, 엄지가 닿는 아래 두 구석에 조작을 모은다 */
+@media(orientation:landscape){body.touch{--e:14px}body.touch #hud{--e:14px}
+body.touch #nav{top:12px;width:clamp(84px,25vh,118px)}body.touch #rname{position:absolute;left:calc(100% + 12px);bottom:2px;margin:0;white-space:nowrap;font-size:13px;opacity:.85}
+body.touch #obj{left:calc(clamp(84px,25vh,118px) + 28px);max-width:36vw;font-size:16px}body.touch #obj small{font-size:13px}
+body.touch #rt{display:grid;justify-items:end}body.touch #money{font-size:19px}body.touch #heat{margin-top:4px}
+#tt{max-width:none;top:66px;gap:6px}#touch #tt button{height:36px;font-size:13px}
+#joy{left:26px;bottom:20px;width:clamp(128px,40vh,164px);height:clamp(128px,40vh,164px)}#joy i{left:calc(50% - 29px);top:calc(50% - 29px);width:58px;height:58px}
+#tb{bottom:18px;right:20px;gap:14px}#tr{bottom:122px;right:20px;gap:10px}
+#touch .d.big{border-radius:22px;width:82px;height:92px;font-size:16px}#touch .d.big.m{width:88px}
+body.touch #say{top:auto;bottom:18px;width:42vw}body.touch #hint{top:auto;bottom:76px}
+body.touch #spd{top:auto;bottom:4px;right:calc(50% - 56px)}body.touch.car #say,body.touch.car #hint{bottom:108px}}
+@media(orientation:landscape) and (max-height:350px){#tt{top:56px}#tr{bottom:104px}#touch .d.big{height:78px}#touch button{width:52px;height:52px}#touch .big{width:70px;height:70px}}
 </style>
 <div id="touch" hidden>
   <div id="joy"><i></i></div>
   <div id="tt"><button class="d" data-k="KeyC">시네마</button><button class="d" data-k="KeyT">콜</button><button class="d" data-k="KeyR">라디오</button><button data-k="KeyG">무기</button><button data-k="KeyP">휴대폰</button><button id="tp" data-k="Escape">메뉴</button></div>
-  <div id="tr"><button class="d" data-k="KeyE">내리기</button><button class="d" data-k="Space">드리프트</button><button class="d" data-k="KeyH">경적</button><button data-k="KeyF">공격</button><button class="f" data-k="ShiftLeft" id="run">달리기</button></div>
+  <div id="tr"><button class="d" data-k="KeyE">내리기</button><button class="d" data-k="Space">드리프트</button><button class="d" data-k="KeyB" id="bbt">부스터</button><button class="d" data-k="KeyH">경적</button><button data-k="KeyF">공격</button><button class="f" data-k="ShiftLeft" id="run">달리기</button></div>
   <div id="tb"><button class="f big" data-k="Space">점프</button><button class="f big m" id="actb" data-k="KeyE">행동</button><button class="d big" data-k="KeyS">브레이크</button><button class="d big m" data-k="KeyW">가속</button></div>
 </div>
 

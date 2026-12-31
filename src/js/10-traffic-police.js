@@ -32,6 +32,7 @@ function aiDrive(c,dt){const a=c.ai,t=follow(a,c,5+abs(c.vf)*.42+(c.t=='bus'?3:0
   if(block&&c.vf<.7){c.stuck+=dt;if(c.stuck>3&&near(c)<30&&!c.honk){c.honk=5;sfx.horn(.05,.35)}if(c.stuck>11){if(near(c)>42&&placeTraffic(c,80,185))return;want=2.2;if(c.stuck>13)c.stuck=4}}else if(!block)c.stuck=0;c.honk=max(0,(c.honk||0)-dt);
   // 앞이 느리면 옆 차로가 비었을 때 차로 변경
   if(block&&a.e.n>1&&!a.n&&want<9&&c.vf>1.5&&Math.random()<dt*1.4){const l=a.l+(a.l==0?1:a.l==a.e.n-1||Math.random()<.5?-1:1),m=laneO(a.e,l)-laneO(a.e,a.l);if(l>=0&&l<a.e.n&&!cars.some(o=>{if(o===c)return false;const u=o.x-c.x,v=o.z-c.z,f=u*S+v*Q,k=-u*Q+v*S;return abs(k-m)<2.2&&f>-9-max(0,o.vf-c.vf)*2.5-o.s.L/2&&f<14+c.vf*.8+o.s.L/2})&&!(l==1&&isl(a.e,a.d,a.s,6,70)))a.l=l}
+  if(a.push){want=max(want,6);c.daze=0}/* 거리 사건의 차는 막히면 밀고 나간다 */
   if(c.daze>0){c.daze-=dt;want=0}
   c.st=clamp(-e*2.4,-1,1);c.th=want>c.vf+.3?min(1,(want-c.vf)*.4):want<c.vf-.25?-min(1,(c.vf-want)*(block||want<.5?.95:.45)):0;if(want<.5&&c.vf<.4){c.th=0;c.vx*=.8;c.vz*=.8}c.hb=false}
 const rr2=(a,b)=>a+Math.random()*(b-a);

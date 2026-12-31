@@ -19,6 +19,8 @@ node build.mjs
 | 인물, 대사, 임무, 보상 | `src/js/16-story.js` |
 | 거리의 사람, 손님, 가게 주인과의 대화 | `src/js/16b-chat.js` |
 | 컷신 카메라, 몸짓, 임무 시작과 끝 연출, 슬로 모션 | `src/js/19b-cinema.js` |
+| 부스터, 묘기 보너스, 거리 사건 | `src/js/19c-action.js` |
+| 휴대폰 가로 화면(안쪽 창)과 버튼 배치 | `src/page-top.html` |
 | 운전 도움 (`driveIn`), 오토바이에서 날아가는 세기 (`EJECT`) | `src/js/11-player.js` |
 | 지명, 도로, 강, 산 | `src/js/04-geography.js` |
 | 건물, 특별한 장소 | `src/js/07-buildings.js` |
@@ -27,6 +29,9 @@ node build.mjs
 | 자동차 차체, 문, 실내 | `src/js/07b-models.js` |
 | 오토바이와 스쿠터 모형, 헬멧 | `src/js/08b-bikes.js` |
 | 휴대폰 앱, 메시지, 전화 대사, 뉴스 | `src/js/16c-phone.js` |
+| 연세대학교 | `src/js/07-campus.js` |
+| 김포공항 비행기의 운항과 출발 안내판 | `src/js/16e-air.js` |
+| 가게, 대학 건물, 공항의 실내 | `src/js/07-city.js`의 `room2` |
 | 실제 명소의 위치와 모양 | `src/js/07-buildings.js`의 '실제 명소' |
 | 홍대와 이태원 거리, 김포공항, 한강공원, 추가 명소, 지하철역, 중앙 정류장, 가게 실내 | `src/js/07-city.js` |
 | 건물 채우기, 숲, 이름표, 지도 그림 | `src/js/07-fill.js` |

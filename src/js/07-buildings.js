@@ -60,7 +60,7 @@ const PLZ=[];{const ox=Math.round((SQX+150)/2)*2,oz=Math.round((SQZ+385)/2)*2,X0
 base(TWX,TWZ,0,()=>{B.flat.geo(new T.CylinderGeometry(9,11,3,20),0,1,0,0xcfc8ba);B.flat.geo(new T.CylinderGeometry(1.7,3.2,46,14),0,24,0,0xf0ece2);for(const[y,r,h]of[[45,7,3.2],[49,5,5],[53.5,3,4]])B.flat.geo(new T.CylinderGeometry(r,r*.78,h,16),0,y,0,0xe9e4da);B.neon.geo(new T.CylinderGeometry(7.1,7.1,.7,16),0,46.8,0,0x8fffe0);B.neon.geo(new T.CylinderGeometry(5.1,5.1,.5,16),0,51.6,0,0xffb45c);B.flat.geo(new T.CylinderGeometry(.25,.8,24,8),0,67,0,0xd6513f);B.neon.geo(new T.SphereGeometry(.7,8,6),0,79.5,0,0xff4433);addCol(0,0,17,17,60)},62);
 reserve(TWX,TWZ,22,22);
 // 잠실 초고층, 여의도 금빛 빌딩, 의사당, 경기장
-const DN={conv:'24시 편의점',cafe:'카페 한 모금',food:'할매국밥',wear:'옷장 털이범',pc:'렉없는 PC방',song:'코인노래방'};
+const DN={conv:'24시 편의점',cafe:'카페 한 모금',food:'할매국밥',wear:'옷장 털이범',pc:'렉없는 PC방',song:'코인노래방',uni:'언더우드관',lib:'중앙도서관',stu:'학생회관',air:'김포공항 청사'};
 const DC={conv:'#1f7f5c',cafe:'#3d2a20',food:'#a8321f',wear:'#26304a',pc:'#4a2fa0',song:'#c22f7a'};
 // 옷가게에서 파는 옷. 첫 번째는 원래 입던 옷
 const WEAR=[{n:'배달 조끼',f:0,s:0x33363d,p:0x23262c,h:0x2a1c14,vest:0xe8702a},{n:'검은 정장',f:120000,s:0x1b1c20,p:0x1b1c20,h:0x2a1c14,tie:1},{n:'빨간 후드',f:45000,s:0xc2303a,p:0x2f3a55,h:0x2a1c14},{n:'청재킷과 모자',f:70000,s:0x4a6f9a,p:0x24262c,h:0x2a1c14,cap:0xf4f0e4},{n:'꽃무늬 셔츠',f:38000,s:0xf08a6a,p:0xe6dcc4,h:0x2a1c14},{n:'초록 운동복',f:30000,s:0x2f8f5b,p:0x2f8f5b,h:0x2a1c14}];
@@ -162,7 +162,6 @@ const LOC={};{const rel=(a,x,z)=>[a[0]+x,a[1]+z];
  mark('국회 잔디광장',126.9164,37.5304,34,24,()=>{lawn(-9,0,13,20);lawn(9,0,13,20);B.walk.flat(0,.14,0,4,23,0xd9d5cc);for(const s of[-1,1]){box(s*3.4,0,11,1.6,4.2,1.6,0xe6e1d5);B.neon.box(s*3.4,4.2,11,.8,.8,.8,0xfff0cf);addCol(s*3.4,11,1.6,1.6,4)}},.65);
 
  // 대학교들
- mark('연세대학교',126.9388,37.5622,40,26,()=>{gable(30,10,11,5,0x9c9484,0x5b5148);for(let i=0;i<8;i++)box(-13+i*3.7,0,5.2,.6,10,.5,0x847c6c);wins(29,3,3,5.1,8);wins(29,7,2.4,5.1,8);box(0,0,3,8,19,8,0xa39b8a);crown(0,19,3,8,0xa39b8a);B.neon.wall(0,1,7.05,2.4,4,0,0xffc98a);for(const s of[-1,1])for(let k=0;k<4;k++)B.flat.geo(SPH,s*(7+k*2.2),3+k%2*2,5.3,0x5a7a3c,1.8,2.2,.5);lawn(-10,10,14,5);lawn(10,10,14,5);addCol(0,0,30,10,15);addCol(0,3,8,8,20);nameP('연세대학교',14,7.1)});
  mark('이화여대 ECC',126.9468,37.5607,44,34,()=>{for(const s of[-1,1]){B.glass.box(s*13,0,-1,17,9,30,0x9fc4cf,0,9);for(let k=0;k<15;k++)box(s*4.3,0,-15+k*2,.3,9,.3,0xd9dee0);box(s*13,9,-1,17.6,.8,30.6,0xb9b2a6);B.flat.flat(s*13,9.85,-1,16.6,29.6,0x5f8f3f);addCol(s*13,-1,17,30,10)}B.walk.flat(0,.15,0,9,33,0xcfcac0);for(let k=0;k<9;k++)box(0,k*.95,-6-k*1,8.8,.95,11-k*.9,0xc4bdb0);for(let k=0;k<5;k++)B.neon.box(0,.16,3+k*2.6,.3,.05,1.2,0xffe2b0);addCol(0,-12,8.8,8,9);const X=XF;setP(X.x+13*X.c+14.4*X.s,X.y,X.z-13*X.s+14.4*X.c,atan2(X.s,X.c));nameP('이화여자대학교',5,.2);XF=X});
  mark('고려대학교',127.0317,37.5880,46,28,()=>{const c=0xaaa496;gable(38,11,12,5,c,0x545b60);wins(37,3,3.2,5.6,10);wins(37,8,2.6,5.6,10);box(0,0,2.5,10,21,10,c);crown(0,21,2.5,10,c);for(const s of[-1,1]){box(s*19,0,0,6,15,14,c);crown(s*19,15,0,6,c);B.neon.wall(s*19,4,7.05,1.8,5,0,0xffd9a0)}B.neon.wall(0,.4,7.6,3,5,0,0xffc98a);B.neon.wall(0,13,7.6,4,4.4,0,0xffd9a0);lawn(-11,11,18,4.6);lawn(11,11,18,4.6);addCol(0,0,44,13,16);nameP('고려대학교',9,7.7)});
 

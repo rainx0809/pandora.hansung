@@ -1,7 +1,7 @@
 
 /* ───────── 영화 연출 ─────────
    컷신 카메라와 배우 배치, 임무 시작과 끝 장면, 슬로 모션, 시네마 시점 */
-let cine=null,slowT=0,slowK=1,slowV=1,slowCd=0,stg=null,cinV=null,roll=0,lastShot='';const introS=new Set(),H3=new T.Vector3();
+let cine=null,slowT=0,slowK=1,slowV=1,slowCd=0,stg=null,cinV=null,lastShot='';const introS=new Set(),H3=new T.Vector3();
 const film=v=>document.body.classList.toggle('film',!!v);
 const grade={k:0,sat:1,fd:10,df:0,key:null};       // 화면 색감: 강도, 채도, 초점 거리, 흐림, 얼굴 조명
 // 순간을 늘린다 (d초 동안 k배속)
@@ -76,5 +76,5 @@ function cinCam(dt){const c=P.car;if(!cinV)return false;if(!c){cinV=null;film(0)
   else{const d=hypot(v.p[0]-c.x,v.p[1]-c.y,v.p[2]-c.z);camTo(v.p,l,clamp(2*Math.atan(3.6/max(d,1))*57.3,14,62),.015)}grade.df=.4;cy=c.h;return true}
 function cinToggle(){if(!P.car)return;cinV=cinV?null:{t:0,n:0};film(cinV);if(!cinV)grade.df=0}
 // 주행 카메라에 얹는 손맛: 추격 중 흔들림, 코너에서 기울기, 슬로 모션 때 조이기
-function camFx(dt){grade.sat=lerp(grade.sat,P.down>0&&P.hp<=0?.12:1,1-exp(-4*dt));const c=P.car;if(!opt.cin){roll=0;return}const ch=c&&(wanted||mis&&mis.hunt),a=c?min(1,abs(c.vf)/30)*(ch?1:.35):0,t=clockT;roll=lerp(roll,c&&!c.rot?clamp((c.w||0)*c.vf*.0022,-.05,.05):0,1-exp(-4*dt));cam.rotateZ(roll+sin(t*2.3)*.0035*a);cam.rotateX((sin(t*3.1)+sin(t*7.3)*.5)*.0024*a);cam.rotateY((cos(t*2.7)+sin(t*6.1)*.5)*.0024*a);
+function camFx(dt){grade.sat=lerp(grade.sat,P.down>0&&P.hp<=0?.12:1,1-exp(-4*dt));const c=P.car;if(!opt.cin)return;/* 운전 중에는 화면을 기울이거나 흔들지 않는다 */
   if(c&&!c.rot&&c.y>hgt(c.x,c.z)+1.5&&abs(c.vf)>13)slowmo(.8,.45);if(slowV<.95){cam.fov-=14*(1-slowV);cam.updateProjectionMatrix()}}

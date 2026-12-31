@@ -10,5 +10,9 @@ const won=n=>'₩'+Math.round(n).toLocaleString('ko-KR');
 const touch=matchMedia('(pointer:coarse)').matches;
 const col=h=>new T.Color(h).convertSRGBToLinear();
 // 설정: easy 운전 도움, cin 영화 연출
-const opt={easy:true,cin:!matchMedia('(prefers-reduced-motion:reduce)').matches,vol:100,mus:100,sens:100,inv:false};try{Object.assign(opt,JSON.parse(localStorage.getItem('pandora-opt')||'{}'))}catch{}
+// 끌기: 손가락은 touch 이벤트로 받는다. 눕힌 안쪽 창에서는 pointer 이벤트의 좌표가 틀릴 수 있다
+const grab=(el,down,move,up)=>{let id=null;const T1=(e,f,z)=>{for(const t of e.changedTouches)if(t.identifier===id){if(z)id=null;f(t)}},on=(n,f)=>el.addEventListener(n,f,{passive:true});
+  on('touchstart',e=>{if(id==null){id=e.changedTouches[0].identifier;down(e.changedTouches[0])}});on('touchmove',e=>T1(e,move));on('touchend',e=>T1(e,up,1));on('touchcancel',e=>T1(e,up,1));
+  let on2=false;on('pointerdown',e=>{if(e.pointerType!='touch'){on2=true;try{el.setPointerCapture(e.pointerId)}catch{}down(e)}});on('pointermove',e=>{if(on2)move(e)});for(const n of['pointerup','pointercancel'])on(n,e=>{if(on2){on2=false;up(e)}})};
+const opt={easy:true,ev:true,cin:!matchMedia('(prefers-reduced-motion:reduce)').matches,vol:100,mus:100,sens:100,inv:false};try{Object.assign(opt,JSON.parse(localStorage.getItem('pandora-opt')||'{}'))}catch{}
 
