@@ -30,7 +30,7 @@ function intro(m,k,cb){if(!opt.cin||introS.has(k))return cb();introS.add(k);cons
   Q.push(crane(62,54,20,10,3.4,{in2:1,fi:k?.7:0}));const c0=Q[Q.length-1],i0=c0.in;c0.in=()=>{i0();card(m.act,m.n,`${rn} · ${hh}:${mm2}`)};
   play(Q,cb)}
 // 임무를 닫는 장면: 느려진 세상을 한 바퀴 돌며 마무리
-function outro(){if(!opt.cin||P.down||indoor())return;let a0;const c=P.car,R=c?c.rot?16:7.5:4.2;play([{d:2.7,in(){a0=(c?c.h:P.h)+.5;let b=-1;for(const q of[.5,-.5,1.3,-1.3,2.4,-2.4,PI]){const a=(c?c.h:P.h)+q,v=sight([P.x,P.gy+1.4,P.z],[P.x+sin(a)*R,P.gy+1.2,P.z+cos(a)*R],c);if(v>b+.05){b=v;a0=a}}},f(t){const a=a0+t*.35,l=[P.x,P.gy+(c?1:1.35),P.z];let p=[P.x+sin(a)*R,P.gy+(c?.9:1.1),P.z+cos(a)*R];const v=sight(l,p,c,false);if(v<1)p=p.map((q,i)=>lerp(l[i],q,max(.2,v-.1)));camTo(p,l,lerp(46,36,eo(t)),.03);grade.df=.6}}],null,{live:.3})}
+function outro(){if(!opt.cin||P.down||P.fly||indoor())return;let a0;const c=P.car,R=c?c.rot?16:7.5:4.2;play([{d:2.7,in(){a0=(c?c.h:P.h)+.5;let b=-1;for(const q of[.5,-.5,1.3,-1.3,2.4,-2.4,PI]){const a=(c?c.h:P.h)+q,v=sight([P.x,P.gy+1.4,P.z],[P.x+sin(a)*R,P.gy+1.2,P.z+cos(a)*R],c);if(v>b+.05){b=v;a0=a}}},f(t){const a=a0+t*.35,l=[P.x,P.gy+(c?1:1.35),P.z];let p=[P.x+sin(a)*R,P.gy+(c?.9:1.1),P.z+cos(a)*R];const v=sight(l,p,c,false);if(v<1)p=p.map((q,i)=>lerp(l[i],q,max(.2,v-.1)));camTo(p,l,lerp(46,36,eo(t)),.03);grade.df=.6}}],null,{live:.3})}
 // 결말
 function finale(cb){if(!opt.cin)return cb();boom();play([crane(9,1.5,26,12,4,{f0:36,f1:44,spin:.6}),{...crane(30,26,90,92,4.5,{f0:44,f1:52,spin:.4}),fo:1.2}],()=>{$('fade').style.opacity=0;cb()})}
 

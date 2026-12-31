@@ -1,6 +1,6 @@
 /* ───────── 조작 ───────── */
 function key(k){if(cine){if(k=='Space'||k=='KeyE'||k=='Escape'||k=='Enter')if(!cine.live)skip();return}if(mg){if(k=='Space')mgPress();return}if(cutQ){if(k=='Space'||k=='KeyE')advCut();return}if(!started||paused&&k!='Escape'&&k!='KeyM')return;
-  if(k=='Escape'||k=='KeyM')return pause(!paused);if(P.down>0)return;
+  if(k=='Escape'||k=='KeyM')return pause(!paused);if(P.down>0||P.fly)return;
   if(k=='KeyE'){if(use)use.fn();else if(P.car)leave();else{const c=nearCar();if(c)enter(c)}}
   if(k=='KeyF'&&!P.car||k=='KeyF'&&P.wpn)punch();if(k=='Digit1')P.wpn=0;if(k=='Digit2'||k=='KeyG'){if(S.gun)P.wpn=k=='KeyG'?1-P.wpn:1;else news('아직 총이 없다')}if(k=='KeyC')cinToggle();if(k=='KeyQ')toss();if(k=='KeyT')call();if(k=='KeyR'&&P.car){radio=(radio+1)%4;rS=0;$('radio').textContent=ST[radio]}
   if(k=='KeyH'&&P.car){sfx.horn();for(const p of peds)if(p.role=='walk'&&p.st=='walk'&&near(p)<14&&Math.random()<.5){p.st='flee';p.t=2}for(const c of cars)if(near(c)<16)c.stuck=max(c.stuck,6)}}
