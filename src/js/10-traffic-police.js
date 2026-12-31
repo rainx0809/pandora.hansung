@@ -46,7 +46,7 @@ function copDrive(c,dt){const tx0=P.x,tz0=P.z,d=hypot(tx0-c.x,tz0-c.z);c.rt=(c.r
   if(c.rev>0){c.rev-=dt;c.th=-1;c.st=e>0?1:-1;return}
   if(want>3&&abs(c.vf)<1.2){c.stuck+=dt;if(c.stuck>1.3){c.stuck=0;c.rev=1.1;c.nav=null;if((c.jam=(c.jam||0)+1)>4&&d>60){c.jam=0;if(placeTraffic(c,70,150)){c.role='cop';c.ai=null}}}}else c.stuck=0;
   c.st=clamp(-e*2.4,-1,1);if(c.role=='hunter')want=min(want,c.ho||(opt.easy?22:25));c.th=want>c.vf?1:c.vf-want>3?-1:0;c.hb=abs(e)>1.1&&c.vf>12;if(want==0&&abs(c.vf)<2){c.vx*=.9;c.vz*=.9;c.th=0}
-  if(c.role=='cop'&&c.hp>0&&!P.car&&d<17&&abs(c.vf)<4&&!c.out){c.out=mkPed('cop',c.x-cos(c.h)*1.7,c.z+sin(c.h)*1.7,L_COP);c.out.home=c;say3(c.out,pick(['거기 서!','손 들어 주세요!','잠깐 얘기 좀 합시다!']))}}
+  if(c.role=='cop'&&c.hp>0&&!P.car&&d<17&&abs(c.vf)<4&&!c.out){c.out=mkPed('cop',c.x-cos(c.h)*1.7,c.z+sin(c.h)*1.7,L_COP);c.out.home=c;c.ds='R';c.dot=1.6;say3(c.out,pick(['거기 서!','손 들어 주세요!','잠깐 얘기 좀 합시다!']))}}
 const NC=[0,1,2,3,4,6];let copT=0;
 function police(dt){
   const cs=cars.filter(c=>c.role=='cop');copT-=dt;
