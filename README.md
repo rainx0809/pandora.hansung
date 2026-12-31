@@ -17,6 +17,9 @@ node build.mjs
 | 바꾸고 싶은 것 | 파일 |
 |---|---|
 | 인물, 대사, 임무, 보상 | `src/js/16-story.js` |
+| 거리의 사람, 손님, 가게 주인과의 대화 | `src/js/16b-chat.js` |
+| 컷신 카메라, 몸짓, 임무 시작과 끝 연출, 슬로 모션 | `src/js/19b-cinema.js` |
+| 운전 도움 (`driveIn`) | `src/js/11-player.js` |
 | 지명, 도로, 강, 산 | `src/js/04-geography.js` |
 | 건물, 특별한 장소 | `src/js/07-buildings.js` |
 | 차체와 바퀴 모델, 재질, 그래픽 품질 | `src/js/07b-models.js` |

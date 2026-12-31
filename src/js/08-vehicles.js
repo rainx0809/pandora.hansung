@@ -41,13 +41,13 @@ const tyre=a=>sin(1.38*Math.atan(9.5*a-.35*(9.5*a-Math.atan(9.5*a))));          
 const surfMu=(x,z)=>GK[gi(x,z)]?1-.32*rainT:.56-.12*rainT;
 function carStep(c,dt){if(c.t=='heli')return heliStep(c,dt);if(near(c)>420&&!c.ai)return;const n=max(1,Math.ceil(dt*(c.bike?150:120)-.01));for(let i=0;i<n;i++)carSub(c,dt/n);
   // 벽 충돌: 닿은 점의 속도로 충격량을 구해 차를 밀고 돌린다
-  const S=sin(c.h),Q=cos(c.h);for(const o of c.off){const p={x:c.x+S*o,z:c.z+Q*o},a=p.x,b=p.z,h=push(p,c.r,c.y+.4);if(!h)continue;c.x+=p.x-a;c.z+=p.z-b;const rx=S*o-h.x*c.r,rz=Q*o-h.z*c.r,j=impulse(c,null,rx,rz,0,0,-h.x,-h.z,.18,.42);if(j)crash(c,j/c.s.kg,rx,rz)}
+  const S=sin(c.h),Q=cos(c.h);for(const o of c.off){const p={x:c.x+S*o,z:c.z+Q*o},a=p.x,b=p.z,h=push(p,c.r,c.y+.4);if(!h)continue;c.x+=p.x-a;c.z+=p.z-b;const rx=S*o-h.x*c.r,rz=Q*o-h.z*c.r,j=impulse(c,null,rx,rz,0,0,-h.x,-h.z,opt.easy&&c===P.car?.06:.18,opt.easy&&c===P.car?.12:.42);if(j&&opt.easy&&c===P.car)c.w*=.45;if(j)crash(c,j/c.s.kg,rx,rz)}
   c.x=clamp(c.x,-MX+14,MX-14);c.z=clamp(c.z,-MZ+14,MZ-14)}
 function carSub(c,dt){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,S=sin(c.h),Q=cos(c.h);let u=c.vx*S+c.vz*Q,v=c.vx*Q-c.vz*S;const au=abs(u),sg=u<0?-1:1;
   // 지면과 수직 운동
   const gy=hgt(c.x,c.z),air=c.y>gy+.08;if(gy-c.y>1.6&&hypot(c.vx,c.vz)>1){c.x-=c.vx*dt*1.5;c.z-=c.vz*dt*1.5;crash(c,hypot(c.vx,c.vz)*.8,S*2,Q*2);c.vx*=-.15;c.vz*=-.15;c.w*=.3;return}
   // 조향: 속도가 빠를수록 접지 한계에 맞춰 각도가 줄고, 핸들은 일정 속도로만 돌아간다
-  const mu=surfMu(c.x,c.z)*s.grip,lim=min(s.dl,Math.atan(s.wb*mu*G0*(c.hb?1.7:1.12)/max(9,u*u))+.012);c.de=(c.de||0)+clamp(-c.st*lim-(c.de||0),-2.6*dt,2.6*dt);const de=c.de;
+  const ez=opt.easy&&c===P.car,mu=surfMu(c.x,c.z)*s.grip*(ez?1.32:1),lim=min(s.dl,Math.atan(s.wb*mu*G0*(c.hb?1.7:ez?1.05:1.12)/max(9,u*u))+.012);c.de=(c.de||0)+clamp(-c.st*lim-(c.de||0),-(ez?3.6:2.6)*dt,(ez?3.6:2.6)*dt);const de=c.de;
   let ax=0,ay=0;
   if(!air){const W=s.kg*G0,tr=clamp(s.kg*(c.ax||0)*s.hc/s.wb,-W*.36,W*.36),Nf=W*s.b/s.wb-tr,Nr=W*s.a/s.wb+tr;
     // 자동 변속
@@ -59,13 +59,13 @@ function carSub(c,dt){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,S=sin(c.h),Q=cos(c
     const lf=mu*Nf,lr=mu*Nr;c.ws=max(0,max(abs(Ff)/lf,abs(Fr)/lr)-1);Ff=clamp(Ff,-lf*.8,lf*.8);Fr=clamp(Fr,-lr*.8,lr*.8);
     if(br){Ff-=sg*lf*.96*br;Fr-=sg*lr*.9*br}if(c.hb||dead)Fr=-sg*lr*.86*min(1,au);
     const df=mu*Nf*(c.bike?1.05:1),dr=mu*Nr*(c.bike?1.12:1.04);const af=atan2(v+s.a*c.w,max(au,.5))-de*sg,ar=atan2(v-s.b*c.w,max(au,.5));
-    let Yf=-tyre(af)*sqrt(max(0,df*df-min(Ff*Ff,df*df*.9))),Yr=-tyre(ar)*sqrt(max(0,dr*dr-min(Fr*Fr,dr*dr*.9)));if(c.hb&&au>2)Yr*=.42;
+    let Yf=-tyre(af)*sqrt(max(0,df*df-min(Ff*Ff,df*df*.9))),Yr=-tyre(ar)*sqrt(max(0,dr*dr-min(Fr*Fr,dr*dr*.9)));if(c.hb&&au>2)Yr*=ez?.55:.42;
     const roll=(GK[gi(c.x,c.z)]?.013:.055)*W*min(1,au),drag=s.kg*s.a0*.42/(s.max*s.max)*1.15*u*au,cd=cos(de),sd=sin(de);
     // 경사: 지면 기울기만큼 중력이 끌어당긴다
     const e=1.4,gx=(hgt(c.x+e,c.z)-hgt(c.x-e,c.z))/(2*e),gz=(hgt(c.x,c.z+e)-hgt(c.x,c.z-e))/(2*e),sl=gx*S+gz*Q,sv=gx*Q-gz*S;
     let X=Ff*cd-Yf*sd+Fr-sg*roll-drag-W*sl*.92,Yy=Yf*cd+Ff*sd+Yr-W*sv*.35;let Mz=s.a*(Yf*cd+Ff*sd)-s.b*Yr;
     // 자세제어: 핸들이 가리키는 것보다 더 돌면 잡아 준다 (사이드 브레이크를 당기면 꺼진다)
-    if(!c.hb&&au>4){const wr=clamp(u*Math.tan(de)/s.wb,-mu*G0/au,mu*G0/au);Mz-=(c.w-wr)*s.I*(c.bike?7:3.2)}
+    if(!c.hb&&au>4){const wr=clamp(u*Math.tan(de)/s.wb,-mu*G0/au,mu*G0/au);Mz-=(c.w-wr)*s.I*(c.bike?7:ez?6:3.2)}
     if(!th&&au<.5&&abs(sl)<.6||c.hb&&au<.4){u*=exp(-12*dt);X=0}                       // 정차 유지
     ax=X/s.kg;ay=Yy/s.kg;const k=ss(1.2,4.5,au);                                       // 아주 느릴 때는 바퀴가 굴러가는 방향대로만 움직인다
     const u1=u+(ax+v*c.w*k)*dt,v1=v+(ay-u*c.w)*dt,w1=c.w+Mz/s.I*dt,wk=u1*Math.tan(de)/s.wb;u=u1;if(sg*u<0&&(br||!th))u=0;c.w=lerp(wk,w1,k);v=lerp(s.b*c.w,v1,k);c.slip=k*max(abs(v-s.b*c.w)-.25,0)+(c.hb&&au>3?1.5:0)+c.ws*2*(au<12?1:0)+(br>.9&&au>9?.8:0);c.lk=c.hb&&au>1}
@@ -82,7 +82,7 @@ function impulse(a,b,ax,az,bx,bz,nx,nz,e,f){const va=[a.vx+(a.w||0)*az,a.vz-(a.w
 function dent(c,rx,rz,v){if(v<3.5||c.rot||near(c)>90)return;if(!c.dgs){const mp=new Map();c.dgs=carParts(c.t,c.col,1).map(p=>{const g=new T.BufferGeometry();for(const k in p.g.attributes)g.setAttribute(k,p.g.attributes[k]);const a=p.g.attributes.position;if(!mp.has(a)){const q=a.clone();q.o=a.array;mp.set(a,q)}g.setAttribute('position',mp.get(a));g.setIndex(p.g.index);return g});c.dgs.a=[...mp.values()]}
   const S=sin(c.h),Q=cos(c.h),lx=rx*Q-rz*S,lz=rx*S+rz*Q,R=.75+min(.7,v*.04),D=min(.34,v*.022),l=hypot(lx,lz)||1;for(const p of c.dgs.a){const o=p.o;for(let i=0;i<p.count;i++){const X=p.getX(i),Y=p.getY(i),Z=p.getZ(i),d=hypot(X-lx,(Y-.7)*.6,Z-lz);if(d>R)continue;const w=.6+.8*vn(X*5+c.col%97,Z*5+Y*4),k=(1-d/R)*D*w,nx=X-lx/l*k,nz=Z-lz/l*k,q=i*3;if(hypot(nx-o[q],nz-o[q+2])<.5)p.setXYZ(i,nx,Y-k*.25,nz)}p.needsUpdate=true}}
 const undent=c=>{c.dgs=null;dropSolo(c)};
-function crash(c,v,rx=0,rz=0){if(v<1.6)return;if(rx||rz)dent(c,rx,rz,v);if(v<3)return;c.hp-=(v-2.2)*(c===P.car?1.5:1.15);if(v>5)for(let i=0;i<min(8,v*.6);i++)puff(c.x+rx,.8,c.z+rz,i%2?0xffc26a:0xb9bcc0,.35,rr2(-3,3),rr2(1,4),rr2(-3,3));if(c===P.car){shake=min(1,v/14);if(v>8)hurt((v-7.5)*1.5);sfx.crash(v/16)}else if(near(c)<60)sfx.crash(v/36)}
+function crash(c,v,rx=0,rz=0){if(v<1.6)return;if(rx||rz)dent(c,rx,rz,v);if(v<3)return;const mine=c===P.car,ez=mine&&opt.easy;c.hp-=(v-2.2)*(ez?.8:mine?1.5:1.15);if(v>5)for(let i=0;i<min(8,v*.6);i++)puff(c.x+rx,.8,c.z+rz,i%2?0xffc26a:0xb9bcc0,.35,rr2(-3,3),rr2(1,4),rr2(-3,3));if(c===P.car){shake=min(1,v/14);if(v>(ez?11:8))hurt((v-(ez?10.5:7.5))*(ez?1:1.5));if(v>12)slowmo(.45,.35);sfx.crash(v/16)}else if(near(c)<60)sfx.crash(v/36)}
 function carHits(){for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){const a=cars[i],b=cars[j];if(abs(a.y-b.y)>2.6)continue;const D0=(a.s.L+b.s.L)/2+.6;if(abs(a.x-b.x)>D0||abs(a.z-b.z)>D0)continue;
   for(const p of a.off)for(const q of b.off){const sa=sin(a.h)*p,ca=cos(a.h)*p,sb=sin(b.h)*q,cb=cos(b.h)*q,dx=b.x+sb-a.x-sa,dz=b.z+cb-a.z-ca,d=hypot(dx,dz)||.01,o=a.r+b.r-d;if(o<=0)continue;
     const nx=dx/d,nz=dz/d,ma=a.s.kg,mb=b.s.kg,t=ma+mb;a.x-=nx*o*mb/t;a.z-=nz*o*mb/t;b.x+=nx*o*ma/t;b.z+=nz*o*ma/t;const ax=sa+nx*a.r,az=ca+nz*a.r,bx=sb-nx*b.r,bz=cb-nz*b.r,J=impulse(a,b,ax,az,bx,bz,nx,nz,.16,.38);if(!J)continue;const da=J/ma,db=J/mb;crash(a,da,ax,az);crash(b,db,bx,bz);

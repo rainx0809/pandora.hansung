@@ -9,6 +9,8 @@ const rr=(a,b)=>a+sr()*(b-a),rp=a=>a[floor(sr()*a.length)],pick=a=>a[floor(Math.
 const won=n=>'₩'+Math.round(n).toLocaleString('ko-KR');
 const touch=matchMedia('(pointer:coarse)').matches;
 const col=h=>new T.Color(h).convertSRGBToLinear();
-const KEYS=[['WASD','이동 · 운전'],['마우스','시점'],['E','타기 · 내리기 · 이용'],['Shift','달리기'],['Space','점프 · 드리프트'],['F · 클릭','주먹 · 사격'],['1 · 2','맨손 · 권총'],['Q','헬멧 던지기'],['T','택시·스쿠터 콜'],['H','경적'],['R','라디오'],['M','지도 · 일시정지']];
-$('keys').innerHTML=$('keys2').innerHTML=touch?'왼쪽 조이스틱으로 움직이고, 화면을 밀어 시점을 돌리세요.':KEYS.map(k=>`<span><kbd>${k[0]}</kbd>${k[1]}</span>`).join('');
+const KEYS=[['WASD','이동 · 운전'],['마우스','시점'],['E','타기 · 내리기 · 대화'],['Shift','달리기'],['Space','점프 · 드리프트'],['F · 클릭','주먹 · 사격'],['1 · 2','맨손 · 권총'],['Q','헬멧 던지기'],['T','택시·스쿠터 콜'],['H','경적'],['R','라디오'],['C','시네마 시점'],['M','지도 · 일시정지']];
+// 설정: easy 운전 도움, cin 영화 연출
+const opt={easy:true,cin:!matchMedia('(prefers-reduced-motion:reduce)').matches};try{Object.assign(opt,JSON.parse(localStorage.getItem('pandora-opt')||'{}'))}catch{}
+$('keys').innerHTML=$('keys2').innerHTML=touch?'왼쪽 조이스틱으로 움직이고 핸들을 돌립니다. 차에서는 오른쪽 가속과 브레이크를 쓰고, 화면을 밀면 시점이 돌아갑니다.':KEYS.map(k=>`<span><kbd>${k[0]}</kbd>${k[1]}</span>`).join('');
 

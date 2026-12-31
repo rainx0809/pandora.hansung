@@ -5,87 +5,113 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>판도라: 한성시</title>
 <meta name="claude:search" content="판도라: 한성시는 서울 지리를 축약한 가상의 도시에서 펼쳐지는 3D 오픈월드 범죄 액션 게임이다. 라이더 강도현이 되어 운전, 추격전, 총격전, 잠입, 헬기 조종, 미니게임으로 된 3막 15개 임무를 진행하고 선택에 따라 세 가지 결말을 본다. 키보드와 터치를 지원한다. Korean open-world crime action story game.">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e23a2e;--led:#d2f34c;--ink:#16130f;--paper:#fff}
+:root{--red:#ff4a36;--amber:#ffc257;--ink:#0b0d12;--line:#ffffff24;--glass:#0b0d12b8;--dim:#c3c8d2;--ui:'IBM Plex Sans KR','Noto Sans KR',sans-serif;--ttl:'Black Han Sans',sans-serif;--bar:11vh}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;overflow:hidden;color-scheme:dark;background:#2b1f3a;color:#fff;font:16px/1.5 'Noto Sans KR',sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+body{margin:0;overflow:hidden;color-scheme:dark;background:#0b0d12;color:#fff;font:500 16px/1.5 var(--ui);word-break:keep-all;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas#v{position:fixed;inset:0;width:100%;height:100%;display:block}
-button{font:inherit;color:inherit;border:0;cursor:pointer}
-button:focus-visible{outline:3px solid var(--led);outline-offset:3px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 [hidden]{display:none!important}
-.led{background:#120f0c;color:var(--led);font-family:'Do Hyeon',sans-serif;border-radius:8px;box-shadow:inset 0 0 0 3px #2c2722,0 4px 18px #0006;text-shadow:0 0 9px #b9e02a88}
+kbd{display:inline-block;min-width:24px;text-align:center;font:700 13px/20px var(--ui);background:#ffffff1f;border-radius:5px;padding:1px 7px;margin-right:7px}
+/* 영화 화면비 띠 */
+.lb{position:fixed;left:0;right:0;height:0;background:#000;z-index:11;pointer-events:none;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+#lt{top:0}#lu{bottom:0}
+body.film .lb{height:var(--bar)}
+#fade{position:fixed;inset:0;z-index:11;background:#000;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="v"></canvas>
+<div class="lb" id="lt"></div><div class="lb" id="lu"></div><div id="fade"></div>
 
 <style>
-#title{position:fixed;inset:0;z-index:20;display:grid;align-content:end;padding:clamp(18px,5vw,64px);overflow:auto;background:linear-gradient(0deg,#e23a2e 0 6%,#e23a2ee0 22%,#e23a2e00 66%)}
-#title h1{font:400 clamp(64px,min(17vw,32vh),200px)/.9 'Black Han Sans',sans-serif;margin:0 0 14px -4px;text-shadow:0 8px 40px #3a0b0799}
-#title .led{display:inline-block;padding:7px 18px;font-size:clamp(18px,3vw,28px);justify-self:start}
-#title p{max-width:34em;margin:14px 0 18px;font-size:17px;text-shadow:0 1px 8px #6b1009}
-.go{display:flex;gap:12px;flex-wrap:wrap}
-.go button{min-height:54px;padding:0 30px;border-radius:8px;font:400 23px 'Do Hyeon',sans-serif;background:#fff;color:#a81f15}
-.go button.b{background:#7d150d;color:#fff}
-.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px}
-kbd{font:700 13px 'Noto Sans KR',sans-serif;background:#7d150d;border-radius:4px;padding:2px 7px;margin-right:5px}
+#title{position:fixed;inset:0;z-index:20;display:grid;align-content:end;padding:clamp(20px,5vw,72px);padding-bottom:max(clamp(20px,5vh,56px),env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(0deg,#0b0d12f5 0,#0b0d12c0 34%,#0b0d1200 78%),linear-gradient(90deg,#0b0d1299,#0b0d1200 60%)}
+#title h1{font:400 clamp(72px,min(16vw,32vh),208px)/.9 var(--ttl);margin:0 0 18px -.03em;letter-spacing:-.02em;text-shadow:0 10px 60px #000a}
+#tled{font-size:clamp(16px,2vw,20px);font-weight:700;color:var(--amber)}
+#title p{max-width:35em;margin:6px 0 26px;color:#e6e8ee}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.go button{min-height:52px;padding:0 30px;border-radius:8px;font-weight:700;font-size:18px;background:#fff;color:var(--ink);transition:background .15s}
+.go button:hover{background:var(--amber)}
+.go button.b{background:#ffffff1c;color:#fff}.go button.b:hover{background:#ffffff33}
+.go button:disabled{opacity:.45;cursor:default}
+.keys{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--dim)}
+#title .keys{margin-top:26px;max-width:900px}
+@media(max-height:480px){#title h1{font-size:64px;margin-bottom:8px}#title p{margin-bottom:12px;font-size:14px}#title .keys{margin-top:12px}}
 </style>
 <section id="title">
   <h1>판도라</h1>
-  <div class="led" id="tled">도시를 불러오는 중</div>
+  <div id="tled">도시를 불러오는 중</div>
   <p>코인으로 2억을 날린 라이더, 옷 벗은 전직 형사, 영구 정지당한 방송인. 열면 안 되는 USB 하나가 세 사람을 한성시에서 가장 높은 금고로 끌고 간다.</p>
   <div class="go"><button id="start" disabled>시작하기</button><button id="fresh" class="b" hidden>처음부터</button></div>
   <div class="keys" id="keys"></div>
 </section>
 
 <style>
-#hud{position:fixed;inset:0;z-index:5;pointer-events:none;font-family:'Do Hyeon',sans-serif}
-#obj{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:8px 20px;font-size:20px;line-height:1.25;text-align:center;max-width:min(560px,46vw)}
-#obj small{display:block;color:#ff8d7c;text-shadow:none;font-size:16px}
-#stat{position:absolute;top:14px;left:16px;text-shadow:0 2px 6px #000a}
-#money{font-size:32px;line-height:1}
-.bar{width:170px;height:10px;background:#0008;border-radius:5px;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;width:100%;background:var(--red)}
-#car .bar i{background:#fff}
-#car{font-size:16px;margin-top:8px}
-#rt{position:absolute;top:14px;right:16px;text-align:right;font-size:26px;line-height:1;text-shadow:0 2px 6px #000a}
-#heat{display:flex;gap:5px;justify-content:flex-end;margin-top:10px}
-#heat i{width:24px;height:13px;border-radius:7px 7px 2px 2px;background:#0007}
+#hud{position:fixed;inset:0;z-index:5;pointer-events:none;--e:20px;text-shadow:0 1px 3px #000c,0 0 14px #0007}
+#hud::before{content:'';position:absolute;inset:0;background:radial-gradient(70% 34% at 0 0,#000b,#0000),radial-gradient(46% 30% at 100% 0,#000a,#0000),radial-gradient(44% 44% at 100% 100%,#000a,#0000)}
+#hud>*{transition:opacity .35s}
+/* 목표: 왼쪽 위 */
+#obj{position:absolute;top:var(--e);left:var(--e);max-width:min(440px,44vw);font-size:20px;font-weight:700;line-height:1.35}
+#obj i{display:block;font-style:normal;font-size:14px;color:var(--amber);margin-bottom:2px}
+#obj small{display:block;font-size:15px;font-weight:500;color:#eceef3;margin-top:3px;font-variant-numeric:tabular-nums}
+/* 돈, 수배: 오른쪽 위 */
+#rt{position:absolute;top:var(--e);right:var(--e);text-align:right;font-variant-numeric:tabular-nums}
+#money{font-size:26px;font-weight:700;line-height:1.15}
+#clock{font-size:15px;color:var(--dim)}
+#heat{display:flex;gap:5px;justify-content:flex-end;margin-top:8px;opacity:0;transition:opacity .4s}
+#heat.on{opacity:1}
+#heat i{width:26px;height:8px;border-radius:2px;background:#ffffff38}
 #heat i.on:nth-child(odd){background:#ff3b30;animation:bl .5s infinite alternate}
-#heat i.on:nth-child(even){background:#3d7bff;animation:bl .5s .25s infinite alternate}
-#heat.cool i.on{opacity:.45}
-@keyframes bl{to{filter:brightness(1.7)}}
-#rname{font-size:20px;margin-top:10px}body.touch #rname{position:absolute;right:92px;top:0;white-space:nowrap;font-size:17px;margin:4px 0}
-#mini{position:absolute;left:16px;bottom:16px;width:190px;height:190px;border-radius:14px;box-shadow:0 0 0 4px #fff,0 6px 24px #0008;background:#444}
-#spd{position:absolute;right:20px;bottom:16px;text-align:right;text-shadow:0 2px 8px #000b;line-height:.95}
-#spd b{font:400 66px 'Black Han Sans',sans-serif}
-#spd div{font-size:18px;margin-top:4px}
-#hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);background:#fff;color:#16130f;border-radius:8px;padding:7px 16px;font-size:19px;white-space:nowrap}
-#say{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));text-align:center;font:700 18px/1.5 'Noto Sans KR',sans-serif;text-shadow:0 0 6px #000,0 2px 4px #000}
-#say b{color:var(--led);margin-right:8px}
-#big{position:absolute;top:32%;left:0;right:0;text-align:center;background:var(--red);padding:12px 16px;transform:skewY(-2deg)}
-#big b{display:block;word-break:keep-all;font:400 clamp(40px,8vw,76px)/1.1 'Black Han Sans',sans-serif}
-#big span{font-size:21px}
-#flash{position:absolute;inset:0;background:#c3170c;opacity:0}
-.bub{position:absolute;left:0;top:0;background:#fff;color:#16130f;border-radius:10px;padding:3px 10px;font-size:16px;white-space:nowrap}
-#pause{position:fixed;inset:0;z-index:15;background:#16130fe8;display:grid;place-items:center;overflow:auto;padding:16px}
-#pause .in{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:center;max-width:1180px;width:100%}
-#pause canvas{width:100%;border-radius:12px;display:block}
-#pause h2{font:400 44px/1.05 'Black Han Sans',sans-serif;margin:0 0 10px}
-#pause p{margin:4px 0}
-#pause .keys{margin:14px 0 18px}
-@media(max-width:700px){#pause .in{grid-template-columns:minmax(0,1fr);max-width:420px}#obj{font-size:16px;top:88px;max-width:88vw}#obj small{font-size:14px}#money{font-size:25px}.bar{width:120px}#mini{width:112px;height:112px;bottom:auto;top:150px;left:12px}#spd b{font-size:44px}#spd{bottom:auto;top:92px;right:14px}#hint{bottom:210px;font-size:17px}#say{bottom:256px;font-size:16px}}
+#heat i.on:nth-child(even){background:#4b8bff;animation:bl .5s .25s infinite alternate}
+#heat.cool i.on{opacity:.4}
+@keyframes bl{to{filter:brightness(1.8)}}
+/* 지도와 체력: 왼쪽 아래 */
+#nav{position:absolute;left:var(--e);bottom:var(--e);width:200px}
+#rname{font-size:15px;font-weight:700;margin-bottom:6px}
+#mini{display:block;width:100%;aspect-ratio:1;border-radius:10px;background:#222;box-shadow:0 0 0 1px #0009,0 6px 24px #0007}
+.bar{height:6px;background:#0009;border-radius:3px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:#58d68d;border-radius:3px;transition:width .2s,background .3s}
+.bar i.low{background:var(--red)}
+#car .bar i{background:#fff}#car .bar i.low{background:var(--red)}
+/* 계기판: 오른쪽 아래 */
+#spd{position:absolute;right:var(--e);bottom:var(--e);width:168px;height:176px;text-align:center}
+#spd svg{position:absolute;left:0;top:0;width:100%;aspect-ratio:168/150;fill:none;stroke-width:7;stroke-linecap:round}
+#spd path{stroke:#0009}#spd path+path{stroke:#fff}
+#spd.hot path+path{stroke:var(--red)}
+#kmh{display:block;margin-top:38px;font:700 52px/1 var(--ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#spd small{display:block;font-size:13px;color:var(--dim)}
+#cname{font-size:14px;line-height:20px;font-weight:700;margin-top:24px;white-space:nowrap}#radio{font-size:13px;color:var(--dim);white-space:nowrap}
+#hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);background:var(--glass);border-radius:10px;padding:9px 18px 9px 12px;font-size:17px;font-weight:700;white-space:nowrap}
+#hint kbd{background:#fff;color:var(--ink);text-shadow:none}
+/* 자막 */
+#say{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 32px));text-align:center;font-size:20px;line-height:1.5;text-wrap:balance}
+#say b{color:var(--amber);margin-right:10px}
+#say.n{font-size:17px;font-weight:700}#say.n span{display:inline-block;background:var(--glass);border-radius:8px;padding:6px 16px}
+#say.x{visibility:hidden}
+/* 큰 알림 */
+#big{position:absolute;top:27%;left:0;right:0;text-align:center;padding:26px 16px;background:linear-gradient(90deg,#0000,#000b 28% 72%,#0000);animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+#big b{display:block;font:400 clamp(38px,6.4vw,76px)/1.1 var(--ttl)}
+#big span{display:block;font-size:18px;color:var(--amber);margin-top:8px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+#flash{position:absolute;inset:0;background:radial-gradient(#c3170c55,#c3170c);opacity:0;transition:none!important}
+.bub{position:absolute;left:0;top:0;background:var(--glass);border-radius:8px;padding:3px 11px;font-size:15px;white-space:nowrap;text-shadow:none}
+#cross{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border:1.5px solid #fffd;border-radius:50%;box-shadow:0 0 3px #000}#cross::after{content:'';position:absolute;inset:6.5px;background:#fff;border-radius:50%}
+#ammo{position:absolute;right:var(--e);bottom:var(--e);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}body.car #ammo{bottom:208px}
+/* 컷신과 연출 중에는 계기를 감춘다 */
+#hud.dim>*,body.film #hud>*{opacity:0}#hud.dim::before,body.film #hud::before{opacity:0}
+body.film #hud:not(.dim) #big,body.film #hud:not(.dim) #say{opacity:1}
+@media(max-width:700px){#hud{--e:14px}#obj{font-size:16px;max-width:58vw}#obj small{font-size:13px}#money{font-size:20px}#nav{width:120px}#say{font-size:17px}}
 </style>
 <div id="hud" hidden>
   <div id="flash"></div>
-  <div id="stat"><div id="money">₩0</div><div class="bar"><i id="hp"></i></div><div id="car" hidden><span id="cname"></span><div class="bar" style="margin-top:3px"><i id="chp"></i></div></div></div>
-  <div id="obj" class="led"></div>
-  <div id="rt"><span id="clock"></span><div id="heat" aria-label="수배 단계"><i></i><i></i><i></i><i></i><i></i></div><div id="rname"></div></div>
-  <canvas id="mini" width="380" height="380"></canvas>
-  <div id="spd" hidden><b id="kmh">0</b> km/h<div id="radio"></div></div>
+  <div id="obj"></div>
+  <div id="rt"><div id="money">₩0</div><div id="clock"></div><div id="heat" aria-label="수배 단계"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="nav"><div id="rname"></div><canvas id="mini" width="380" height="380"></canvas><div class="bar"><i id="hp"></i></div><div id="car" hidden><div class="bar"><i id="chp"></i></div></div></div>
+  <div id="spd" hidden><svg viewBox="0 0 168 150" aria-hidden="true"><path d="M34 126A66 66 0 1 1 134 126"/><path id="arc" pathLength="100" stroke-dasharray="0 200" d="M34 126A66 66 0 1 1 134 126"/></svg><b id="kmh">0</b><small>km/h</small><div id="cname"></div><div id="radio"></div></div>
   <div id="cross" hidden></div><div id="ammo"></div>
   <div id="say"></div><div id="hint" hidden></div>
   <div id="big" hidden><b></b><span></span></div>
@@ -93,46 +119,79 @@ kbd{font:700 13px 'Noto Sans KR',sans-serif;background:#7d150d;border-radius:4px
 </div>
 
 <style>
-#touch{position:fixed;inset:0;z-index:6;pointer-events:none}
-#joy{position:absolute;left:18px;bottom:26px;width:136px;height:136px;border-radius:50%;background:#0005;border:3px solid #fff9;pointer-events:auto}
-#joy i{position:absolute;left:38px;top:38px;width:54px;height:54px;border-radius:50%;background:#fff}
-#tb{position:absolute;right:14px;bottom:24px;display:grid;grid-template-columns:repeat(3,62px);gap:9px}
-#tb button,#tp{pointer-events:auto;height:58px;border-radius:12px;background:#16130fb8;font:400 17px 'Do Hyeon',sans-serif;touch-action:none}
-#tb button.m{background:var(--red)}
-#tp{position:absolute;right:14px;top:62px;height:44px;padding:0 14px}
-body.touch #mini{bottom:auto;top:98px;left:16px;width:112px;height:112px}
-body.touch #spd{bottom:auto;top:112px;right:16px}body.touch #spd b{font-size:34px}body.touch #spd div{font-size:15px}
-@media(orientation:portrait){body.touch #obj{top:92px}body.touch #mini{top:176px}body.touch #spd{top:176px}}
-@media(orientation:landscape){body.touch #say{bottom:24px;width:46vw;font-size:15px}body.touch #hint{bottom:80px;font-size:16px}}
+#pause{position:fixed;inset:0;z-index:15;background:#0b0d12f2;display:grid;place-items:center;overflow:auto;padding:24px}
+#pause .in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:36px;align-items:start;max-width:1240px;width:100%}
+#pause canvas{width:100%;border-radius:10px;display:block}
+#pause h2{font:400 38px/1.1 var(--ttl);margin:0 0 6px}
+#pause h3{font-size:14px;font-weight:700;color:var(--amber);margin:18px 0 6px}
+#pause p{margin:0;font-size:15px;color:var(--dim)}
+#pause .keys{margin-top:16px;gap:7px 16px;font-size:13px}
+#chs{display:grid;max-height:188px;overflow:auto;margin:0 -10px}
+#chs button{display:flex;gap:12px;text-align:left;min-height:36px;align-items:center;padding:0 10px;border-radius:6px;font-size:15px}
+#chs button span{width:1.6em;color:var(--dim);font-variant-numeric:tabular-nums}
+#chs button:hover:not(:disabled){background:#ffffff14}#chs button.on{background:#fff;color:var(--ink);font-weight:700}#chs button.on span{color:inherit}#chs button:disabled{opacity:.35;cursor:default}
+#set{display:grid;margin:0 -10px}
+#set button{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px;padding:0 10px;border-radius:6px;font-size:15px}
+#set button:hover{background:#ffffff14}#set b{color:var(--amber)}
+#pause .go{margin-top:16px}
+@media(max-width:860px){#pause{place-items:start center}#pause .in{grid-template-columns:minmax(0,1fr);max-width:480px;gap:20px}}
+
+#touch{position:fixed;inset:0;z-index:6;pointer-events:none;transition:opacity .3s}body.film #touch{opacity:0;visibility:hidden}
+#joy{position:absolute;left:22px;bottom:26px;width:136px;height:136px;border-radius:50%;background:#0b0d1266;border:2px solid #ffffff59;pointer-events:auto}
+#joy i{position:absolute;left:39px;top:39px;width:54px;height:54px;border-radius:50%;background:#ffffffe0}
+#touch button{pointer-events:auto;touch-action:none;background:var(--glass);border-radius:50%;width:60px;height:60px;font-size:14px;font-weight:700;padding:0}
+#touch button:active{background:#ffffff59}
+#touch button.m{background:#fff;color:var(--ink)}
+#touch .big{width:78px;height:78px;font-size:16px}
+#tt,#tr,#tb{position:absolute;right:16px;display:flex;gap:10px;justify-content:flex-end;align-items:end}
+#tt{top:92px;gap:7px;flex-wrap:wrap;max-width:240px}#touch #tt button{width:auto;height:38px;border-radius:19px;padding:0 14px}
+#tb{bottom:22px}#tr{bottom:112px}
+body:not(.car) #touch .d,body.car #touch .f{display:none}
+body.touch #nav{bottom:auto;top:98px;width:112px}
+body.touch #spd{bottom:auto;top:188px;width:112px;height:100px}body.touch #kmh{font-size:32px;margin-top:26px}body.touch #cname,body.touch #radio{display:none}
+body.touch #ammo,body.touch.car #ammo{bottom:auto;top:150px;right:136px;font-size:18px}
+body.touch #hint{bottom:auto;top:58%}
+body.touch #say{bottom:auto;top:66%;font-size:16px}
+@media(orientation:portrait){body.touch #say{top:52%}body.touch #hint{top:46%}#tr{bottom:174px}}
+@media(orientation:landscape){body.touch #say{top:auto;bottom:18px;width:42vw}body.touch #hint{top:auto;bottom:84px}body.touch #nav{top:86px;width:96px}#tt{max-width:none}body.touch #spd{top:auto;bottom:8px;right:calc(50% - 56px)}body.touch.car #say{bottom:112px}body.touch.car #hint{bottom:112px}}
 </style>
 <div id="touch" hidden>
-  <div id="joy"><i></i></div><button id="tp" data-k="Escape">지도</button>
-  <div id="tb"><button data-k="KeyT">콜</button><button data-k="KeyR">라디오</button><button data-k="KeyH">경적</button><button data-k="KeyG">무기</button><button data-k="KeyF">주먹</button><button class="m" data-k="KeyE">타기</button><button data-k="ShiftLeft" id="run">달리기</button><button data-k="Space" style="grid-column:span 2">점프 · 드리프트</button></div>
+  <div id="joy"><i></i></div>
+  <div id="tt"><button class="d" data-k="KeyC">시네마</button><button class="d" data-k="KeyT">콜</button><button class="d" data-k="KeyR">라디오</button><button data-k="KeyG">무기</button><button id="tp" data-k="Escape">지도</button></div>
+  <div id="tr"><button class="d" data-k="KeyE">내리기</button><button class="d" data-k="Space">드리프트</button><button class="d" data-k="KeyH">경적</button><button data-k="KeyF">공격</button><button class="f" data-k="ShiftLeft" id="run">달리기</button></div>
+  <div id="tb"><button class="f big" data-k="Space">점프</button><button class="f big m" data-k="KeyE">행동</button><button class="d big" data-k="KeyS">브레이크</button><button class="d big m" data-k="KeyW">가속</button></div>
 </div>
 
 <style>
-#hud.dim #big,#hud.dim #say,#hud.dim #obj,#hud.dim #hint{visibility:hidden}
-#cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border:2px solid #fffc;border-radius:50%;box-shadow:0 0 3px #000}#cross::after{content:'';position:absolute;inset:7px;background:#fff;border-radius:50%}
-#ammo{position:absolute;right:20px;bottom:120px;font-size:26px;text-shadow:0 2px 6px #000}body.touch #ammo{bottom:auto;top:150px;right:100px;font-size:18px}
-#cut{position:fixed;inset:0;z-index:12;display:grid;align-content:space-between;background:linear-gradient(#000 0 9%,#0000 9% 60%,#000c)}
-#cut .bx{grid-row:2;display:grid;grid-template-columns:clamp(84px,17vw,190px) minmax(0,1fr);gap:22px;align-items:end;max-width:1060px;width:100%;margin:0 auto;padding:18px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
-#cut img{width:100%;border-radius:10px;display:block;box-shadow:0 0 0 4px #fff}
-#cutwho{font:400 26px 'Do Hyeon',sans-serif;color:var(--led)}#cuttx{font:700 clamp(18px,2.4vw,25px)/1.5 'Noto Sans KR',sans-serif;min-height:3em;text-wrap:pretty}
-#cut button,#mgb,#crb{min-height:48px;padding:0 22px;border-radius:8px;background:#fff;color:#a81f15;font:400 20px 'Do Hyeon',sans-serif}
-#cutsk{background:#ffffff26!important;color:#fff!important;margin-left:8px}
-#cutop{display:grid;gap:9px}#cutop button{text-align:left;padding:10px 18px}
-#mg{position:fixed;inset:0;z-index:13;display:grid;place-content:center;justify-items:center;gap:16px;background:#16130fe0;padding:16px}#mg canvas{width:min(600px,92vw);border-radius:10px}#mgt{font:400 23px/1.3 'Do Hyeon',sans-serif;text-align:center}
-#cr{position:fixed;inset:0;z-index:14;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--red);text-align:center;padding:20px}#cr b{font:400 clamp(44px,10vw,110px)/1 'Black Han Sans',sans-serif}#cr span{font:400 22px 'Do Hyeon',sans-serif}
-#chs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px;max-height:210px;overflow:auto}#chs button{min-height:38px;padding:0 12px;border-radius:6px;background:#3a332b;font-size:14px}#chs button.on{background:var(--red)}#chs button:disabled{opacity:.4;cursor:default}
-@media(max-width:600px){#cut .bx{gap:14px}#cuttx{min-height:4.5em}}
+/* 컷신 */
+#cut{position:fixed;inset:0;z-index:12;display:grid;align-content:end;background:linear-gradient(0deg,#000e 12%,#0000 46%)}
+#cut .bx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;max-width:1080px;width:100%;margin:0 auto;padding:18px 24px calc(var(--bar) + 18px)}
+#cut img{width:clamp(64px,10vw,112px);border-radius:8px;display:block}
+#cutwho{font-size:17px;font-weight:700;color:var(--amber)}#cuttx{font-size:clamp(18px,2.1vw,24px);font-weight:700;line-height:1.5;text-wrap:pretty;text-shadow:0 1px 4px #000}
+#cut .nx{position:absolute;right:max(24px,calc(50vw - 516px));bottom:calc(var(--bar)/2 - 21px);display:flex;gap:6px}
+#cut .nx button{min-height:42px;padding:0 16px;border-radius:8px;font-weight:700;background:#ffffff24;white-space:nowrap}#cut .nx button:hover{background:#ffffff40}
+#cutop{display:grid;gap:8px;margin-top:4px}#cutop:empty{display:none}
+#cutop button{text-align:left;padding:11px 18px;border-radius:8px;font-weight:700;font-size:17px;background:#ffffff24}#cutop button:hover,#cutop button:focus-visible{background:#fff;color:var(--ink)}
+/* 제목 카드 */
+#card{position:fixed;inset:0;z-index:12;display:grid;align-content:end;padding:0 clamp(24px,7vw,110px) calc(var(--bar) + 5vh);pointer-events:none;text-shadow:0 2px 24px #000b}
+#card>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+#card span{font-size:18px;font-weight:700;color:var(--amber)}#card b{font:400 clamp(42px,7.4vw,96px)/1.08 var(--ttl);animation-delay:.12s}#card em{font-style:normal;font-size:17px;margin-top:10px;animation-delay:.24s}
+#skip{position:fixed;right:24px;bottom:calc(var(--bar)/2 - 12px);z-index:12;font-size:14px;color:var(--dim);pointer-events:none}
+#mg{position:fixed;inset:0;z-index:13;display:grid;place-content:center;justify-items:center;gap:18px;background:#0b0d12e8;padding:16px}#mg canvas{width:min(600px,92vw);border-radius:10px}#mgt{font-size:21px;font-weight:700;line-height:1.4;text-align:center}
+#mgb,#crb{min-height:52px;padding:0 30px;border-radius:8px;background:#fff;color:var(--ink);font-weight:700;font-size:18px}
+#cr{position:fixed;inset:0;z-index:14;display:grid;place-content:center;justify-items:center;gap:14px;background:#000000b8;text-align:center;padding:20px}#cr b{font:400 clamp(44px,10vw,120px)/1 var(--ttl)}#cr span{font-size:18px;color:var(--dim)}#crn{color:var(--amber)!important;font-weight:700}#crb{margin-top:16px}
+@media(max-width:700px){:root{--bar:8vh}#cut .bx{gap:12px;padding:14px 16px calc(var(--bar) + 14px)}#cut .nx{right:16px}}
 </style>
-<div id="cut" hidden role="dialog" aria-label="대화"><div></div><div class="bx"><img id="cutimg" alt=""><div><div id="cutwho"></div><div id="cuttx"></div><div id="cutop"></div><button id="cutnx">다음</button><button id="cutsk">건너뛰기</button></div></div></div>
+<div id="cut" hidden role="dialog" aria-label="대화"><div class="bx"><img id="cutimg" alt=""><div style="grid-column:2"><div id="cutwho"></div><div id="cuttx"></div><div id="cutop"></div></div><div class="nx"><button id="cutsk">건너뛰기</button><button id="cutnx">다음</button></div></div></div>
+<div id="card" hidden><span></span><b></b><em></em></div><div id="skip" hidden></div>
 <div id="mg" hidden><div id="mgt"></div><canvas id="mgc" width="600" height="240"></canvas><button id="mgb">입력</button></div>
 <div id="cr" hidden><span id="crn"></span><b id="crt"></b><span>시나리오: 플레이어의 원안 · 강도현 · 박태식 · 제이</span><button id="crb">한성시로 돌아가기</button></div>
 <div id="pause" hidden><div class="in">
-  <canvas id="full" width="1400" height="1073"></canvas>
-  <div><h2>노선도</h2><p id="pinfo"></p><p id="ptok"></p><div id="chs"></div><div class="keys" id="keys2"></div>
-  <div class="go"><button id="resume">계속하기</button><button id="snd" class="b">소리 끄기</button><button id="gq" class="b">그래픽: 높음</button><button id="gm" class="b">모션 블러: 켬</button></div></div>
+  <div><canvas id="full" width="1400" height="1017"></canvas><div class="keys" id="keys2"></div></div>
+  <div><h2>일시정지</h2><p id="pinfo"></p><p id="ptok"></p>
+  <div class="go"><button id="resume">계속하기</button></div>
+  <h3>이야기</h3><div id="chs"></div>
+  <h3>설정</h3><div id="set"><button id="oe"></button><button id="oc"></button><button id="gq"></button><button id="gm"></button><button id="snd"></button></div></div>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

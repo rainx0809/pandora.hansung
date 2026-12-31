@@ -4,15 +4,15 @@ const P={x:START[0],z:START[1],y:0,vy:0,h:0,hp:100,car:null,mag:12,wpn:0,b:mkBod
 const near=o=>hypot(o.x-P.x,o.z-P.z);
 let shake=0,flash=0,cy=0,cp=.28,camD=5,lookT=9,clockT=0,tod=17.9,night=0,started=false,paused=true,mute=false;
 const K={},joy={x:0,y:0};
-function hurt(v){if(P.down>0||!started)return;P.hp-=v;flash=min(.6,flash+v/50);P.rest=6;if(P.hp<=0)faint()}
+function hurt(v){if(P.down>0||!started||cutQ||cine)return;P.hp-=v;flash=min(.6,flash+v/50);P.rest=6;if(P.hp<=0)faint()}
 function respawn(q,fee,t,s){P.down=2.4;big(t,s);failM(t=='탈진'?'병원에 실려 갔다':'경찰서에 다녀왔다');setTimeout(()=>{if(P.car)leave(true);const f=min(P.money,fee);P.money-=f;[P.x,P.z]=q.p;P.hp=100;heat=wanted=arrest=0;P.down=0;P.h=0;P.gy=hgt(P.x,P.z);scan();for(const c of cars.filter(c=>c.role=='cop'))rmCar(c);tod=(tod+3)%24;save()},2300)}
 function lostM(t,w){P.hp=0;arrest=0;P.down=2.2;big(t,mis.m.n);const q=mis;setTimeout(()=>{P.hp=100;P.down=0;if(mis===q)failM(w)},1900)}
-function faint(){if(mis)return lostM('탈진','도현이 쓰러졌다');P.hp=0;respawn(SP.hosp,50000,'탈진','한성의료원에서 눈을 뜬다. 진료비 최대 5만 원')}
+function faint(){slowmo(1.6,.3,1);if(mis)return lostM('탈진','도현이 쓰러졌다');P.hp=0;respawn(SP.hosp,50000,'탈진','한성의료원에서 눈을 뜬다. 진료비 최대 5만 원')}
 function busted(){if(mis)return lostM('검거','경찰에 붙잡혔다');arrest=0;respawn(SP.police,80000,'훈방 조치','반성문 한 장, 범칙금 최대 8만 원')}
 function enter(c){if(c.drv=='npc'){const p=mkPed('walk',c.x-cos(c.h)*-1.9,c.z+sin(c.h)*-1.9,pick(LOOKS));p.st='flee';p.t=5;say3(p,pick(['내 차! 내 차!','할부도 안 끝났는데!','도둑이야!','어어? 어어어?']));addHeat(c.role=='cop'?1.6:1.05);if(c.out){rmPed(c.out);c.out=null}if(c.rider){scene.remove(c.rider.g);c.rider=null}}
   else if(!c.mine&&Math.random()<.3){addHeat(.5);say3(c,'삐용! 삐용!')}
   c.drv='me';c.ai=null;c.role='me';c.mine=true;c.stuck=0;P.car=c;c.hb=false;P.b.g.visible=!!c.bike;sfx.door();lookT=9;if(c.t=='super')say3(P,'시트가 금실이야…');else if((c.t=='taxi'||c.t=='scooter')&&!mis)news(touch?'콜 버튼을 누르면 일감을 받는다':'T를 누르면 콜을 받는다')}
-function leave(force){const c=P.car;if(!c)return;if(!force&&c.rot&&c.y>hgt(c.x,c.z)+2.5){news('땅에 내려앉은 뒤 내리세요');return}if(!force&&abs(c.vf)>9){news('속도를 줄이고 내리세요');return}for(const s of[1,-1]){const o={x:c.x+cos(c.h)*(c.r+.7)*s,z:c.z-sin(c.h)*(c.r+.7)*s};if(!solid(o.x,o.z,hgt(o.x,o.z)+1)||s<0){P.x=o.x;P.z=o.z;break}}c.th=c.st=0;c.hb=false;c.drv=null;c.role='left';P.car=null;P.h=c.h;P.y=0;P.b.g.visible=true;P.b.g.rotation.z=0;sfx.door()}
+function leave(force){const c=P.car;if(!c)return;if(!force&&c.rot&&c.y>hgt(c.x,c.z)+2.5){news('땅에 내려앉은 뒤 내리세요');return}if(!force&&abs(c.vf)>9){news('속도를 줄이고 내리세요');return}for(const s of[1,-1]){const o={x:c.x+cos(c.h)*(c.r+.7)*s,z:c.z-sin(c.h)*(c.r+.7)*s};if(!solid(o.x,o.z,hgt(o.x,o.z)+1)||s<0){P.x=o.x;P.z=o.z;break}}if(touch)K.KeyW=K.KeyS=false;c.th=c.st=0;c.hb=false;c.drv=null;c.role='left';P.car=null;P.h=c.h;P.y=0;P.b.g.visible=true;P.b.g.rotation.z=0;sfx.door()}
 function nearCar(){let b=null,bd=2.3;for(const c of cars)for(const o of c.off){const d=hypot(c.x+sin(c.h)*o-P.x,c.z+cos(c.h)*o-P.z)-c.r;if(d<bd&&c.hp>0){bd=d;b=c}}return b}
 const slip=[];const slG=(()=>{const b=new Batch();b.geo(SPH,0,.1,0,0xe8702a,.17,.15,.19);b.box(0,.05,.13,.24,.1,.1,0x1b1d20);return b.build()})(); // 헬멧
 function punch(){if(P.wpn&&S.gun)return shoot();if(P.car||P.cd>0||P.down)return;P.cd=.38;P.act=.32;let hit=null,bd=2.1;for(const p of peds){const d=near(p);if(p.role=='ally'||p.down>.4||d>bd)continue;if(abs(ang(atan2(p.x-P.x,p.z-P.z)-P.h))<1.2){bd=d;hit=p}}if(hit){P.h=atan2(hit.x-P.x,hit.z-P.z);strike(hit,1,sin(P.h)*4,cos(P.h)*4)}else sfx.swish()}
@@ -22,9 +22,16 @@ function slippers(dt){for(const s of[...slip]){s.t-=dt;s.vy-=9.81*dt;s.x+=s.vx*d
   if(s.y>fl+.05)for(const p of peds)if(!p.down&&p.role!='ally'&&hypot(p.x-s.x,p.z-s.z)<.8){strike(p,1.5,s.vx*.2,s.vz*.2);s.vx*=-.2;s.vz*=-.2;s.hit=1;break}
   if(solid(s.x,s.z,s.y)){s.vx*=-.3;s.vz*=-.3}if(s.t<=0){scene.remove(s.m);slip.splice(slip.indexOf(s),1)}}}
 const inp=()=>{let x=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,y=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y;return[clamp(x,-1,1),clamp(y,-1,1)]};
+// 운전 입력과 운전 도움: 핸들을 놓으면 차선을 따라가고, 급커브에서는 가속을 조금 덜어 준다
+function driveIn(c,dt){let[ix,iy]=inp();const ez=opt.easy&&!c.rot;if(touch&&!c.rot){iy=(K.KeyW?1:0)-(K.KeyS?1:0);ix=clamp(joy.x,-1,1);ix=Math.sign(ix)*abs(ix)**1.5}c.hb=!!K.Space;let st=ix,th=iy;
+  if(ez&&!c.hb&&c.vf>5){const r=nearRoad(c.x,c.z),e=r.e;if(r.d<e.hw+2.5){const p=at(e,r.s),d=p.tx*sin(c.h)+p.tz*cos(c.h)>0?1:-1,L=6+c.vf*.5,rem=d>0?e.L-r.s:r.s,w=e.hw-c.r-.7,q=off(e,r.s+d*min(L,rem),clamp(r.r,-w,w)),a=ang(atan2(q[0]-c.x,q[1]-c.z)-c.h);
+      if(rem>L*.7&&abs(a)<.75){const help=clamp(-a*2.6,-.7,.7),k=1-abs(ix)*(help*ix<0?.92:.5);st=clamp(ix+help*k,-1,1)}
+      if(th>0){let v=99;for(let D=8;D<c.vf*1.6&&D<rem-6;D+=6){const m=at(e,r.s+d*D),n=at(e,r.s+d*(D+6)),k=abs(ang(atan2(n.tx,n.tz)-atan2(m.tx,m.tz)))/6;if(k>.006)v=min(v,sqrt(10/k+9*D))}if(c.vf>v)th=0}}
+    if(th>0&&abs(ix)>.6&&c.vf>15)th=min(th,.35)}
+  c.th=th;c.st=lerp(c.st,st,1-exp(-(ez?ix?8:9:ix?6:10)*dt))}
 function player(dt){P.cd-=dt;P.act=max(0,P.act-dt);if(P.down>0){P.down=max(.01,P.down-dt);if(P.car){P.car.th=0;P.car.hb=true}else pose(P.b,0,dt,0,1);return}
   const[ix,iy]=inp();P.rest=(P.rest||0)-dt;if(P.rest<0&&P.hp<60)P.hp=min(60,P.hp+dt*4);
-  if(P.car){const c=P.car;c.th=iy;const k=1-exp(-(ix?6:10)*dt);c.st=lerp(c.st,ix,k);c.hb=!!K.Space;P.x=c.x;P.z=c.z;P.h=c.h;P.gy=c.y;if(c.bike){P.b.g.position.set(c.x-sin(c.h)*.25,c.y+.3,c.z-cos(c.h)*.25);P.b.g.rotation.y=c.h;P.b.g.rotation.z=c.roll;sitPose(P.b)}
+  if(P.car){const c=P.car;driveIn(c,dt);P.x=c.x;P.z=c.z;P.h=c.h;P.gy=c.y;if(c.bike){P.b.g.position.set(c.x-sin(c.h)*.25,c.y+.3,c.z-cos(c.h)*.25);P.b.g.rotation.y=c.h;P.b.g.rotation.z=c.roll;sitPose(P.b)}
     if(c.hp<=0&&!c.dead){c.dead=1;news('차가 퍼졌다. 내려서 다른 차를 찾자');sfx.crash(1)}
     if(c.slip>1.4&&Math.random()<dt*min(40,c.slip*12))for(const s of[-1,1])puff(c.x-sin(c.h)*c.s.L*.3+cos(c.h)*s*.8,.3,c.z-cos(c.h)*c.s.L*.3-sin(c.h)*s*.8,0xdedede,.8);
     if(!c.rot&&inRiver(c.x,c.z)&&c.y<WL+.8){splash(c.x,c.z);leave(true);rmCar(c);dunk()}return}

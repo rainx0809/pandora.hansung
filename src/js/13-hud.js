@@ -2,16 +2,16 @@
 let sayQ=[],sayT=0,newsT=0,bigT=0;
 const talk=(w,t)=>sayQ.push([w,t]);
 function news(t){sayQ=sayQ.filter(q=>q[0]);sayQ.unshift(['',t]);sayT=0}
-function big(t,s){$('big').hidden=false;$('big').children[0].textContent=t;$('big').children[1].textContent=s;bigT=3.4}
+function big(t,s){$('big').hidden=true;void $('hud').offsetWidth;$('big').hidden=false;$('big').children[0].textContent=t;$('big').children[1].textContent=s;bigT=3.4}
 const bubs=[];function say3(o,t){if(near(o)>45)return;let b=bubs.find(b=>b.t<=0);if(!b){if(bubs.length>6)return;const e=document.createElement('div');e.className='bub';$('bubs').append(e);bubs.push(b={e})}b.o=o;b.t=2;b.e.textContent=t;b.e.hidden=false}
 const V=new T.Vector3();let rnT=0;
-function ui(dt){sayT-=dt;if(sayT<=0){const q=sayQ.shift();$('say').textContent='';if(q){if(q[0]){const b=document.createElement('b');b.textContent=q[0];$('say').append(b)}$('say').append(q[1]);sayT=1.4+q[1].length*.075}else sayT=.1}
-  if(bigT>0&&(bigT-=dt)<=0)$('big').hidden=true;flash=max(0,flash-dt);$('flash').style.opacity=flash;
+function ui(dt){sayT-=dt;if(sayT<=0){const q=sayQ.shift();$('say').textContent='';if(q){if(q[0]){const b=document.createElement('b');b.textContent=q[0];$('say').append(b)}$('say').className=q[0]?'':'n';const m=document.createElement('span');m.textContent=q[1];$('say').append(m);sayT=1.4+q[1].length*.075}else sayT=.1}
+  if(bigT>0&&(bigT-=dt)<=0)$('big').hidden=true;$('say').classList.toggle('x',bigT>0);flash=max(0,flash-dt);$('flash').style.opacity=flash;
   for(const b of bubs){if(b.t<=0)continue;b.t-=dt;V.set(b.o.x,hgt(b.o.x,b.o.z)+2.3,b.o.z).project(cam);if(b.t<=0||V.z>1){b.e.hidden=true;continue}b.e.hidden=false;b.e.style.transform=`translate(-50%,-100%) translate(${(V.x+1)/2*innerWidth}px,${(1-V.y)/2*innerHeight}px)`}
-  $('money').textContent=won(P.money);$('hp').style.width=max(0,P.hp)+'%';$('cross').hidden=!(P.wpn&&S.gun);$('ammo').textContent=P.wpn&&S.gun?P.mag+' / 12':'';const c=P.car;$('car').hidden=$('spd').hidden=!c;if(c){$('cname').textContent=c.s.n;$('chp').style.width=max(0,c.hp/c.s.hp*100)+'%';$('kmh').textContent=Math.round(abs(c.vf)*3.6)}
+  $('money').textContent=won(P.money);$('hp').style.width=max(0,P.hp)+'%';$('hp').className=P.hp<35?'low':'';$('cross').hidden=!(P.wpn&&S.gun);document.body.classList.toggle('car',!!P.car&&!P.car.rot);$('ammo').textContent=P.wpn&&S.gun?P.mag+' / 12':'';const c=P.car;$('car').hidden=$('spd').hidden=!c;if(c){$('cname').textContent=c.s.n;$('chp').style.width=max(0,c.hp/c.s.hp*100)+'%';$('chp').className=c.hp<c.s.hp*.35?'low':'';{const f=clamp(abs(c.vf)/(c.s.max*1.05),0,1);$('arc').style.strokeDasharray=f*100+' 200';$('spd').className=f>.86?'hot':''}$('kmh').textContent=Math.round(abs(c.vf)*3.6)}
   if((rnT-=dt)<0){rnT=.5;const r=nearRoad(P.x,P.z);$('rname').textContent=GK[gi(P.x,P.z)]==1&&PLZ.some(q=>hypot(q[0]-P.x,q[1]-P.z)<2)?'광화문광장':r.d<r.e.hw+14?r.e.nm:'골목길'}
-  $('clock').textContent=String(floor(tod)).padStart(2,'0')+':'+String(floor(tod%1*6)*10).padStart(2,'0');[...$('heat').children].forEach((e,i)=>e.className=i<wanted?'on':'');$('heat').className=seen>7?'cool':'';
-  let h='';if(arrest>.08)h='붙잡히는 중! 도망쳐요';else if(use)h=(touch?'':'[E] ')+use.txt;else if(!c&&nearCar())h=(touch?'':'[E] ')+nearCar().s.n+' 타기';$('hint').hidden=!h;if($('hint').textContent!=h)$('hint').textContent=h}
+  $('clock').textContent=String(floor(tod)).padStart(2,'0')+':'+String(floor(tod%1*6)*10).padStart(2,'0');[...$('heat').children].forEach((e,i)=>e.className=i<wanted?'on':'');$('heat').className=(wanted?'on ':'')+(seen>7?'cool':'');
+  let h='';if(arrest>.08)h='붙잡히는 중! 도망쳐요';else if(use)h=(touch?'':'[E] ')+use.txt;else if(!c&&nearCar())h=(touch?'':'[E] ')+nearCar().s.n+' 타기';$('hint').hidden=!h;if($('hint').dataset.t!=h){$('hint').dataset.t=h;const k=h.startsWith('[E] ');$('hint').textContent=k?h.slice(4):h;if(k){const b=document.createElement('kbd');b.textContent='E';$('hint').prepend(b)}}}
 let gps=[],routeT=0;
 function drawMap(g,S,sc,full){const cx=S/2,t=target();g.save();const K2=g.canvas.width/(2*MX);g.fillStyle='#6f9568';g.fillRect(0,0,g.canvas.width,g.canvas.height);
   if(full){g.scale(K2,K2);g.translate(MX,MZ)}else{g.translate(cx,S*.6);g.scale(sc,sc);g.rotate(cy-PI);g.translate(-P.x,-P.z)}

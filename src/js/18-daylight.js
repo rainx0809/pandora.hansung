@@ -1,7 +1,8 @@
 /* ───────── 시간과 빛 ───────── */
 const cl=h=>new T.Color(h).convertSRGBToLinear(),SK_D=[cl(0x3f8fd8),cl(0xcfe4ee)],SK_S=[cl(0x565092),cl(0xf5a67e)],SK_N=[cl(0x0b1022),cl(0x3a2f52)],c1=new T.Color(),c0=new T.Color();
 // 하늘을 반사광으로 굽기
-let envT=0,envR=null,pm2=null;const envS=new T.Scene();if(HQ){const m=new T.Mesh(sky.geometry,skyM);envS.add(m);const f=new T.Mesh(new T.CircleGeometry(1400,24),new T.MeshBasicMaterial({color:0x3a3632}));f.rotation.x=-PI/2;f.position.y=-60;envS.add(f);envS.f=f;pm2=new T.PMREMGenerator(ren)}
+let envT=0,envR=null,pm2=null;const envS=new T.Scene();if(HQ){const m=new T.Mesh(sky.geometry,new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:skyU,vertexShader:skyM.vertexShader,fragmentShader:skyM.fragmentShader.replace('gl_FragColor.a=3000.;','')}));  // 알파에 거리를 적으면 RGBE 지수가 깨져 밤이 새까매진다
+  envS.add(m);const f=new T.Mesh(new T.CircleGeometry(1400,24),new T.MeshBasicMaterial({color:0x3a3632}));f.material.defines={NOD:1};f.rotation.x=-PI/2;f.position.y=-60;envS.add(f);envS.f=f;pm2=new T.PMREMGenerator(ren)}
 function envUp(){if(!HQ||clockT<envT)return;envT=clockT+6;envS.f.material.color.copy(c1).multiplyScalar(.28);const n=pm2.fromScene(envS,0,1,2000);scene.environment=n.texture;if(envR)envR.dispose();envR=n}
 const headL=HQ?new T.SpotLight(0xffeccb,0,70,.5,.75,1.3):null;if(headL)scene.add(headL,headL.target);
 function light(){const a=(tod-6)/12*PI,e=sin(a);night=clamp((.2-e)/.34,0,1);const d=clamp((e-.05)/.35,0,1),n=clamp((-e+.02)/.22,0,1);
