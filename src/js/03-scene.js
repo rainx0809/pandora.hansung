@@ -153,6 +153,7 @@ const paintWear=`float w0=gn(vWp.xz*2.1)*.55+gn(vWp.xz*9.)*.33+gn(vWp.xz*31.)*.2
 const markPatch=m=>worldPatch(m,{color_fragment:'#include <color_fragment>\n'+paintWear+'diffuseColor.rgb=mix(diffuseColor.rgb*(.62+.16*gn(vWp.xz*4.)),vec3(.075),wv*.85)*mix(1.,.72,rainU);',roughnessmap_fragment:'float roughnessFactor=mix(.62,.3,rainU);'});
 const decPatch=m=>worldPatch(m,{map_fragment:'#include <map_fragment>\n'+paintWear+'diffuseColor.rgb*=.72;diffuseColor.a*=1.-wv*.85;'});
 // 보도, 땅: 넓은 얼룩과 빗물
+if(!HQ)roadT.repeat.set(2.6,2.6);
 const grime=(m,k,b=1)=>worldPatch(m,{color_fragment:`#include <color_fragment>\n{vec2 w=vWp.xz;float a=gn(w*.09),b=gn(w*.55+4.),c=gn(w*3.3);diffuseColor.rgb*=${b.toFixed(2)}*mix(1.-${k},1.06,a*.55+b*.45)*(.93+.12*c);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.09,.08,.065),smoothstep(.72,.95,b+.25*c)*.32);diffuseColor.rgb*=mix(1.,.58,rainU);}`,roughnessmap_fragment:'#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.24+.25*gn(vWp.xz*.8),rainU*.85);'});
 const signM=m=>M({map:m,emissiveMap:m,emissive:0xffffff,emissiveIntensity:.15,roughness:.5});
 const glowT=tex(cv(128,128,g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'#fff');r.addColorStop(.35,'#ffffff66');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,128,128)}));
