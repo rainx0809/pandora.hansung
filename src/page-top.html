@@ -185,7 +185,7 @@ body.touch #say{bottom:auto;top:66%;font-size:16px}
 </style>
 <div id="touch" hidden>
   <div id="joy"><i></i></div>
-  <div id="tt"><button class="d" data-k="KeyC">시네마</button><button class="d" data-k="KeyT">콜</button><button class="d" data-k="KeyR">라디오</button><button data-k="KeyG">무기</button><button id="tp" data-k="Escape">지도</button></div>
+  <div id="tt"><button class="d" data-k="KeyC">시네마</button><button class="d" data-k="KeyT">콜</button><button class="d" data-k="KeyR">라디오</button><button data-k="KeyG">무기</button><button data-k="KeyP">휴대폰</button><button id="tp" data-k="Escape">메뉴</button></div>
   <div id="tr"><button class="d" data-k="KeyE">내리기</button><button class="d" data-k="Space">드리프트</button><button class="d" data-k="KeyH">경적</button><button data-k="KeyF">공격</button><button class="f" data-k="ShiftLeft" id="run">달리기</button></div>
   <div id="tb"><button class="f big" data-k="Space">점프</button><button class="f big m" data-k="KeyE">행동</button><button class="d big" data-k="KeyS">브레이크</button><button class="d big m" data-k="KeyW">가속</button></div>
 </div>
@@ -214,6 +214,59 @@ body.touch #say{bottom:auto;top:66%;font-size:16px}
 <div id="card" hidden><span></span><b></b><em></em></div><div id="skip" hidden></div>
 <div id="mg" hidden><div id="mgt"></div><canvas id="mgc" width="600" height="240"></canvas><button id="mgb">입력</button></div>
 <div id="cr" hidden><span id="crn"></span><b id="crt"></b><span>시나리오: 플레이어의 원안 · 강도현 · 박태식 · 제이</span><button id="crb">한성시로 돌아가기</button></div>
+
+<style>
+/* 휴대폰 */
+#fon{position:fixed;right:22px;bottom:18px;z-index:8;width:316px;height:min(640px,calc(100vh - 36px));padding:9px;border-radius:44px;background:#0a0b0e;box-shadow:0 0 0 1.5px #5b606b,0 0 0 4px #16181d,0 24px 60px #000b;animation:fonup .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes fonup{from{transform:translateY(70%) rotate(5deg);opacity:0}}
+#fonscr{position:relative;height:100%;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:#14171e center/cover}
+#fonbar{display:flex;justify-content:space-between;padding:9px 26px 5px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+#fonh{display:flex;align-items:center;gap:4px;padding:2px 10px 8px;flex:none}#fonh b{font-size:21px}#fonbk{width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1}
+#fonb{flex:1;min-height:0;overflow:auto;padding:0 12px 10px;scrollbar-width:none;touch-action:pan-y;display:flex;flex-direction:column}
+#fonb::-webkit-scrollbar{display:none}#fonb>*{flex:none}
+#fonhm{flex:none;height:26px;width:100%;display:grid;place-items:center}#fonhm::after{content:'';width:108px;height:4.5px;border-radius:3px;background:#ffffffb8}
+#fon button{border-radius:12px}#fon button:focus-visible{outline:2.5px solid var(--amber);outline-offset:-1px}
+.clk{text-align:center;margin:18px 0 auto;text-shadow:0 1px 10px #0009}.clk b{display:block;font:700 62px/1.05 var(--ui);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.clk span{font-size:15px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 4px;padding:18px 4px 8px}
+.app{display:grid;justify-items:center;gap:5px;padding:5px 0;font-size:13px;font-weight:700;text-shadow:0 1px 5px #000b}
+.app i{position:relative;width:58px;height:58px;border-radius:16px;display:grid;place-items:center}.app svg{width:31px;height:31px;fill:#fff}.app i.dk svg{fill:#d8402c}
+.app:focus-visible i{outline:3px solid #fff;outline-offset:2px}#fon .app:focus-visible{outline:none}
+#fon u{text-decoration:none;background:var(--red);color:#fff;border-radius:11px;font-size:12px;font-weight:700;line-height:20px;padding:0 7px;white-space:nowrap}.app u{position:absolute;top:-6px;right:-7px;min-width:21px;text-align:center}
+#fonb h4{margin:12px 6px 4px;font-size:13px;color:var(--amber)}
+.fr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px;min-height:52px}.fr:hover{background:#ffffff14}.fr div{flex:1}.fr b{display:block;font-size:16px;line-height:1.35}.fr small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--dim)}.fr em{font-style:normal;font-size:13px;color:var(--amber);font-weight:700}
+.fc{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-weight:700;font-size:18px}
+.nt{margin:8px;font-size:14px;color:var(--dim)}.lead{margin:8px;font-size:17px;font-weight:700;line-height:1.45}
+.wide{margin:10px 4px 4px;min-height:48px;background:#fff;color:var(--ink);font-weight:700}.wide.red{background:var(--red);color:#fff}
+.lines{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.lines p{margin:0;max-width:84%;padding:8px 13px;border-radius:17px 17px 17px 5px;background:#2b303c;font-size:15px;line-height:1.45}.lines p.me{align-self:flex-end;background:#2f6fdb;border-radius:17px 17px 5px 17px}.th{padding:6px 0 10px}
+.a-live{align-items:center;padding-top:22px!important;background:linear-gradient(#26344a,#14171e 70%)}.a-live>.fc{width:92px;height:92px;font-size:36px}.a-live h3{margin:10px 0 0;font-size:23px}.cst{color:var(--dim);font-size:14px}
+.a-live .lines{width:100%;flex:1 1 0!important;min-height:76px;overflow:auto;margin:14px 0 8px;scrollbar-width:none}.ops{width:100%;max-height:50%;overflow:auto;scrollbar-width:none}.ops .fr{background:#ffffff1a;margin-bottom:5px;min-height:46px;padding:5px 14px}.hang{position:sticky;bottom:0;margin-top:6px;min-height:46px;padding:0 34px;background:var(--red);font-weight:700;border-radius:23px!important}
+.mapw{position:relative}.mapw canvas{display:block;width:100%;border-radius:14px;touch-action:none;cursor:crosshair}.zm{position:absolute;right:8px;bottom:8px;display:grid;gap:6px}.zm button{width:38px;height:38px;background:#0b0d12d9;font-size:19px;font-weight:700}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:6px}.gal button{padding:0;overflow:hidden}.gal img,.full{display:block;width:100%;border-radius:12px}
+.fr.on{background:#ffffff1f}
+.bal{padding:18px 16px;border-radius:16px;background:#1f7f86}.bal small,.bal span{display:block;font-size:14px}.bal b{font-size:27px;font-variant-numeric:tabular-nums}
+.led{display:flex;align-items:center;padding:7px 8px}.led div{flex:1}.led b{display:block;font-size:15px}.led small{font-size:13px;color:var(--dim)}.led em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}.led .in{color:#6fe09b}
+#fonb article{padding:12px 8px;border-top:1px solid var(--line)}#fonb article.top{border:0;padding:14px;border-radius:14px;background:#c0392b}#fonb article b{font-size:16.5px;line-height:1.4;display:block}#fonb article.top b{font-size:21px}#fonb article p{margin:4px 0 0;font-size:14.5px;color:#dfe3ea}.end{min-height:42px;font-weight:700;color:var(--dim)}
+/* 새 소식 알림 */
+#pnote{position:fixed;right:20px;top:128px;z-index:7;display:flex;align-items:center;gap:12px;width:min(320px,calc(100vw - 32px));padding:10px 14px 10px 10px;border-radius:18px;background:#0b0d12e0;text-align:left;box-shadow:0 8px 30px #0008;animation:rise .35s cubic-bezier(.2,.7,.2,1)}#pnote div{flex:1}#pnote b{display:block;font-size:15px;line-height:1.3}#pnote div span{font-size:14px;color:#e2e5ec;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}#pnote kbd{margin:0;background:#fff;color:var(--ink)}
+body.film #pnote,body.fon #pnote,body.shot #pnote{display:none}
+/* 카메라 */
+#shot{position:fixed;inset:0;z-index:9;pointer-events:none}#shot::before{content:'';position:absolute;left:50%;top:50%;height:min(76vh,58vw);aspect-ratio:1.6;transform:translate(-50%,-50%);border-radius:6px;box-shadow:0 0 0 200vmax #0009;outline:1.5px solid #ffffffb0}
+#shotf{position:absolute;inset:0;background:#fff;opacity:0}#shotf.go{animation:fl .35s}@keyframes fl{from{opacity:.85}}
+#shotc{position:absolute;left:0;right:0;bottom:max(12px,3vh);display:flex;justify-content:center;align-items:center;gap:22px;font-weight:700}#shotc button{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:22px;background:#0b0d12c7}#shotc #shotb{width:62px;height:62px;padding:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #0b0d12,0 0 0 7px #fff}#shotp{position:absolute;top:max(12px,3vh);left:0;right:0;text-align:center;font-size:15px}
+#shotl{position:absolute;right:20px;bottom:20px;width:112px;border-radius:8px;border:2px solid #fff;pointer-events:auto;cursor:pointer}
+body.shot #hud>:not(#flash):not(#say):not(#bubs),body.shot #touch>:not(#joy){opacity:0;visibility:hidden}body.shot #hud::before{opacity:0}
+/* 택시 이동 */
+#ridef{position:fixed;inset:0;z-index:10;display:grid;place-content:center;background:#07080b;opacity:0;transition:opacity .5s;font:400 clamp(34px,6vw,64px)/1.2 var(--ttl);text-align:center}#ridef.on{opacity:1}
+body.fon #spd{right:360px}body.fon #ammo,body.fon #cross,body.touch.fon #hint{visibility:hidden}
+body.touch.fon #tr,body.touch.fon #tb,body.touch.fon #tt,body.touch.fon #spd{visibility:hidden}
+@media(max-height:560px){#fon{bottom:6px;right:10px;height:calc(100vh - 12px);border-radius:34px}#fonscr{border-radius:26px}.clk{margin:0 0 auto}.clk b{font-size:38px}.apps{grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 0}.app i{width:46px;height:46px;border-radius:13px}.app svg{width:25px;height:25px}.app{font-size:12px}#fon{width:340px}.a-live>.fc{width:54px;height:54px}.a-live{padding-top:4px!important}.a-live .lines{flex:none!important;margin:6px 0}.ops{max-height:none}.mapw canvas{height:58vh;object-fit:cover}}
+@media(max-width:600px){#fon{right:50%;transform:translateX(50%);animation:none;height:min(620px,74vh);bottom:10px}body.touch.fon #joy,body.touch.fon #nav{visibility:hidden}#shotc{gap:12px}#shotl{bottom:auto;top:16px;right:14px;width:84px}body.touch #pnote{top:150px}}
+@media(orientation:portrait){#shot::before{height:auto;width:94vw}}
+</style>
+<button id="pnote" hidden></button>
+<div id="fon" hidden role="dialog" aria-label="휴대폰"><div id="fonscr"><div id="fonbar"><span id="fonc"></span><span>한성통신</span></div><div id="fonh" hidden><button id="fonbk" aria-label="뒤로">‹</button><b id="font"></b></div><div id="fonb"></div><button id="fonhm" aria-label="홈"></button></div></div>
+<div id="shot" hidden><div id="shotf"></div><div id="shotp"></div><img id="shotl" alt="방금 찍은 사진" hidden><div id="shotc"><button id="shotv"><kbd>F</kbd>셀카</button><button id="shotb" aria-label="찍기"></button><button id="shotx">닫기</button></div></div>
+<div id="ridef" hidden><span></span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="module">

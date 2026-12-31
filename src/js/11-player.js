@@ -25,11 +25,13 @@ const inp=()=>{let x=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,
 // 운전 입력과 운전 도움: 핸들을 놓으면 차선을 따라가고, 급커브에서는 가속을 조금 덜어 준다
 function driveIn(c,dt){let[ix,iy]=inp();const ez=opt.easy&&!c.rot;if(touch&&!c.rot){iy=(K.KeyW?1:0)-(K.KeyS?1:0);ix=clamp(joy.x,-1,1);ix=Math.sign(ix)*abs(ix)**(c.bike?1.9:1.5)}const bk=ez&&c.bike,rx=abs(ix);if(bk)ix*=lerp(1,.62,clamp((c.vf-10)/20,0,1));c.hb=!!K.Space;let st=ix,th=iy;
   if(ez&&!c.hb&&c.vf>5){const r=nearRoad(c.x,c.z),e=r.e;if(r.d<e.hw+2.5){const p=at(e,r.s),d=p.tx*sin(c.h)+p.tz*cos(c.h)>0?1:-1,L=6+c.vf*.5,rem=d>0?e.L-r.s:r.s,w=e.hw-c.r-.7,q=off(e,r.s+d*min(L,rem),clamp(r.r,-w,w)),a=ang(atan2(q[0]-c.x,q[1]-c.z)-c.h);
-      if(rem>L*.7&&abs(a)<.75){const m=bk?1:.7,help=clamp(-a*(bk?3.2:2.6),-m,m),k=1-min(1,(bk?rx:abs(ix)))*(help*ix<0?.92:.5);st=clamp(ix+help*k,-1,1)}
+      if(rem>L*.7&&abs(a)<.75){const m=bk?1:.7,help=clamp(-a*(bk?3.2:2.6),-m,m),k=bk?1-rx*(help*ix<0?.92:.5):rx>.08?(help*ix<0?0:.5):1;st=clamp(ix+help*k,-1,1)}
       if(th>0){let v=99;for(let D=8;D<c.vf*1.6&&D<rem-6;D+=6){const m=at(e,r.s+d*D),n=at(e,r.s+d*(D+6)),k=abs(ang(atan2(n.tx,n.tz)-atan2(m.tx,m.tz)))/6;if(k>.006)v=min(v,sqrt(10/k+9*D))}if(c.vf>v)th=bk&&c.vf>v*1.15?-.35:0}}
-    // 오토바이는 앞차에 너무 빨리 다가가면 살짝 제동한다
-    if(bk&&th>=0){const S=sin(c.h),Q=cos(c.h);for(const o of cars){if(o===c||abs(o.x-c.x)+abs(o.z-c.z)>60)continue;const u=o.x-c.x,w=o.z-c.z,f=u*S+w*Q-o.s.L/2-1,l=abs(u*Q-w*S),cl=c.vf-(o.vx*S+o.vz*Q);if(f>0&&l<o.s.w/2+.45&&cl>4&&f<cl*cl/14+2){th=-.8;break}}}
-    if(th>0&&abs(ix)>.6&&c.vf>15)th=min(th,.35)}
+    // 앞차에 너무 빨리 다가가면 살짝 제동한다
+    if(th>=0){const S=sin(c.h),Q=cos(c.h);for(const o of cars){if(o===c||!bk&&o.role!='traffic'||abs(o.x-c.x)+abs(o.z-c.z)>60)continue;const u=o.x-c.x,w=o.z-c.z,f=u*S+w*Q-o.s.L/2-1,l=abs(u*Q-w*S),cl=c.vf-(o.vx*S+o.vz*Q);if(f>0&&l<o.s.w/2+.45&&cl>4&&f<cl*cl/14+2){th=-.8;break}}}
+    if(bk){if(th>0&&abs(ix)>.6&&c.vf>15)th=min(th,.35)}
+    // 자동차는 핸들을 오래 꺾고 있으면 돌 수 있는 속도까지 알아서 줄인다
+    else if(rx>.6){c.tn=(c.tn||0)+dt;if(c.vf>14&&c.tn>.25)th=min(th,-min(.6,(c.vf-14)*.08))}else c.tn=0}
   c.th=th;c.st=lerp(c.st,st,1-exp(-(ez?bk?ix?lerp(9,3,clamp((c.vf-7)/12,0,1)):9:ix?8:9:ix?6:10)*dt))}
 /* 오토바이에서 튕겨 나가기: EJECT(m/s)보다 세게 부딪히면 부딪히기 직전 속도로 사람이 날아간다.
    P.y는 날아가는 동안 땅에서 허리까지의 높이, a는 앞으로 도는 각도 */
@@ -59,6 +61,6 @@ function player(dt){if(P.ej&&!(P.down>0))eject();if(P.fly){P.cd-=dt;P.act=0;P.do
   P.x=clamp(P.x,-MX+12,MX-12);P.z=clamp(P.z,-MZ+12,MZ-12);push(P,.34,hgt(P.x,P.z)+P.y+.25);
   for(const c of cars)for(const o of c.off){const dx=P.x-c.x-sin(c.h)*o,dz=P.z-c.z-cos(c.h)*o,q=hypot(dx,dz)||.01;if(q<c.r+.34&&P.y<1.2&&c.y<P.gy+2.4){P.x+=dx/q*(c.r+.34-q);P.z+=dz/q*(c.r+.34-q);const v=(c.vx*dx+c.vz*dz)/q;if(v>5&&!(P.inv>0)){P.inv=1;hurt(v*2.2);P.x+=dx/q;P.z+=dz/q;P.vy=4;P.y=.1;sfx.thud()}}}P.inv=(P.inv||0)-dt;
   if(inRiver(P.x,P.z)){splash(P.x,P.z);dunk()}
-  {const f=foot(P.x,P.z);if(P.gy-f>.55){P.y+=P.gy-f;P.gy=f;if(P.vy>0||P.y<.02)P.vy=min(P.vy,0)}P.gy=lerp(P.gy,f,1-exp(-22*dt))}P.b.g.position.set(P.x,P.y+P.gy,P.z);P.b.g.rotation.set(0,P.h,0);pose(P.b,P.y>0?1.5:P.sp,dt,P.act);if(P.ex>0){P.ex=max(0,P.ex-dt/.45);const e=ss(0,1,P.ex),c=P.exc,g=P.b.g.position;g.x=lerp(g.x,c.x,e*.8);g.z=lerp(g.z,c.z,e*.8);g.y-=sin(e*PI)*.1;P.b.i.rotation.x+=sin(e*PI)*.5}const gn=!!(P.wpn&&S.gun);if(gn)gunOn(P.b);if(P.b.gn)P.b.gn.visible=gn}
+  {const f=foot(P.x,P.z);if(P.gy-f>.55){P.y+=P.gy-f;P.gy=f;if(P.vy>0||P.y<.02)P.vy=min(P.vy,0)}P.gy=lerp(P.gy,f,1-exp(-22*dt))}P.b.g.position.set(P.x,P.y+P.gy,P.z);P.b.g.rotation.set(0,P.h,0);pose(P.b,P.y>0?1.5:P.sp,dt,P.act);if(P.ex>0){P.ex=max(0,P.ex-dt/.45);const e=ss(0,1,P.ex),c=P.exc,g=P.b.g.position;g.x=lerp(g.x,c.x,e*.8);g.z=lerp(g.z,c.z,e*.8);g.y-=sin(e*PI)*.1;P.b.i.rotation.x+=sin(e*PI)*.5}const gn=!!(P.wpn&&S.gun);if(gn)gunOn(P.b);if(P.b.gn)P.b.gn.visible=gn;holdFon(P.b)}
 function dunk(){hurt(12);const r=nearRoad(P.x,P.z,e=>!e.br),q=spot(r.e,r.s,r.r>=0?1:-1);[P.x,P.z]=q.p;P.gy=hgt(P.x,P.z);P.vy=0;P.y=0;say3(P,'어푸! 물 차가워!');heat*=.5;wanted=floor(heat)}
 

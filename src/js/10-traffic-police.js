@@ -31,7 +31,7 @@ function aiDrive(c,dt){const a=c.ai,t=follow(a,c,5+abs(c.vf)*.42+(c.t=='bus'?3:0
 const rr2=(a,b)=>a+Math.random()*(b-a);
 // 주인공 주변 도로 표본
 let NR=[],nrT=0;function scan(){NR=[];for(const e of E)for(let s=e.j0+9;s<e.L-e.j1-9;s+=9){const p=e.q[min(e.q.length-1,Math.round(s/e.ds))],d=hypot(p[0]-P.x,p[1]-P.z);if(d<230)NR.push([e,s,d])}}
-const FLEET=['sedan','sedan','sedan','hatch','suv','taxi','taxi','truck','scooter','scooter','bus'];
+const FLEET=['sedan','sedan','gran','gran','gen','hatch','casp','suv','suv','ev','ioniq','mini','taxi','taxi','taxi','truck','truck','scooter','scooter','scooter','bus'];
 function placeTraffic(c,lo=85,hi=185){for(let n=0;n<40&&NR.length;n++){const[e,s,q]=pick(NR);if(q<lo||q>hi||c.t=='bus'&&e.hw<8||e.hw==5&&Math.random()<.6)continue;if(Math.random()>(e.n+1)/5)continue;const d=Math.random()<.5?1:-1,l=c.t=='bus'||c.t=='truck'?e.n-1:floor(Math.random()*e.n),[x,z,p]=off(e,s,d*laneO(e,l));if(cars.some(o=>o!==c&&hypot(o.x-x,o.z-z)<12))continue;Object.assign(c,{x,z,y:hgt(x,z),h:atan2(p.tx*d,p.tz*d),vx:p.tx*d*8,vz:p.tz*d*8,hp:c.s.hp,stuck:0,daze:0});setAI(c,e,d,s);c.ai.l=l;return true}}
 function newTraffic(lo){const t=pick(FLEET),c=mkCar(t,-1610,-1170,0);c.drv='npc';if(t=='scooter'){const l=pick(LOOKS);c.rider=mkBody(l);c.rider.look=l}if(!placeTraffic(c,lo))rmCar(c)}
 function park(c){for(let n=0;n<40&&NR.length;n++){const[e,s0,q]=pick(NR);if(e.br||e.hw!=7||q<(started?70:12)||q>185)continue;const s=s0+rr2(-3,3),d=Math.random()<.5?1:-1,[x,z,p]=off(e,s,d*(e.hw-1.15));if(cars.some(o=>o!==c&&hypot(o.x-x,o.z-z)<7))continue;Object.assign(c,{x,z,y:hgt(x,z),h:atan2(p.tx*d,p.tz*d),vx:0,vz:0,hp:c.s.hp});return true}}

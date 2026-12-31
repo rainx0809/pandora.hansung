@@ -1,6 +1,6 @@
 /* ───────── 카메라 ───────── */
 let fov0=62;function camera(dt){if(!started){const t=clockT*.035;const[a,b]=LL(126.9935,37.5125);cam.position.set(a+sin(t)*90,78+sin(t*.7)*6,b);cam.lookAt(TWX+sin(t)*60,40,TWZ);sky.position.copy(cam.position);return}
-  if(cinCam(dt))return;lookT+=dt;const c=P.car;if(c&&lookT>1){const b=c.vf<-2?c.h:c.h;cy+=ang(b-cy)*(1-exp(-(1.2+abs(c.vf)*(opt.easy?.17:.12))*dt));cp=lerp(cp,.24,1-exp(-1.5*dt))}
+  if(shotM)return shotCam();if(cinCam(dt))return;lookT+=dt;const c=P.car;if(c&&lookT>1){const b=c.vf<-2?c.h:c.h;cy+=ang(b-cy)*(1-exp(-(1.2+abs(c.vf)*(opt.easy?.17:.12))*dt));cp=lerp(cp,.24,1-exp(-1.5*dt))}
   const big1=c&&(c.t=='bus'||c.rot),D1=c?(c.rot?17:big1?13:6.8+abs(c.vf)*.07):P.fly?6.5:4.4,Hh=P.fly?P.y+.35:c?(big1?3.2:1.5):1.62+P.y,sx=c?0:-.55*cos(cy),sz=c?0:.55*sin(cy);
   const tx=P.x+sx,tz=P.z+sz,ty=P.gy+Hh,cpv=cos(cp),dx=-sin(cy)*cpv,dy=sin(cp),dz=-cos(cy)*cpv;let d=D1;for(let s=.6;s<=D1;s+=.35)if(solid(tx+dx*s,tz+dz*s,ty+dy*s)){d=max(c?3.2:.7,s-.4);break}
   camD=d<camD?d:lerp(camD,d,1-exp(-4*dt));shake=max(0,shake-dt*2.2);const q=()=>(Math.random()-.5)*shake*.5;

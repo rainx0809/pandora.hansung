@@ -26,6 +26,8 @@ node build.mjs
 | 탈것 성능과 물리 | `src/js/08-vehicles.js` |
 | 자동차 차체, 문, 실내 | `src/js/07b-models.js` |
 | 오토바이와 스쿠터 모형, 헬멧 | `src/js/08b-bikes.js` |
+| 휴대폰 앱, 메시지, 전화 대사, 뉴스 | `src/js/16c-phone.js` |
+| 실제 명소의 위치와 모양 | `src/js/07-buildings.js`의 '실제 명소' |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
 | 화면 구성과 스타일 | `src/page-top.html` |
 

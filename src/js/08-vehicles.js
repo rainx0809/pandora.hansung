@@ -1,11 +1,13 @@
 /* ───────── 탈것 ───────── */
 const SPEC={
-  sedan:{n:'중형 세단',L:4.6,w:1.86,acc:13,max:39,yaw:2.3,m:1.3,hp:100},hatch:{n:'경차',L:3.5,w:1.6,acc:11,max:32,yaw:2.7,m:.9,hp:80},
-  suv:{n:'SUV',L:4.7,w:1.95,acc:12,max:37,yaw:2.1,m:1.7,hp:130},taxi:{n:'한성 택시',L:4.6,w:1.86,acc:13.5,max:40,yaw:2.4,m:1.3,hp:110},
-  truck:{n:'1톤 트럭',L:5.2,w:1.9,acc:9.5,max:31,yaw:2,m:2.2,hp:160},bus:{n:'104번 버스',L:10.4,w:2.5,acc:8,max:29,yaw:1.35,m:6,hp:320},
-  scooter:{n:'배달 스쿠터',L:1.9,w:.75,acc:15,max:33,yaw:3,m:.35,hp:60},cop:{n:'순찰차',L:4.6,w:1.86,acc:15.5,max:42,yaw:2.5,m:1.5,hp:150},
-  k5:{n:'기운차 과학 5호기',L:4.7,w:1.88,acc:15,max:43,yaw:2.45,m:1.5,hp:220},cub:{n:'시내백 오토바이',L:1.9,w:.75,acc:17,max:37,yaw:3,m:.35,hp:160},van:{n:'운동회 승합차',L:5,w:1.98,acc:13,max:37,yaw:2.1,m:2,hp:150},tow:{n:'견인차',L:6,w:2.05,acc:12.5,max:37,yaw:2.1,m:3,hp:260},super:{n:'황금 금수저 GT',L:4.5,w:2,acc:22,max:56,yaw:2.7,m:1.4,hp:170},apc:{n:'장갑차',L:6.4,w:2.6,acc:11,max:35,yaw:1.8,m:6,hp:500},heli:{n:'헬기',L:7,w:2.6,acc:10,max:46,yaw:1.5,m:4,hp:260},
-  boss:{n:'수금차',L:5,w:1.95,acc:12,max:38,yaw:2.2,m:1.6,hp:160}};
+  gran:{n:'현도 그란저',L:5,w:1.9,acc:13.5,max:40,yaw:2.2,m:1.6,hp:120},gen:{n:'제네시수 G팔공',L:5,w:1.92,acc:15,max:43,yaw:2.3,m:1.7,hp:125},casp:{n:'현도 캐스피',L:3.6,w:1.62,acc:11,max:33,yaw:2.7,m:1,hp:85},
+  ev:{n:'테슬러 모델 와이',L:4.75,w:1.92,acc:19,max:43,yaw:2.5,m:1.8,hp:115},ioniq:{n:'현도 아이오니 5',L:4.6,w:1.89,acc:17,max:41,yaw:2.5,m:1.7,hp:115},mini:{n:'미니 쿠파',L:3.85,w:1.73,acc:14,max:39,yaw:2.8,m:1.1,hp:90},
+  sedan:{n:'현도 소나티',L:4.6,w:1.86,acc:13,max:39,yaw:2.3,m:1.3,hp:100},hatch:{n:'기운차 모네',L:3.5,w:1.6,acc:11,max:32,yaw:2.7,m:.9,hp:80},
+  suv:{n:'현도 산타파',L:4.7,w:1.95,acc:12,max:37,yaw:2.1,m:1.7,hp:130},taxi:{n:'소나티 택시',L:4.6,w:1.86,acc:13.5,max:40,yaw:2.4,m:1.3,hp:110},
+  truck:{n:'현도 포타 1톤',L:5.2,w:1.9,acc:9.5,max:31,yaw:2,m:2.2,hp:160},bus:{n:'104번 버스',L:10.4,w:2.5,acc:8,max:29,yaw:1.35,m:6,hp:320},
+  scooter:{n:'배달 스쿠터',L:1.9,w:.75,acc:15,max:33,yaw:3,m:.35,hp:60},cop:{n:'소나티 순찰차',L:4.6,w:1.86,acc:15.5,max:42,yaw:2.5,m:1.5,hp:150},
+  k5:{n:'기운차 과학 5호기',L:4.7,w:1.88,acc:15,max:43,yaw:2.45,m:1.5,hp:220},cub:{n:'시내백 오토바이',L:1.9,w:.75,acc:17,max:37,yaw:3,m:.35,hp:160},van:{n:'기운차 카니벌',L:5,w:1.98,acc:13,max:37,yaw:2.1,m:2,hp:150},tow:{n:'포타 견인차',L:6,w:2.05,acc:12.5,max:37,yaw:2.1,m:3,hp:260},super:{n:'황금 금수저 GT',L:4.5,w:2,acc:22,max:56,yaw:2.7,m:1.4,hp:170},apc:{n:'장갑차',L:6.4,w:2.6,acc:11,max:35,yaw:1.8,m:6,hp:500},heli:{n:'헬기',L:7,w:2.6,acc:10,max:46,yaw:1.5,m:4,hp:260},
+  boss:{n:'벤쯔 회장님 세단',L:5,w:1.95,acc:12,max:38,yaw:2.2,m:1.6,hp:160}};
 const CC=[0xf2f1ee,0xf2f1ee,0x1f2226,0x34383d,0x9a9fa3,0xc6c9c9,0x243a63,0x8e2b25,0x6a7f6a,0xd9b13a];
 const geoCache={},rotG=(()=>{const b=new Batch();for(const a of[0,PI/2])b.box(0,0,0,10.5,.05,.32,0x24272a,a);b.box(0,-.1,0,.5,.2,.5,0x3a3d40);return b.build()})();
 const XG={
@@ -30,7 +32,7 @@ const roofAt=(x,z,y)=>{let m=max(hgt(x,z),WL+.6);for(const c of cellAt(x,z)){if(
 function heliStep(c,dt){const on=c===P.car&&c.hp>0,up=on?(K.Space?1:0)-(K.ShiftLeft||K.ShiftRight||joy.run?1:0):-.6;c.h-=c.st*c.s.yaw*dt;const v=c.th*c.s.max,k=1-exp(-.9*dt);c.vx=lerp(c.vx,sin(c.h)*v,k);c.vz=lerp(c.vz,cos(c.h)*v,k);c.vy=lerp(c.vy,up*(up>0?17:13),1-exp(-2*dt));c.x=clamp(c.x+c.vx*dt,-MX+20,MX-20);c.z=clamp(c.z+c.vz*dt,-MZ+20,MZ-20);const f=roofAt(c.x,c.z,c.y);c.y+=c.vy*dt;if(c.y<f){c.y=f;c.vy=max(0,c.vy);c.vx*=.9;c.vz*=.9}c.y=min(c.y,330);c.vf=c.vx*sin(c.h)+c.vz*cos(c.h);c.slip=0;const h=push(c,2.6,c.y+.6);if(h){const q=c.vx*h.x+c.vz*h.z;if(q<0){c.vx-=h.x*q*1.4;c.vz-=h.z*q*1.4;crash(c,-q)}}}
 /* 차량 물리: 두 바퀴 축 모델. 타이어 미끄럼각에 따른 옆힘(마찰원), 앞뒤 하중 이동, 변속기와 엔진 회전수,
    공기저항, 경사, 노면별 마찰, 현가장치, 회전관성이 있는 충돌을 1/120초 단위로 계산한다. 단위는 m, kg, s. */
-const G0=9.81,DRIVE={sedan:'f',hatch:'f',suv:'a',taxi:'r',truck:'r',bus:'r',scooter:'r',cub:'r',cop:'r',boss:'r',k5:'f',van:'f',tow:'r',super:'a',apc:'a'};
+const G0=9.81,DRIVE={gran:'f',gen:'r',casp:'f',ev:'a',ioniq:'r',mini:'f',sedan:'f',hatch:'f',suv:'a',taxi:'r',truck:'r',bus:'r',scooter:'r',cub:'r',cop:'r',boss:'r',k5:'f',van:'f',tow:'r',super:'a',apc:'a'};
 for(const k in SPEC){const s=SPEC[k],bike=k=='scooter'||k=='cub';s.kg=s.m*1000+(bike?-150:0);if(k=='bus')s.kg=11000;s.wb=bike?1.3:k=='bus'?6.4:s.L*.6;s.a=s.wb*(DRIVE[k]=='f'?.44:.5);s.b=s.wb-s.a;s.hc=bike?.6:k=='bus'?1.15:k=='truck'||k=='van'||k=='suv'||k=='tow'||k=='apc'?.78:.54;s.I=s.kg*(s.L*s.L+s.w*s.w)/12*(bike?1.6:1.08);s.dl=k=='bus'?.72:bike?.62:.6;s.grip=k=='super'?1.12:bike?.92:k=='bus'||k=='truck'||k=='tow'||k=='apc'?.82:.97;s.a0=s.acc*.46;s.dr=DRIVE[k]}
 const GEAR=[.19,.34,.5,.68,.86,1.08];
 const torque=r=>r<.12?.62:.62+.38*sin(clamp((r-.12)/.75,0,1.12)*PI*.62);          // 회전수(0~1)에 따른 구동력
@@ -38,15 +40,27 @@ const tyre=a=>sin(1.38*Math.atan(9.5*a-.35*(9.5*a-Math.atan(9.5*a))));          
 const surfMu=(x,z)=>GK[gi(x,z)]?1-.32*rainT:.56-.12*rainT;
 function carStep(c,dt){if(c.t=='heli')return heliStep(c,dt);if(near(c)>420&&!c.ai)return;const n=max(1,Math.ceil(dt*(c.bike?150:120)-.01));for(let i=0;i<n;i++)carSub(c,dt/n);c.px=c.vx;c.pz=c.vz;
   // 벽 충돌: 닿은 점의 속도로 충격량을 구해 차를 밀고 돌린다
-  const S=sin(c.h),Q=cos(c.h);for(const o of c.off){const p={x:c.x+S*o,z:c.z+Q*o},a=p.x,b=p.z,h=push(p,c.r,c.y+.4);if(!h)continue;c.x+=p.x-a;c.z+=p.z-b;const rx=S*o-h.x*c.r,rz=Q*o-h.z*c.r,j=impulse(c,null,rx,rz,0,0,-h.x,-h.z,opt.easy&&c===P.car?.06:.18,opt.easy&&c===P.car?.12:.42);if(j&&opt.easy&&c===P.car)c.w*=.45;if(j)crash(c,j/c.s.kg,rx,rz)}
+  const S=sin(c.h),Q=cos(c.h);for(const o of c.off){const p={x:c.x+S*o,z:c.z+Q*o},a=p.x,b=p.z,h=push(p,c.r,c.y+.4);if(!h)continue;c.x+=p.x-a;c.z+=p.z-b;if(arc(c)){easyWall(c,h,dt);continue}const rx=S*o-h.x*c.r,rz=Q*o-h.z*c.r,j=impulse(c,null,rx,rz,0,0,-h.x,-h.z,opt.easy&&c===P.car?.06:.18,opt.easy&&c===P.car?.12:.42);if(j&&opt.easy&&c===P.car)c.w*=.45;if(j)crash(c,j/c.s.kg,rx,rz)}
   c.x=clamp(c.x,-MX+14,MX-14);c.z=clamp(c.z,-MZ+14,MZ-14)}
+/* 쉬운 운전: 운전 도움이 켜져 있으면 내 차(오토바이 제외)는 타이어 계산 대신 이 식으로 움직인다.
+   핸들을 꺾은 만큼 바로 돌고 옆으로 밀리지 않는다. TURN이 클수록 빠른 속도에서도 잘 돈다 */
+const TURN=15,arc=c=>opt.easy&&c===P.car&&!c.bike&&!c.rot;
+function easySub(c,dt,u,v){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,au=abs(u),sg=u<0?-1:1,top=s.max*.86,S=sin(c.h),Q=cos(c.h),big=s.kg>1900?.82:1,A=TURN*big*(1-.12*rainT)*(GK[gi(c.x,c.z)]?1:.85);let a;
+  if(th>0)a=u<-.5?13*th:s.a0*1.35*th*(1-(u/top)**2);else if(th<0)a=u>.6?-13*-th:u>-9?s.a0*1.1*th:0;else a=-sg*min(au*3,2.4);if(c.hb||dead)a=-sg*min(au*6,5);
+  const e=1.4;a-=((hgt(c.x+e,c.z)-hgt(c.x-e,c.z))/(2*e)*S+(hgt(c.x,c.z+e)-hgt(c.x,c.z-e))/(2*e)*Q)*(!th&&au<1?0:3.5);
+  const wm=min(au*.68/s.wb,A/max(au,1))*(c.hb?1.45:1);c.w=lerp(c.w||0,-c.st*wm*sg,1-exp(-(c.hb?6:11)*dt));c.de=lerp(c.de||0,-c.st*min(.55,Math.atan(s.wb*A/max(9,u*u))+.05),1-exp(-12*dt));
+  const u1=u+(a+v*c.w)*dt,v1=(v-u*c.w*dt)*exp(-(c.hb?1.8:12)*dt);let g=0;while(g<5&&au>GEAR[g]*s.max*.9)g++;c.gr=g;c.rpm=lerp(c.rpm||0,clamp(au/(GEAR[g]*s.max)*.92+(au<4?abs(th)*.3:0),.13,1),1-exp(-10*dt));
+  c.ws=0;c.lk=c.hb&&au>1;c.slip=max(abs(v)-1.8,0)+(c.hb&&au>5?1.5:0);return[u*u1<0&&!th?0:u1,au<.3?0:v1,a,u*c.w]}
+// 벽에 스치면 벽을 따라 미끄러지고 차 머리도 벽과 나란해진다. 정면으로 박아도 핸들을 꺾으면 돌아 나온다
+function easyWall(c,h,dt){const n=c.vx*h.x+c.vz*h.z;if(n>=0)return;c.vx-=h.x*n*1.04;c.vz-=h.z*n*1.04;c.w*=.5;let x=-h.z,z=h.x;if(x*sin(c.h)+z*cos(c.h)<0){x=-x;z=-z}const a=ang(atan2(x,z)-c.h);if(abs(a)<1.15)c.h+=a*min(1,dt*7);else if(c.th>0&&abs(c.st)>.3)c.h-=Math.sign(c.st)*1.6*dt;crash(c,-n*.5,-h.x*c.r,-h.z*c.r)}
 function carSub(c,dt){const s=c.s,dead=c.hp<=0,th=dead?0:c.th,S=sin(c.h),Q=cos(c.h);let u=c.vx*S+c.vz*Q,v=c.vx*Q-c.vz*S;const au=abs(u),sg=u<0?-1:1;
   // 지면과 수직 운동
   const gy=hgt(c.x,c.z),air=c.y>gy+.08;if(gy-c.y>1.6&&hypot(c.vx,c.vz)>1){c.x-=c.vx*dt*1.5;c.z-=c.vz*dt*1.5;crash(c,hypot(c.vx,c.vz)*.8,S*2,Q*2);c.vx*=-.15;c.vz*=-.15;c.w*=.3;return}
   // 조향: 속도가 빠를수록 접지 한계에 맞춰 각도가 줄고, 핸들은 일정 속도로만 돌아간다
   const ez=opt.easy&&c===P.car,mu=surfMu(c.x,c.z)*s.grip*(ez?c.bike?1.5:1.32:1),lim=min(s.dl,Math.atan(s.wb*mu*G0*(c.hb?1.7:ez?1.05:1.12)/max(9,u*u))+.012);c.de=(c.de||0)+clamp(-c.st*lim-(c.de||0),-(ez?3.6:2.6)*dt,(ez?3.6:2.6)*dt);const de=c.de;
   let ax=0,ay=0;
-  if(!air){const W=s.kg*G0,tr=clamp(s.kg*(c.ax||0)*s.hc/s.wb,-W*.36,W*.36),Nf=W*s.b/s.wb-tr,Nr=W*s.a/s.wb+tr;
+  if(!air&&arc(c)){[u,v,ax,ay]=easySub(c,dt,u,v)}
+  else if(!air){const W=s.kg*G0,tr=clamp(s.kg*(c.ax||0)*s.hc/s.wb,-W*.36,W*.36),Nf=W*s.b/s.wb-tr,Nr=W*s.a/s.wb+tr;
     // 자동 변속
     c.gr=c.gr||0;const top=g=>GEAR[g]*s.max;c.sh=max(0,(c.sh||0)-dt);if(!c.sh){if(c.gr<5&&au>top(c.gr)*(.62+.33*max(0,th))){c.gr++;c.sh=.16}else if(c.gr>0&&au<top(c.gr-1)*(.48+.24*max(0,th))){c.gr--;c.sh=.1}}
     c.rpm=lerp(c.rpm||0,clamp(au/top(c.gr)*.92+(au<4?abs(th)*.3:0),.13,1),1-exp(-14*dt));
@@ -82,7 +96,7 @@ const undent=c=>{c.dgs=null;dropSolo(c)};
 function crash(c,v,rx=0,rz=0){if(v<1.6)return;if(c.bike&&v>EJECT)thrown(c,v);if(rx||rz)dent(c,rx,rz,v);if(v<3)return;const mine=c===P.car,ez=mine&&opt.easy;c.hp-=(v-2.2)*(ez?.8:mine?1.5:1.15);if(v>5)for(let i=0;i<min(8,v*.6);i++)puff(c.x+rx,.8,c.z+rz,i%2?0xffc26a:0xb9bcc0,.35,rr2(-3,3),rr2(1,4),rr2(-3,3));if(c===P.car){shake=min(1,v/14);if(P.ej){}else if(v>(ez?11:8))hurt((v-(ez?10.5:7.5))*(ez?1:1.5));if(v>12&&!P.ej)slowmo(.45,.35);sfx.crash(v/16)}else if(near(c)<60)sfx.crash(v/36)}
 function carHits(){for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){const a=cars[i],b=cars[j];if(abs(a.y-b.y)>2.6)continue;const D0=(a.s.L+b.s.L)/2+.6;if(abs(a.x-b.x)>D0||abs(a.z-b.z)>D0)continue;
   for(const p of a.off)for(const q of b.off){const sa=sin(a.h)*p,ca=cos(a.h)*p,sb=sin(b.h)*q,cb=cos(b.h)*q,dx=b.x+sb-a.x-sa,dz=b.z+cb-a.z-ca,d=hypot(dx,dz)||.01,o=a.r+b.r-d;if(o<=0)continue;
-    const nx=dx/d,nz=dz/d,ma=a.s.kg,mb=b.s.kg,t=ma+mb;a.x-=nx*o*mb/t;a.z-=nz*o*mb/t;b.x+=nx*o*ma/t;b.z+=nz*o*ma/t;const ax=sa+nx*a.r,az=ca+nz*a.r,bx=sb-nx*b.r,bz=cb-nz*b.r,J=impulse(a,b,ax,az,bx,bz,nx,nz,.16,.38);if(!J)continue;const da=J/ma,db=J/mb;crash(a,da,ax,az);crash(b,db,bx,bz);
+    const nx=dx/d,nz=dz/d,ma=a.s.kg,mb=b.s.kg,t=ma+mb;a.x-=nx*o*mb/t;a.z-=nz*o*mb/t;b.x+=nx*o*ma/t;b.z+=nz*o*ma/t;const ax=sa+nx*a.r,az=ca+nz*a.r,bx=sb-nx*b.r,bz=cb-nz*b.r,J=impulse(a,b,ax,az,bx,bz,nx,nz,.16,.38);if(!J)continue;for(const k of[a,b])if(arc(k))k.w*=.15;const da=J/ma,db=J/mb;crash(a,da,ax,az);crash(b,db,bx,bz);
     const sv=max(da,db);if(sv>2.5){a.daze=b.daze=1.4;const o2=a===P.car?b:b===P.car?a:null;if(o2){if(o2.role=='cop')addHeat(.6);else if(o2.ai&&sv>4){addHeat(.2);say3(o2,pick(['아 내 범퍼!','운전 똑바로 해요!','블랙박스 다 찍혔어!','보험 불러요, 보험!']))}}}}}}
 // 타이어 자국
 const SKN=700,skP=new Float32Array(SKN*12),skG=new T.BufferGeometry();{const ix=[];for(let i=0;i<SKN;i++)ix.push(i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3);skG.setAttribute('position',new T.BufferAttribute(skP,3));skG.setIndex(ix)}const skM=new T.Mesh(skG,new T.MeshBasicMaterial({color:0x08080a,transparent:true,opacity:.42,depthWrite:false,side:T.DoubleSide,...PO(-4)}));skM.frustumCulled=false;scene.add(skM);let ski=0;
