@@ -18,22 +18,22 @@ const slip=[];const slG=(()=>{const b=new Batch();b.geo(SPH,0,.1,0,0xe8702a,.17,
 function punch(){if(P.wpn&&S.gun)return shoot();if(P.car||P.cd>0||P.down)return;P.cd=.38;P.act=.32;let hit=null,bd=2.1;for(const p of peds){const d=near(p);if(p.role=='ally'||p.down>.4||d>bd)continue;if(abs(ang(atan2(p.x-P.x,p.z-P.z)-P.h))<1.2){bd=d;hit=p}}if(hit){P.h=atan2(hit.x-P.x,hit.z-P.z);strike(hit,1,sin(P.h)*4,cos(P.h)*4)}else sfx.swish()}
 function strike(p,n,vx,vz){p.hp-=n;p.alert=1;if(p.role=='walk')addHeat(.5);if(p.role=='cop')addHeat(1);if(p.role=='walk'||p.hp<=0)knock(p,vx,vz,7);else{p.x+=vx*.12;p.z+=vz*.12;p.t=.9;sfx.thud();puff(p.x,1.3,p.z,0xffffff,.5)}}
 function toss(){if(P.car||P.cd>0||P.down)return;P.cd=.6;P.act=.32;P.h=cy;const m=new T.Mesh(slG,MAT.flat);scene.add(m);slip.push({m,x:P.x,y:P.gy+1.5,z:P.z,vx:sin(cy)*24,vz:cos(cy)*24,vy:2.5,t:1.6});sfx.swish()}
-function slippers(dt){for(const s of[...slip]){s.t-=dt;s.vy-=11*dt;s.x+=s.vx*dt;s.z+=s.vz*dt;s.y+=s.vy*dt;const fl=hgt(s.x,s.z)+.2;if(s.y<fl){s.y=fl;s.vx*=.8;s.vz*=.8;s.vy=0}s.m.position.set(s.x,s.y,s.z);s.m.rotation.x+=dt*18*(s.y>fl);s.m.rotation.y+=dt*9*(s.y>fl);
+function slippers(dt){for(const s of[...slip]){s.t-=dt;s.vy-=9.81*dt;s.x+=s.vx*dt;s.z+=s.vz*dt;s.y+=s.vy*dt;const fl=hgt(s.x,s.z)+.2;if(s.y<fl){s.y=fl;s.vx*=.7;s.vz*=.7;s.vy=s.vy<-1.5?-s.vy*.42:0}s.m.position.set(s.x,s.y,s.z);s.m.rotation.x+=dt*18*(s.y>fl);s.m.rotation.y+=dt*9*(s.y>fl);
   if(s.y>fl+.05)for(const p of peds)if(!p.down&&p.role!='ally'&&hypot(p.x-s.x,p.z-s.z)<.8){strike(p,1.5,s.vx*.2,s.vz*.2);s.vx*=-.2;s.vz*=-.2;s.hit=1;break}
   if(solid(s.x,s.z,s.y)){s.vx*=-.3;s.vz*=-.3}if(s.t<=0){scene.remove(s.m);slip.splice(slip.indexOf(s),1)}}}
 const inp=()=>{let x=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,y=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y;return[clamp(x,-1,1),clamp(y,-1,1)]};
 function player(dt){P.cd-=dt;P.act=max(0,P.act-dt);if(P.down>0){P.down=max(.01,P.down-dt);if(P.car){P.car.th=0;P.car.hb=true}else pose(P.b,0,dt,0,1);return}
   const[ix,iy]=inp();P.rest=(P.rest||0)-dt;if(P.rest<0&&P.hp<60)P.hp=min(60,P.hp+dt*4);
-  if(P.car){const c=P.car;c.th=iy;const k=1-exp(-(ix?7:11)*dt);c.st=lerp(c.st,ix,k);c.hb=!!K.Space;P.x=c.x;P.z=c.z;P.h=c.h;P.gy=c.y;if(c.bike){P.b.g.position.set(c.x-sin(c.h)*.25,c.y+.3,c.z-cos(c.h)*.25);P.b.g.rotation.y=c.h;P.b.g.rotation.z=c.roll;sitPose(P.b)}
+  if(P.car){const c=P.car;c.th=iy;const k=1-exp(-(ix?6:10)*dt);c.st=lerp(c.st,ix,k);c.hb=!!K.Space;P.x=c.x;P.z=c.z;P.h=c.h;P.gy=c.y;if(c.bike){P.b.g.position.set(c.x-sin(c.h)*.25,c.y+.3,c.z-cos(c.h)*.25);P.b.g.rotation.y=c.h;P.b.g.rotation.z=c.roll;sitPose(P.b)}
     if(c.hp<=0&&!c.dead){c.dead=1;news('차가 퍼졌다. 내려서 다른 차를 찾자');sfx.crash(1)}
-    if(c.hb&&c.slip>3&&Math.random()<dt*30)for(const s of[-1,1])puff(c.x-sin(c.h)*c.s.L*.3+cos(c.h)*s*.8,.3,c.z-cos(c.h)*c.s.L*.3-sin(c.h)*s*.8,0xdedede,.8);
+    if(c.slip>1.4&&Math.random()<dt*min(40,c.slip*12))for(const s of[-1,1])puff(c.x-sin(c.h)*c.s.L*.3+cos(c.h)*s*.8,.3,c.z-cos(c.h)*c.s.L*.3-sin(c.h)*s*.8,0xdedede,.8);
     if(!c.rot&&inRiver(c.x,c.z)&&c.y<WL+.8){splash(c.x,c.z);leave(true);rmCar(c);dunk()}return}
   const m=min(1,hypot(ix,iy)),run=K.ShiftLeft||K.ShiftRight||joy.run;let sp=m*(run?7.4:4);P.sp=lerp(P.sp,sp,1-exp(-10*dt));
-  if(m>.1){const a=cy+atan2(-ix,iy);P.h+=ang(a-P.h)*min(1,dt*11);const up=hgt(P.x+sin(a)*.7,P.z+cos(a)*.7)-hgt(P.x,P.z),k=up>1.1?0:1-clamp(up,0,.8)*.7;P.x+=sin(a)*sp*dt*k;P.z+=cos(a)*sp*dt*k}
-  if(K.Space&&P.y<=0){P.vy=5.4;P.y=.01}if(P.y>0){P.vy-=14*dt;P.y=max(0,P.y+P.vy*dt)}
+  if(m>.1){const a=cy+atan2(-ix,iy);P.h+=ang(a-P.h)*min(1,dt*11);P.ma=a;const up=hgt(P.x+sin(a)*.7,P.z+cos(a)*.7)-hgt(P.x,P.z),k=up>1.1?0:1-clamp(up,0,.8)*.7;P.k=k}{const a=P.ma??P.h,k=m>.1?(P.k??1):0,gr=P.y>0?.9:m>.1?9:12,q=1-exp(-gr*dt);P.mx=lerp(P.mx||0,sin(a)*sp*k,q);P.mz=lerp(P.mz||0,cos(a)*sp*k,q);P.x+=P.mx*dt;P.z+=P.mz*dt}
+  if(K.Space&&P.y<=0){P.vy=4.4;P.y=.01}if(P.y>0){P.vy-=9.81*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;if(P.vy<-8){hurt((-P.vy-7)*7);shake=.4;sfx.thud()}P.vy=0}}
   P.x=clamp(P.x,-MX+12,MX-12);P.z=clamp(P.z,-MZ+12,MZ-12);push(P,.34,hgt(P.x,P.z)+P.y+.25);
   for(const c of cars)for(const o of c.off){const dx=P.x-c.x-sin(c.h)*o,dz=P.z-c.z-cos(c.h)*o,q=hypot(dx,dz)||.01;if(q<c.r+.34&&P.y<1.2&&c.y<P.gy+2.4){P.x+=dx/q*(c.r+.34-q);P.z+=dz/q*(c.r+.34-q);const v=(c.vx*dx+c.vz*dz)/q;if(v>5&&!(P.inv>0)){P.inv=1;hurt(v*2.2);P.x+=dx/q;P.z+=dz/q;P.vy=4;P.y=.1;sfx.thud()}}}P.inv=(P.inv||0)-dt;
   if(inRiver(P.x,P.z)){splash(P.x,P.z);dunk()}
-  P.gy=lerp(P.gy,foot(P.x,P.z),1-exp(-22*dt));P.b.g.position.set(P.x,P.y+P.gy,P.z);P.b.g.rotation.set(0,P.h,0);pose(P.b,P.y>0?1.5:P.sp,dt,P.act);const gn=!!(P.wpn&&S.gun);if(gn)gunOn(P.b);if(P.b.gn)P.b.gn.visible=gn}
+  {const f=foot(P.x,P.z);if(P.gy-f>.55){P.y+=P.gy-f;P.gy=f;if(P.vy>0||P.y<.02)P.vy=min(P.vy,0)}P.gy=lerp(P.gy,f,1-exp(-22*dt))}P.b.g.position.set(P.x,P.y+P.gy,P.z);P.b.g.rotation.set(0,P.h,0);pose(P.b,P.y>0?1.5:P.sp,dt,P.act);const gn=!!(P.wpn&&S.gun);if(gn)gunOn(P.b);if(P.b.gn)P.b.gn.visible=gn}
 function dunk(){hurt(12);const r=nearRoad(P.x,P.z,e=>!e.br),q=spot(r.e,r.s,r.r>=0?1:-1);[P.x,P.z]=q.p;P.gy=hgt(P.x,P.z);P.vy=0;P.y=0;say3(P,'어푸! 물 차가워!');heat*=.5;wanted=floor(heat)}
 

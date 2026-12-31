@@ -151,7 +151,7 @@ function label(w,h,x,y,z,ry,dr,lit){const m=new T.Mesh(new T.PlaneGeometry(w,h),
 const fillT=(bg,fg,t)=>(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.font=`${H*.72}px ${FONT}`;g.fillText(t,W/2,H*.54,W*.94)};
 for(const[x,y,z,r,t,o]of plates)typeof t=='number'?HQ&&label(3.2,2.1,x,y,z,r,fillT('#f0ebe1','#40566e',''+t)):label(o?5:9,1.75,x,y,z,r,o?fillT('#1c1a18','#d9a63a',t):fillT('#fff','#b3261b',t),1);
 for(const e of E)for(const f of[0,1]){const n=f?e.b:e.a;if(n.e.length<3||e.hw<8||e.L<90||(!HQ&&e.hw<10))continue;const j=(f?e.j1:e.j0)+24,s=f?e.L-j:j,dr=f?1:-1,[x,z,p]=off(e,s,dr*(e.hw+.6)),h=atan2(p.tx*dr,p.tz*dr),y=roadY(e,s),it=[];for(const k of n.e){if(k==e.i)continue;const o=E[k],F=o.a===n,q=at(o,F?14:o.L-14),a=ang(atan2(q.x-n.x,q.z-n.z)-h);it.push([a,(F?o.b:o.a).n])}it.sort((a,b)=>b[0]-a[0]);
-  chunk(x,z);const c=[-p.tz*-dr,p.tx*-dr],wd=e.n>3?1.5:1,cx=x+c[0]*4.6*wd,cz=z+c[1]*4.6*wd;setP(x,y,z,h+PI);B.flat.box(0,0,0,.28,7.6,.28,0x6b7175);B.flat.box(4*wd,7.2,0,8*wd,.2,.2,0x6b7175);XF=null;
+  chunk(x,z);const c=[-p.tz*-dr,p.tx*-dr],wd=e.n>3?1.5:1,cx=x+c[0]*4.6*wd,cz=z+c[1]*4.6*wd;setP(x,y,z,h+PI);B.flat.box(0,0,0,.28,7.6,.28,0x6b7175);B.flat.box(-4*wd,7.2,0,8*wd,.2,.2,0x6b7175);XF=null;
   label(6.6*wd,2.1*wd,cx-sin(h)*.16,y+6.8+(wd>1?.5:0),cz-cos(h)*.16,h+PI,(g,W,H)=>{g.fillStyle='#0c6a4a';g.fillRect(0,0,W,H);g.strokeStyle='#fff';g.lineWidth=5;g.strokeRect(6,6,W-12,H-12);g.fillStyle='#fff';it.slice(0,3).forEach((t,i,a)=>{const X=W*(i+.5)/a.length;g.font='52px sans-serif';g.fillText(abs(t[0])<.6?'↑':abs(t[0])>2.4?'↓':t[0]>0?'←':'→',X,H*.32);g.font=`40px ${FONT}`;g.fillText(t[1],X,H*.72,W/a.length-20)})})}
 flush();
 /* 지도 그림 */

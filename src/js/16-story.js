@@ -173,7 +173,7 @@ function shoot(){if(P.cd>0||P.down)return;if(P.mag<=0){P.cd=1.1;P.mag=12;news('�
   const m=[P.x+sin(P.h)*.7,P.gy+1.35+P.y,P.z+cos(P.h)*.7],e=best?best.p?[best.p.x,hgt(best.p.x,best.p.z)+1.25,best.p.z]:[best.c.x,best.c.y+.9,best.c.z]:[o.x+f.x*70,o.y+f.y*70,o.z+f.z*70];tracer(m,e);sfx.gun(.5);shake=max(shake,.12);
   if(best?.p){const p=best.p;p.alert=1;strike(p,p.role=='thug'?2:3,sin(P.h)*2,cos(P.h)*2)}else if(best){best.c.hp-=9;best.c.daze=.5;puff(e[0],1.2,e[2],0xffd27a,.5)}
   for(const p of peds){if(p.role=='walk'&&p.st=='walk'&&near(p)<40){p.st='flee';p.t=5}if(p.role=='thug'&&near(p)<45)p.alert=1}if(!mis)addHeat(.16)}
-function foeShot(x,y,z,d){if(shotT>0)return false;shotT=.3;const hit=Math.random()<clamp(.5-d*.008-(P.car?abs(P.car.vf)*.012:P.sp*.035),.08,.5);const a=hit?0:rr2(-1.4,1.4);tracer([x,y,z],[P.x+a,P.gy+1.1+(hit?0:rr2(0,1.3)),P.z+a]);sfx.gun(.25);if(hit){if(P.car){P.car.hp-=4;hurt(1.5)}else hurt(rr2(5,8))}return true}
+function foeShot(x,y,z,d){if(shotT>0)return false;shotT=.36;const hit=Math.random()<clamp(.5-d*.008-(P.car?abs(P.car.vf)*.012:P.sp*.035),.08,.5);const a=hit?0:rr2(-1.4,1.4);tracer([x,y,z],[P.x+a,P.gy+1.1+(hit?0:rr2(0,1.3)),P.z+a]);sfx.gun(.25);if(hit){if(P.car){P.car.hp-=4;hurt(1.5)}else hurt(rr2(5,8))}return true}
 // 적과 동료의 움직임
 function thugStep(p,dt,d){let tx=0,tz=0,sp=0;p.lt=(p.lt||0)-dt;if(p.lt<=0){p.lt=.3;p.see=d<60&&los(p.x,p.z,P.x,P.z)}
   if(!p.alert){if(p.guard){p.h=p.h0+sin(clockT*.55+p.x)*1.15}else if(d<34)p.alert=1;return[0,0,0]}

@@ -11,13 +11,15 @@ let DT=.016;
 function setAI(c,e,d,s,q){c.ai={e,d,s,q:q||null,n:null,l:floor(Math.random()*e.n),o:null};c.role='traffic'}
 function nextE(a){const n=a.d>0?a.e.b:a.e.a;if(a.q){return a.q.shift()||null}const o=[],p=at(a.e,a.d>0?a.e.L:0);for(const i of n.e){const e=E[i];if(e===a.e)continue;const d=e.a===n?1:-1,q=at(e,d>0?0:e.L),t=(p.tx*q.tx+p.tz*q.tz)*a.d*d;o.push({e,d});if(t>.7)o.push({e,d},{e,d});if(e.hw==5&&o.length>1&&Math.random()<.6)o.splice(o.length-1,1)}return o.length?pick(o):{e:a.e,d:-a.d}}
 // 도로 곡선을 따라가는 목표점
-function follow(a,c,look,lane){for(let k=0;k<2;k++){const p=at(a.e,a.s);a.s=clamp(a.s+clamp((c.x-p.x)*p.tx+(c.z-p.z)*p.tz,-4,4),0,a.e.L)}let rem=a.d>0?a.e.L-a.s:a.s;if(!a.n&&rem<(a.e.n>2?75:50)){a.n=nextE(a);if(a.n&&a.l!=null){const t=turnOf(a,a.n),m=a.n.e.n-1;if(t>.55){a.l=a.e.n-1;a.nl=m}else if(t<-.55)a.l=a.nl=0;else a.nl=min(a.l,m)}}if(a.n&&rem<max(1.2+c.s.L*.1,min(10,a.n.e.hw*.65))){a.e=a.n.e;a.d=a.n.d;a.s=a.d>0?0:a.e.L;a.n=null;if(a.l!=null){a.l=a.nl??0;a.o=laneO(a.e,a.l)}rem=a.e.L}
+function follow(a,c,look,lane){for(let k=0;k<2;k++){const p=at(a.e,a.s);a.s=clamp(a.s+clamp((c.x-p.x)*p.tx+(c.z-p.z)*p.tz,-4,4),0,a.e.L)}let rem=a.d>0?a.e.L-a.s:a.s;if(!a.n&&rem<85){a.n=nextE(a);if(a.n&&a.l!=null){const t=turnOf(a,a.n),m=a.n.e.n-1;if(t>.55){a.l=a.e.n-1;a.nl=m}else if(t<-.55)a.l=a.nl=0;else a.nl=min(a.l,m)}}if(a.n&&rem<max(1.2+c.s.L*.1,min(10,a.n.e.hw*.65))){a.e=a.n.e;a.d=a.n.d;a.s=a.d>0?0:a.e.L;a.n=null;if(a.l!=null){a.l=a.nl??0;a.o=laneO(a.e,a.l)}rem=a.e.L}
   let e=a.e,d=a.d,s=a.s+d*look;if(look>rem&&a.n){e=a.n.e;d=a.n.d;s=d>0?look-rem:e.L-look+rem}const T0=laneO(a.e,a.l);a.o=a.o==null?T0:a.o+clamp(T0-a.o,-1.9*DT,1.9*DT);const l=lane??(e===a.e&&d===a.d?a.o:laneO(e,a.nl)),q=off(e,s,d*l);return{x:q[0],z:q[1],rem,h:atan2(q[2].tx*d,q[2].tz*d)}}
+// 앞길의 굽은 정도를 미리 보고, 접지력으로 돌 수 있는 속도까지 제때 줄인다
+function curveV(a,c,g=5.2,bk=4.2){let v=99,ph=null,px=0,pz=0;const rem=a.d>0?a.e.L-a.s:a.s;for(let D=0;D<=78;D+=6){let e=a.e,d=a.d,s=a.s+d*D;if(D>rem){if(!a.n)break;e=a.n.e;d=a.n.d;s=d>0?D-rem:e.L-D+rem;if(s<0||s>e.L)break}const p=at(e,s),h=atan2(p.tx*d,p.tz*d);if(ph!=null){const k=abs(ang(h-ph))/6;if(k>.004)v=min(v,sqrt(g/k+2*bk*max(0,D-7)))}ph=h}return max(v,5.5)}
 function aiDrive(c,dt){const a=c.ai,t=follow(a,c,5+abs(c.vf)*.42+(c.t=='bus'?3:0)),n=a.d>0?a.e.b:a.e.a,j=(a.d>0?a.e.j1:a.e.j0)+6.5+c.s.L/2;let want=a.fast||(a.e.hw==5?9:a.e.hw>=9?14:12);
   if(!a.n&&a.q&&t.rem<14){a.done=true;want=0}
   if(!a.q&&!a.run&&!greenAt(n,a.e.i)&&t.rem>j-3)want=min(want,sqrt(max(0,t.rem-j)*9));
   if(a.n&&t.rem<20){const p=at(a.e,a.d>0?a.e.L:0),q=at(a.n.e,a.n.d>0?0:a.n.e.L);if((p.tx*q.tx+p.tz*q.tz)*a.d*a.n.d<.75)want=min(want,7)}
-  const e=ang(atan2(t.x-c.x,t.z-c.z)-c.h);if(abs(e)>.3)want=min(want,6.5);
+  const e=ang(atan2(t.x-c.x,t.z-c.z)-c.h);if(abs(e)>.3)want=min(want,6.5);want=min(want,curveV(a,c));
   const S=sin(c.h),Q=cos(c.h),look=5+c.vf*.9+c.s.L/2;let block=false;const chk=(x,z,w,r)=>{const u=x-c.x,v=z-c.z,f=u*S+v*Q,l=abs(-u*Q+v*S);if(f>0&&f<look+r&&l<w){want=min(want,max(0,(f-c.s.L/2-r-1.6)*1.4));block=true}};
   for(const o of cars)if(o!==c&&!o.rot&&abs(o.x-c.x)+abs(o.z-c.z)<30){const k=cos(o.h-c.h);chk(o.x,o.z,k<-.6?1.1:1.7,o.s.L/2*abs(k)+.6)}
   for(const o of peds)if(o.b.g.visible&&!o.down)chk(o.x,o.z,1.3,.4);if(!P.car)chk(P.x,P.z,1.5,.4);
@@ -40,10 +42,10 @@ function copDrive(c,dt){const tx0=P.x,tz0=P.z,d=hypot(tx0-c.x,tz0-c.z);c.rt=(c.r
   if(clear){const l=P.car?min(.8,d/40):0;tx=tx0+(P.car?P.car.vx*l:0);tz=tz0+(P.car?P.car.vz*l:0);c.sees=true;c.nav=null}
   else{c.sees=false;if(!c.nav||c.rt<=0&&!c.nav.n){const r=route(c.x,c.z,tx0,tz0);c.nav={e:r.p[0].e,d:r.p[0].d,s:r.s0,q:r.p.slice(1),n:null,s1:r.s1};c.rt=2.2}
     const t=follow(c.nav,c,7+abs(c.vf)*.45,2.6);tx=t.x;tz=t.z;far=abs(ang(t.h-c.h));if(!c.nav.q.length&&!c.nav.n&&(c.nav.s-c.nav.s1)*c.nav.d>-4){tx=tx0;tz=tz0}}
-  const e=ang(atan2(tx-c.x,tz-c.z)-c.h);let want=wanted>3?40:33;if(abs(e)>.5)want=10;else if(far>.45)want=14;else if(far>.22)want=23;if(clear&&(!P.car||abs(P.car.vf)<3)&&d<16)want=d<8?0:6;
+  const e=ang(atan2(tx-c.x,tz-c.z)-c.h);let want=wanted>3?40:33;if(abs(e)>.5)want=10;else if(far>.45)want=14;if(c.nav&&!clear)want=min(want,curveV(c.nav,c,7,5.5));if(clear&&(!P.car||abs(P.car.vf)<3)&&d<16)want=d<8?0:6;
   if(c.rev>0){c.rev-=dt;c.th=-1;c.st=e>0?1:-1;return}
   if(want>3&&abs(c.vf)<1.2){c.stuck+=dt;if(c.stuck>1.3){c.stuck=0;c.rev=1.1;c.nav=null;if((c.jam=(c.jam||0)+1)>4&&d>60){c.jam=0;if(placeTraffic(c,70,150)){c.role='cop';c.ai=null}}}}else c.stuck=0;
-  c.st=clamp(-e*2.4,-1,1);if(c.role=='hunter')want=min(want,31);c.th=want>c.vf?1:c.vf-want>3?-1:0;c.hb=abs(e)>1.1&&c.vf>12;if(want==0&&abs(c.vf)<2){c.vx*=.9;c.vz*=.9;c.th=0}
+  c.st=clamp(-e*2.4,-1,1);if(c.role=='hunter')want=min(want,c.ho||25);c.th=want>c.vf?1:c.vf-want>3?-1:0;c.hb=abs(e)>1.1&&c.vf>12;if(want==0&&abs(c.vf)<2){c.vx*=.9;c.vz*=.9;c.th=0}
   if(c.role=='cop'&&c.hp>0&&!P.car&&d<17&&abs(c.vf)<4&&!c.out){c.out=mkPed('cop',c.x-cos(c.h)*1.7,c.z+sin(c.h)*1.7,L_COP);c.out.home=c;say3(c.out,pick(['거기 서!','손 들어 주세요!','잠깐 얘기 좀 합시다!']))}}
 const NC=[0,1,2,3,4,6];let copT=0;
 function police(dt){

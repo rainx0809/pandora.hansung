@@ -99,7 +99,8 @@ const MAT={flat:M({vertexColors:true}),paint:M({vertexColors:true,roughness:.28,
   tile:facade('tile'),brick:facade('brick'),conc:facade('conc'),apt:facade('apt'),glass:facade('glass'),glassB:facade('glassB'),
   sf:M({map:sfT,emissiveMap:sfT,emissive:0xffffff,emissiveIntensity:.1,roughness:.3}),hs:signM(hT),vs:signM(vT),
   neon:new T.MeshBasicMaterial({vertexColors:true}),glow:new T.MeshBasicMaterial({map:glowT,vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:0,fog:false,...PO(-3)}),
-  ns:new T.MeshBasicMaterial({color:0xff0000}),ew:new T.MeshBasicMaterial({color:0xff0000})};
+};
+for(const g of[0,1])for(const l of['R','Y','L','G','W','S'])MAT['sg'+g+l]=new T.MeshBasicMaterial({color:0x222222}); // 신호 묶음별 등: 빨강 노랑 좌회전 초록, 보행 초록 빨강
 // 노면 표시: 직진, 좌회전, 우회전, 직좌, 직우, 버스전용
 const decT=tex(cv(768,256,g=>{g.fillStyle=g.strokeStyle='#fff';g.lineWidth=15;const tip=(x,y,a)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-44);g.lineTo(25,6);g.lineTo(-25,6);g.fill();g.restore()},ln=(...p)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke()};
   for(let i=0;i<5;i++){const x=i*128+64,S=i==0||i>2,L=i==1||i==3,R=i==2||i==4;if(S){ln([x,240],[x,60]);tip(x,56,0)}if(L){ln([x,240],[x,130],[x-22,130]);tip(x-18,130,-PI/2)}if(R){ln([x,240],[x,130],[x+22,130]);tip(x+18,130,PI/2)}}
@@ -109,4 +110,4 @@ MAT.dec=M({map:decT,transparent:true,depthWrite:false,roughness:.7,...PO(-3)});
 const CH=new Map(),CS=170;let B;
 function chunk(x,z){const k=floor(x/CS)+','+floor(z/CS);B=CH.get(k);if(!B){B={x:(floor(x/CS)+.5)*CS,z:(floor(z/CS)+.5)*CS};for(const m in MAT)B[m]=new Batch();CH.set(k,B)}return B}
 const chunks=[];
-function flush(){for(const b of CH.values()){const g=new T.Group();for(const k in MAT){if(!b[k]||!b[k].i.length)continue;const m=new T.Mesh(b[k].build(),MAT[k]);m.receiveShadow=k!='glow'&&k!='neon';m.castShadow=!['glow','neon','mark','dec','view','ns','ew','road','walk','hs','sf'].includes(k);if(k=='glow')m.renderOrder=2;m.matrixAutoUpdate=false;g.add(m)}scene.add(g);chunks.push({g,x:b.x,z:b.z})}CH.clear()}
+function flush(){for(const b of CH.values()){const g=new T.Group();for(const k in MAT){if(!b[k]||!b[k].i.length)continue;const m=new T.Mesh(b[k].build(),MAT[k]);m.receiveShadow=k!='glow'&&k!='neon';m.castShadow=!['glow','neon','mark','dec','view','road','walk','hs','sf'].includes(k);if(k=='glow')m.renderOrder=2;m.matrixAutoUpdate=false;g.add(m)}scene.add(g);chunks.push({g,x:b.x,z:b.z})}CH.clear()}
