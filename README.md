@@ -47,6 +47,7 @@ node build.mjs
 | 추가 차종 26종 (제원·차체·덧붙임) | `src/js/07b2-morecars.js` |
 | 경희대, 서강대, 한양대, 국립중앙박물관, 국회 건물 | `src/js/07-campus2.js` |
 | 명지대 인문캠퍼스와 둘레 골목, 아파트 | `src/js/07-c-myongji.js` |
+| 63빌딩(금빛 탑, 별관 미술관, 전망층) | `src/js/07-b2-63.js` |
 | 한국외대 서울캠퍼스와 이문동(길, 골목, 아파트) | `src/js/06e-hufs.js`, `07-c-hufs.js` |
 | 홍제천, 백련시장 | `src/js/06d-hongje.js`, `07-c-hongje.js`, `07-c-baekryeon.js` |
 | 위 여섯 곳의 배치 자료 (© OpenStreetMap contributors, ODbL) | `src/js/03d-campus-maps.js` |
@@ -112,6 +113,7 @@ node build.mjs
 - 지하철역 좌표: [nemorize](https://gist.github.com/nemorize/ac5f39ff62b6bf82dc496d10c69b2b46) (CC0 1.0)
 - 지하철 노선과 역 위치, 영문 이름: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [korea-mcp](https://www.npmjs.com/package/korea-mcp)(MIT)가 정리한 자료에서 골라 `src/js/04b-subway-data.js`에 담았다
 - 명지대 건물 윤곽, 둘레 골목과 아파트, 홍제천 물길: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
+- 63빌딩 평면과 높이: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 한국외대 건물 윤곽과 층수, 길, 운동장, 이문동 골목: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 한강과 하천 물길: [southkorea/seoul-maps](https://github.com/southkorea/seoul-maps) (Apache 2.0)의 행정구역 경계에서 추출해 단순화
 - 3D 렌더링: [Three.js](https://threejs.org) r128 (MIT)

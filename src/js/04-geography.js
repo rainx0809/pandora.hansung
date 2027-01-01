@@ -123,7 +123,7 @@ const und=new Map(),UB=[1e9,-1e9,1e9,-1e9];
 // 고가 위에 있으면 상판 높이, 아니면 null. y는 지금 발이나 바퀴의 높이
 // 김포공항 3층 출발 고가: 상판, 양쪽 경사로, 청사로 건너가는 통로
 function gdAt(x,z){const u=x-GMP[0]+2112.4,a=GMP[1]-130-z;if(u<-10.4||u>4.1||a<-142||a>126)return null;if(u<-4)return abs(abs(abs(a)-41)-17)<2.1?11.5:null;const r=a<-108?-108-a:a>92?a-92:0;return lerp(11.66,5.12,r/34)}
-const CTW=[27,-157,60],twAt=(x,z)=>hypot(x-GMP[0]+2180-CTW[0],z-GMP[1]+130-CTW[1])<9?5.12+CTW[2]:null;
+const CTW=[27,-157,60],twAt=(x,z)=>{if(T63){const a=x-T63.x,b=z-T63.z;if(abs(a)<24&&abs(b)<24&&abs(a*T63.c-b*T63.s)<21.9&&abs(a*T63.s+b*T63.c)<9.3)return T63.y}return hypot(x-GMP[0]+2180-CTW[0],z-GMP[1]+130-CTW[1])<9?5.12+CTW[2]:null};let T63=null;
 function deckAt(x,z,y){const W=twAt(x,z);if(W!==null&&y>W-2.4)return W;const G=gdAt(x,z);if(G!==null&&y>G-2.4)return G;const u=(x+MX)/GC,v=(z+MZ)/GC,i=floor(u),j=floor(v),f=u-i,g=v-j;let s=0,w=0;const add=(q,k)=>{const d=deck.get(q);if(d!==undefined){s+=d*k;w+=k}};const q=i+j*GW;add(q,(1-f)*(1-g));add(q+1,f*(1-g));add(q+GW,(1-f)*g);add(q+GW+1,f*g);if(w<.01)return null;s/=w;/* 터널 위 언덕을 걷는 사람은 땅을 딛는다 */if(y>s+7.4&&GY[q]>s+4)return null;return y>s-2.4?s:null}
 // 터널 안이면 천장 높이
 const TUN=E.find(e=>e.tn);function tunTop(x,z,y){{const q=gi(x,z);if(und.size&&und.has(q)&&y<GY[q]-1.9)return GY[q]-1.75}if(!TUN)return null;const a=TUN.q[Math.round(TUN.tn[0]/TUN.ds)],b=TUN.q[Math.round(TUN.tn[1]/TUN.ds)];if(hypot(x-(a[0]+b[0])/2,z-(a[1]+b[1])/2)>72)return null;const d=deckAt(x,z,y);return d===null||y>d+7.6||GY[gi(x,z)]<d+2?null:d+6.2}
