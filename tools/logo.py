@@ -38,12 +38,11 @@ ROOT = Path(__file__).resolve().parent.parent
 INK = '#1a0b2b'
 DEF = '<defs><linearGradient id="lgT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a49d8"/><stop offset=".38" stop-color="#a24be0"/><stop offset=".68" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ffb25e"/></linearGradient></defs>'
 # 글자 뒤에 서는 커다란 HS(한성). 안쪽에 남산서울타워와 도시 그림자
-def bigHS():
-    t, b, f = -520, 560, 26
-    h = [(0-f,t,0),(156+f,t,0),(156,t+40,0),(156,-50,0),(286,-50,0),(286,t+40,0),(286-f,t,0),(442+f,t,0),(442,t+40,0),(442,b-40,0),(442+f,b,0),(286-f,b,0),(286,b-40,0),(286,100,0),(156,100,0),(156,b-40,0),(156+f,b,0),(0-f,b,0),(0,b-40,0),(0,t+40,0)]
-    x0, x1 = 506, 952
-    q = [(x0,t,120),(x1-30,t,60),(x1+16,t-14,0),(x1+16,-214,0),(x1-56,-214,0),(x1-74,-372,40),(x0+156,-372,34),(x0+156,-54,34),(x1,-54,120),(x1,b,120),(x0+30,b,60),(x0-16,b+14,0),(x0-16,254,0),(x0+56,254,0),(x0+74,412,40),(x1-156,412,34),(x1-156,96,34),(x0,96,120)]
-    return rp(h) + rp(q)
+def bigHS(): # 장식 없는 굵은 블록, 모서리는 비스듬히 깎는다
+    t, b = -520, 560
+    h = [(-22,t),(176,t),(176,-58),(282,-58),(282,t),(462,t),(462,b),(282,b),(282,112),(176,112),(176,b),(12,b)]
+    q = [(590,t),(976,t),(958,-334),(700,-334),(676,-310),(676,-82),(700,-58),(872,-58),(954,24),(954,478),(872,b),(480,b),(496,374),(752,374),(776,350),(776,136),(752,112),(584,112),(502,30),(502,-432)]
+    return ''.join('M' + 'L'.join(f'{x} {y}' for x, y in l) + 'z' for l in (h, q))
 TW = 'M-420 0Q-200 -40 -84 -150L-30 -190L-24 -560L-52 -600Q-92 -622 -98 -660V-730Q-92 -766 -52 -784V-812H-30V-846H-15L-7 -980L0 -1060L7 -980L15 -846H30V-812H52V-784Q92 -766 98 -730V-660Q92 -622 52 -600L24 -560L30 -190L84 -150Q200 -40 420 0z'
 CITY = ''.join(f'M{x} 580V{560-h}h{w}V580z' for x, w, h in [(-30,50,150),(20,46,250),(66,40,120),(106,60,200),(260,50,130),(310,46,290),(356,50,170),(406,70,230),(490,60,110),(550,46,170),(596,60,90),(656,50,150),(706,60,110),(766,50,190),(816,46,330),(862,50,210),(912,70,270)])
 def rows(L):
@@ -53,7 +52,7 @@ def block(d, sw): # 흰 글자와 하나로 붙은 굵은 테, 오른쪽 아래�
 L3 = rows([('pandora', 0, 0), ('hansung', 64, 218), ('city', 268, 436)])
 H = bigHS()
 def emblem():
-    return f'<clipPath id="lgH"><path d="{H}"/></clipPath><path d="{H}" fill="{INK}" stroke="{INK}" stroke-width="62" transform="translate(9 11)"/><path d="{H}" fill="url(#lgT)"/><g clip-path="url(#lgH)"><circle cx="584" cy="-330" r="66" fill="#ffe08a" opacity=".95"/><path transform="translate(78 20) scale(.48 .48)" d="{TW}" fill="{INK}"/><path d="M270 -190Q330 -300 400 -232Q450 -280 560 -214Q640 -250 700 -180V-20H270z" fill="{INK}" opacity=".55"/><path d="{CITY}" fill="{INK}" opacity=".92"/></g><path d="{H}" fill="none" stroke="#fff" stroke-width="9"/>'
+    return f'<clipPath id="lgH"><path d="{H}"/></clipPath><path d="{H}" fill="{INK}" stroke="{INK}" stroke-width="62" transform="translate(9 11)"/><path d="{H}" fill="url(#lgT)"/><g clip-path="url(#lgH)"><circle cx="800" cy="-428" r="58" fill="#ffe08a" opacity=".95"/><path transform="translate(82 20) scale(.5 .5)" d="{TW}" fill="{INK}"/><path d="M270 -190Q330 -300 400 -232Q450 -280 560 -214Q640 -250 700 -180V-20H270z" fill="{INK}" opacity=".55"/><path d="{CITY}" fill="{INK}" opacity=".92"/></g><path d="{H}" fill="none" stroke="#fff" stroke-width="9"/>'
 logo = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-66 -578 1094 1206" role="img" aria-label="Pandora Hansung City">{DEF}<g stroke-linejoin="round">{emblem()}{block(L3,44)}</g></svg>'
 W, w = word('pandora')
 wm = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -224 {w+40:.0f} 286" role="img" aria-label="Pandora"><path d="{W}" fill="#fff" fill-rule="evenodd"/></svg>'
