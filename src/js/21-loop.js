@@ -1,7 +1,7 @@
 /* ───────── 루프 ───────── */
-const NT=touch?16:36,NP=touch?18:36,NK=touch?12:30;let chT=0,gT=0;let last=0,miniT=0,popT=0;
+const NT=touch?24:56,NP=touch?18:36,NK=touch?12:30;let chT=0,gT=0;let last=0,miniT=0,popT=0;
 function populate(){scan();if(started)keptStep();const t=cars.filter(c=>c.role=='traffic');for(const c of[...cars]){const d=near(c);if(c===P.car||mis&&mis.cars.includes(c))continue;if(c.role=='traffic'&&(d>215||c.hp<=0&&d>60||c.y<WL+.6))rmCar(c);else if(c.role=='parked'&&d>215)park(c);else if(c.role=='left'&&!c.kept&&d>150)rmCar(c);else if(c.role=='cop'&&(d>330||c.hp<=0&&d>45||c.y<WL+.6))rmCar(c)}
-  if(t.length<NT)newTraffic(started?80:12);for(const p of peds)if(p.role=='walk'&&!p.cz&&near(p)>125)placePed(p);if(peds.filter(p=>p.role=='walk'&&!p.cz).length>NP+6){const f=peds.filter(p=>p.role=='walk'&&!p.cz).sort((a,b)=>near(b)-near(a))[0];rmPed(f)}}
+  for(let i=t.length;i<min(NT,t.length+2);i++)newTraffic(started?80:12);for(const p of peds)if(p.role=='walk'&&!p.cz&&near(p)>125)placePed(p);if(peds.filter(p=>p.role=='walk'&&!p.cz).length>NP+6){const f=peds.filter(p=>p.role=='walk'&&!p.cz).sort((a,b)=>near(b)-near(a))[0];rmPed(f)}}
 function sim(dt){DT=dt;clockT+=dt;tod=(tod+dt/(mis?150:30))%24;player(dt);
   for(const c of[...cars]){if(c.role=='traffic'||c.ai)aiDrive(c,dt);else if(c.role=='cop'){if(c.out){c.th=0;c.st=0;c.hb=true;c.sees=true}else copDrive(c,dt);if(c.hp<=0)c.sees=false}else if(c!==P.car){c.th=0;c.hb=c.role!='left'||abs(c.vf)<3}const n=dt>.02?2:1;for(let i=0;i<n;i++)carStep(c,dt/n)}
   carHits();for(const p of[...peds])pedStep(p,dt);if(started){police(dt);mission(dt)}slippers(dt);particles(dt);if(started)nuisance(dt);busStops(dt);for(const c of cars)carDraw(c,dt);
