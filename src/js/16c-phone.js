@@ -63,7 +63,7 @@ const near2=l=>l.map(s=>[s,hypot(s.x-P.x,s.z-P.z)]).sort((a,b)=>a[1]-b[1])[0][0]
 const dst=(x,z)=>{const d=hypot(x-P.x,z-P.z);return d<950?Math.round(d/10)*10+'m':(d/1000).toFixed(1)+'km'};
 const free1=w=>mis?w+'은 임무가 끝난 뒤에 됩니다':wanted?'경찰부터 따돌리세요':'';
 function setWay(x,z,n){way=Object.assign([x,z],{n,u:mis?1:0});routeT=0;news(`${n}, 길 안내를 시작한다`);sfx.coin()}
-const spots2=()=>{const f=i=>near2(SHOPS.filter(s=>s.i==i)),a=[],m=MIS[S.mi];if(m)a.push([`다음 이야기: ${m.n}`,...m.at.p]);const q=[['포장마차',f('식')],['정비소',f('차')],['아지트',f('집')]];for(const[n,s]of q)a.push([n,s.x,s.z]);return a};
+const spots2=()=>{const f=i=>near2(SHOPS.filter(s=>s.i==i)),a=[],m=MIS[S.mi];if(m)a.push([`다음 이야기: ${m.n}`,...m.at.p]);const q=[['포장마차',f('식')],['정비소',f('차')],['아지트',f('집')]];for(const[n,s]of q)a.push([n,s.x,s.z]);const l=nearLot();if(l)a.push(['가까운 주차장',l.x,l.z]);for(const k of S.pk||[])a.push([`세워 둔 ${SPEC[k.t].n}`,k.x,k.z]);return a};
 const near3=()=>LMK.slice().sort((a,b)=>hypot(a[1]-P.x,a[2]-P.z)-hypot(b[1]-P.x,b[2]-P.z));
 const pay=(n,t)=>{if(P.money<n){news('돈이 모자란다');return false}P.money-=n;ledger.unshift([t,-n,hhmm()]);lastMoney=P.money;save();return true};
 const APP={

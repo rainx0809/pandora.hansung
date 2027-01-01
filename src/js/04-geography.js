@@ -98,6 +98,9 @@ const TC=8,TW=2*MX/TC+1,TH=2*MZ/TC+1,TY=new Float32Array(TW*TH),T0=new Float32Ar
  for(const e of E){const m=new Map();for(let k=0;k<e.q.length;k++){const[x,z]=e.q[k],ci=Math.round((x+MX)/TC),cj=Math.round((z+MZ)/TC);for(let j=max(0,cj-6);j<=min(TH-1,cj+6);j++)for(let i=max(0,ci-6);i<=min(TW-1,ci+6);i++){const d=hypot(i*TC-MX-x,j*TC-MZ-z)-e.hw-e.sw,q=i+j*TW,o=m.get(q);if(e.el&&k*e.ds>e.u0&&k*e.ds<e.u1)continue;if(!o||d<o[0])m.set(q,[d,k*e.ds])}}
   for(const[q,[d,s]]of m){const y=roadY(e,s)-.4;if(d<8)cap[q]=min(cap[q],y);if(e.br&&!e.el)continue;const w=1/(max(d,0)+1)**3;sw[q]+=w;sy[q]+=w*y;mw[q]=min(mw[q],d)}}
  for(let q=0;q<TY.length;q++){const ds=dStr(q%TW*TC-MX,floor(q/TW)*TC-MZ);let y=T0[q];if(sw[q]&&ds>19)y=lerp(sy[q]/sw[q],y,ss(8,32,mw[q]));{const x=q%TW*TC-MX,z=floor(q/TW)*TC-MZ;if(lkN(x,z)){const d=lkS(x,z);if(d<14)y=lerp(T0[q],y,ss(3,14,d))}}TY[q]=min(y,cap[q])}}
+// 북촌 언덕: 남동쪽 큰길에서 가회동 31번지 꼭대기로 오르고 서쪽은 삼청동으로 가파르게 떨어진다
+const BKS=.52,BKO=LL(126.9840,37.5825),bkx=u=>BKO[0]+8+(u+17)*BKS,bkz=v=>BKO[1]-10+(v+25)*BKS;let BKN=0;
+for(let j=0;j<TH;j++){const z=j*TC-MZ,v=(z-bkz(0))/BKS;if(v<-215||v>70)continue;for(let i=0;i<TW;i++){const u=(i*TC-MX-bkx(0))/BKS;if(u>-178&&u<80)TY[i+j*TW]+=10.5*ss(-178,-105,u)*(1-ss(-60,80,u))*ss(-215,-160,v)*(1-ss(-100,62,v))}}
 function terr(x,z){const u=clamp((x+MX)/TC,0,TW-1.001),v=clamp((z+MZ)/TC,0,TH-1.001),i=floor(u),j=floor(v),f=u-i,g=v-j,q=i+j*TW,a=TY[q],b=TY[q+1],c=TY[q+TW],d=TY[q+TW+1];return f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g)}
 const GC=2,GW=2*MX/GC+1,GH=2*MZ/GC+1,GY=new Float32Array(GW*GH),GK=new Uint8Array(GW*GH),occ=new Uint8Array(GW*GH);
 const gi=(x,z)=>clamp(Math.round((x+MX)/GC),0,GW-1)+clamp(Math.round((z+MZ)/GC),0,GH-1)*GW;
