@@ -22,7 +22,7 @@ node build.mjs
 | 거리의 사람, 손님, 가게 주인과의 대화 | `src/js/16b-chat.js` |
 | 컷신 카메라, 몸짓, 임무 시작과 끝 연출, 슬로 모션 | `src/js/19b-cinema.js` |
 | 부스터, 묘기 보너스, 거리 사건 | `src/js/19c-action.js` |
-| 거리 사건 더 (손님, 산모, 음주운전, 뺑소니, 돈가방, 강아지, 길거리 공연 등 18가지) | `src/js/19d-events.js` |
+| 거리 사건 더 (손님, 산모, 음주운전, 뺑소니, 돈가방, 강아지, 길거리 공연 등 17가지) | `src/js/19d-events.js` |
 | 돌아다닐 때 구석 3D 지도 (V 키) | `src/js/13b-map3d.js` |
 | 휴대폰 가로 화면(안쪽 창)과 버튼 배치 | `src/page-top.html` |
 | 운전 도움 (`driveIn`), 오토바이에서 날아가는 세기 (`EJECT`) | `src/js/11-player.js` |
