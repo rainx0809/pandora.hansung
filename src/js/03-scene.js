@@ -40,7 +40,7 @@ const WVN=f=>`vec2 wv(vec2 p,float tm){vec2 q=mat2(.8,.6,-.6,.8)*p,r=mat2(.28,.9
 const GN2='float gh(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float gn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);}';
 let lensW=0; // 화면에 맺힌 물기 0..1
 const post=(()=>{if(!HQ||!ren.capabilities.isWebGL2||!ren.extensions.get('EXT_color_buffer_float'))return null;
-  const O={type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter},main=new T.WebGLMultisampleRenderTarget(4,4,O),b=[0,1,2,3].map(()=>new T.WebGLRenderTarget(4,4,{...O,depthBuffer:false}));main.samples=4;
+  const O={type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter},main=new T.WebGLMultisampleRenderTarget(4,4,{...O,stencilBuffer:true}),b=[0,1,2,3].map(()=>new T.WebGLRenderTarget(4,4,{...O,depthBuffer:false}));main.samples=4;
   const cam2=new T.OrthographicCamera(-1,1,1,-1,0,1),sc=new T.Scene(),q=new T.Mesh(new T.PlaneGeometry(2,2));q.frustumCulled=false;sc.add(q);
   const vs='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',mk=(f,x)=>new T.ShaderMaterial({vertexShader:vs,fragmentShader:'varying vec2 u;uniform sampler2D t;'+f,uniforms:{t:{value:null},...x},depthTest:false,depthWrite:false});
   const br=mk('uniform vec2 p;void main(){vec3 c=vec3(0.);for(int x=0;x<2;x++)for(int y=0;y<2;y++)c+=min(texture2D(t,u+(vec2(x,y)*2.-1.)*p).rgb,vec3(6.));c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.95,1.9,l),1.);}',{p:{value:new T.Vector2()}});
@@ -107,8 +107,8 @@ const M=o=>{if(HQ)return new T.MeshStandardMaterial({roughness:.88,metalness:0,e
 const LIT=['#ffd890','#ffc46b','#fff2cf','#bfe0ff','#ffe3a8'];
 function facade(kind){
   const S=512,X2=HQ?2:1,n=kind[0]=='g'?8:4,cw=S/n,win=[],lit=[];
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=x*cw,Y=y*cw,p=kind=='glass'?[X+2,Y+3,cw-4,cw-10]:kind=='glassB'?[X+7,Y+1,cw-14,cw-12]:kind=='apt'?[X+6,Y+22,cw-12,cw-52]:kind=='conc'?[X+3,Y+34,cw-6,cw-66]:[X+24,Y+30,cw-48,cw-62];win.push(p);if(sr()<(n==8?.42:.48))lit.push([p,rp(LIT)])}
-  const map=cv(S*X2,S*X2,g=>{g.scale(X2,X2);g.fillStyle='#fff';g.fillRect(0,0,S,S);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=x*cw,Y=y*cw,p=kind=='glass'?y%2?[X+1.5,Y,cw-3,cw-25]:[X+1.5,Y+4,cw-3,cw-4]:kind=='glassB'?y%2?[X+2,Y,cw-4,cw-7]:[X+2,Y+3,cw-4,cw-3]:kind=='apt'?[X+6,Y+22,cw-12,cw-52]:kind=='conc'?[X+3,Y+34,cw-6,cw-66]:[X+24,Y+30,cw-48,cw-62];win.push(p);if(sr()<(n==8?.42:.48))lit.push([p,rp(LIT)])}
+  const map=cv(S*X2,S*X2,g=>{g.scale(X2,X2);g.fillStyle=n==8?'#8f9ba3':'#fff';g.fillRect(0,0,S,S);if(kind=='glass')for(let y=1;y<n;y+=2){g.fillStyle='#5d6b75';g.fillRect(0,y*cw+cw-24,S,21)}
     if(kind=='brick'){for(let y=0;y<S;y+=11)for(let x=-14;x<S;x+=28){const v=sr()*46|0;g.fillStyle=`rgba(${v},${v*.7|0},${v*.5|0},.22)`;g.fillRect(x+(y/11%2)*14,y,27,10)}g.fillStyle='#0000002a';for(let y=10;y<S;y+=11)g.fillRect(0,y,S,1.5)}
     if(kind=='tile'){g.fillStyle='#00000014';for(let k=0;k<S;k+=16){g.fillRect(k,0,1,S);g.fillRect(0,k,S,1)}}
     for(let k=0;k<n;k++){const r=g.createLinearGradient(0,k*cw,0,k*cw+cw);r.addColorStop(0,'#0000');r.addColorStop(1,kind[0]=='g'?'#0002':'#00000026');g.fillStyle=r;g.fillRect(0,k*cw,S,cw);if(kind=='apt'){g.fillStyle='#0000002e';g.fillRect(0,k*cw+cw-14,S,3);g.fillStyle='#ffffff';g.fillRect(0,k*cw+cw-11,S,11)}if(kind=='conc'){g.fillStyle='#00000022';g.fillRect(0,k*cw+cw-6,S,3)}}
@@ -283,7 +283,7 @@ MAT.media=new T.ShaderMaterial({uniforms:mediaU,fog:true,vertexColors:true,verte
 // 구역별 묶음
 const CH=new Map(),CS=170;let B,bPh=0; // bPh 1: 건물만, 2: 잔부품만 (나머지는 계산하지 않는다)
 const NOP={i:[]};for(const k of Object.getOwnPropertyNames(Batch.prototype))if(k!='constructor')NOP[k]=()=>{};
-function chunk(x,z){const k=floor(x/CS)+','+floor(z/CS);B=CH.get(k);if(!B){B={x:(floor(x/CS)+.5)*CS,z:(floor(z/CS)+.5)*CS};for(const m in MAT){if(bPh&&(m=='det')!=(bPh==2)){B[m]=NOP;continue}B[m]=new Batch();if(['tile','brick','conc','apt','glass','glassB'].includes(m))B[m].fk=m}CH.set(k,B)}return B}
+function chunk(x,z){const k=floor(x/CS)+','+floor(z/CS);B=CH.get(k);if(!B){B={x:(floor(x/CS)+.5)*CS,z:(floor(z/CS)+.5)*CS};for(const m in MAT){if(bPh&&(m=='det')!=(bPh==2)){B[m]=NOP;continue}B[m]=new Batch();if(HQ&&(m=='flat'||m=='det'))B[m].wl=1;if(['tile','brick','conc','apt','glass','glassB'].includes(m))B[m].fk=m}CH.set(k,B)}return B}
 const chunks=[];
 // 작은 것은 가까울 때만 그린다 (m)
 // 불 켜진 큰 창과 현관: 낮에는 방 안이 비치는 유리, 밤에는 따뜻한 불빛
