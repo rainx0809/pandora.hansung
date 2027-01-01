@@ -43,7 +43,8 @@ const FST={},side=(p,t,c,x=0,y=0,z=0,m='flat')=>B[m].prism(p,t,c,0,x,y,z,PI/2);`
 이태원 이슬람사원|g|a|SEOUL CENTRAL MASJID|이슬람 서울중앙성원
 한남 미술관|p|0|HANNAM MUSEUM OF ART
 용산 큐브빌딩|p|0|YONGSAN CUBE
-여의도 붉은 기둥 백화점|p|0|YEOUIDO DEPARTMENT STORE|여의도 백화점
+파크원|p|0|PARC1
+LG트윈타워|p|0|LG TWIN TOWERS
 여의도 국제금융타워|p|0|IFC YEOUIDO
 코엑스|p|0|COEX
 고속버스터미널|p|0|EXPRESS BUS TERMINAL

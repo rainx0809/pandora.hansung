@@ -80,7 +80,7 @@ const BS={bus:1,ebus:1,sbus:1,dbus:1,mbus:1,tbus:1,gbus:1},BL={bus:1,ebus:1,sbus
 const wheelZ=(t,L)=>BODY[t].wz||(BS[t]?[L*.327,-L*.288]:[L*.31,-L*.31]);
 // 실내 배치: 문, 좌석, 운전대 위치. 모형과 사람 자세가 함께 쓴다
 const cabC={};
-function cabin(t){if(cabC[t])return cabC[t];if(RCAR[t])return cabC[t]=rcCabin(t);const B=BODY[t];if(!B)return null;const s=SPEC[t],h=(B.L||s.L)/2,oz=B.oz||0,top=max(...B.roof.map(p=>p[1])),z0=B.roof[0][0]*h,z1=B.roof[B.roof.length-1][0]*h,wf=wheelZ(t,s.L)[0],d0=B.door?B.door[0]*h:t=='super'?B.pil[0][1]*h:(B.pil[0][0]+B.pil[0][1])/2*h,d1=B.door?B.door[1]*h:min(wf-.44,z1-.04),rec=t=='super'?.42:B.hip?.08:.2,hy=B.hip||top-.08-.865*cos(rec),cz=TXV[t]?TXV[t].zf-1.13:0,hz=cz||(BS[t]?d0+.12:d0+.3),x=BS[t]?min(.72,s.w*.29):s.w*.215,fl=BS[t]?.72:min(B.y0+.09,hy-.11);
+function cabin(t){if(cabC[t])return cabC[t];if(SPEC[t].gse)return cabC[t]=GSK[SPEC[t].gse].K;if(RCAR[t])return cabC[t]=rcCabin(t);const B=BODY[t];if(!B)return null;const s=SPEC[t],h=(B.L||s.L)/2,oz=B.oz||0,top=max(...B.roof.map(p=>p[1])),z0=B.roof[0][0]*h,z1=B.roof[B.roof.length-1][0]*h,wf=wheelZ(t,s.L)[0],d0=B.door?B.door[0]*h:t=='super'?B.pil[0][1]*h:(B.pil[0][0]+B.pil[0][1])/2*h,d1=B.door?B.door[1]*h:min(wf-.44,z1-.04),rec=t=='super'?.42:B.hip?.08:.2,hy=B.hip||top-.08-.865*cos(rec),cz=TXV[t]?TXV[t].zf-1.13:0,hz=cz||(BS[t]?d0+.12:d0+.3),x=BS[t]?min(.72,s.w*.29):s.w*.215,fl=BS[t]?.72:min(B.y0+.09,hy-.11);
   const S=[[x,hy,hz],[-x,hy,hz]];const back=B.bk||0;if(back)S.push([x,hy+.02,back],[-x,hy+.02,back]);if(BS[t])S.length=1;
   return cabC[t]={h,oz,top,z0,z1,d0,d1,rec,hy,hz,x,fl,S,back,sw:[x,hy+.27,hz+.4]}}
 // 모서리가 둥근 상자
@@ -162,7 +162,7 @@ function interior(t,K,bt,G){const[sc,dc]=INT[t]||[0x5a5550,0x26282c],b=bt('trim'
     const zm=lerp(d0,d1,.4),p=G.sec(zm)[floor(G.k4*.6)];rb(D,q*(p[0]-.12),p[1]-.02,zm,.09,.06,.42,dc);rb(DC,q*(p[0]-.09),p[1]+.09,zm+.2,.02,.03,.11,0xd3d8db)}}
 const partC={};
 // mode 0: 멀리 있는 차, 1: 가까운 차, 2: 문을 따로 움직이는 차
-function carParts(t,c,hi){if(TXV[t])return txGeo(t)[hi];if(RCAR[t])return rcGeo(t)[hi];if(BODY[t]){const k=t+(hi?1:0),o=partC[k]||(partC[k]=loft(t,hi?1:0));return o[hi]}if(SPEC[t].rk){const k=t+(hi?1:0);return partC[k]||(partC[k]=t=='kick'?kickParts(hi):bikeParts(t,hi?1:0))}const k=t+c;return partC[k]||(partC[k]=carGeo(t,c).map((g,i)=>({m:i?'light':'vpaint',s:'',g})))}
+function carParts(t,c,hi){if(SPEC[t].gse)return gseParts(SPEC[t].gse);if(TXV[t])return txGeo(t)[hi];if(RCAR[t])return rcGeo(t)[hi];if(BODY[t]){const k=t+(hi?1:0),o=partC[k]||(partC[k]=loft(t,hi?1:0));return o[hi]}if(SPEC[t].rk){const k=t+(hi?1:0);return partC[k]||(partC[k]=t=='kick'?kickParts(hi):bikeParts(t,hi?1:0))}const k=t+c;return partC[k]||(partC[k]=carGeo(t,c).map((g,i)=>({m:i?'light':'vpaint',s:'',g})))}
 // 바퀴: 타이어 단면을 돌리고 휠 살, 디스크, 볼트를 붙인다
 function wheelGeo(hi){const n=hi?40:14,lat=(p,k)=>{const g=new T.LatheGeometry(p.map(v=>new T.Vector2(...v)),n);g.rotateZ(PI/2);return g},t=new Batch(),r=new Batch();t.geo(lat([[.225,-.105],[.27,-.122],[.318,-.115],[.336,-.09],[.341,-.04],[.341,.04],[.336,.09],[.318,.115],[.27,.122],[.225,.105]]),0,0,0,0x1a1a1c);
   if(hi)for(let i=0;i<40;i++){const a=i/40*6.2832;t.box(0,cos(a)*.336-.004,sin(a)*.336,.19,.012,.018,0x101012)}

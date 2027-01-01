@@ -4,7 +4,7 @@ function key(k){if(cine){if(k=='Space'||k=='KeyE'||k=='Escape'||k=='Enter')if(!c
   if(k=='Escape'||k=='KeyM')return pause(!paused);if(P.down>0||P.fly)return;
   if(k=='KeyE'){if(use)use.fn();else if(P.car)leave();else{const c=nearCar();if(c)enter(c)}}
   if(k=='KeyF'&&!P.car||k=='KeyF'&&P.wpn)punch();if(k=='Digit1')P.wpn=0;if(k=='Digit2'||k=='KeyG'){if(S.gun)P.wpn=k=='KeyG'?1-P.wpn:1;else news('아직 총이 없다')}if(k=='KeyV')M3.next();if(k=='KeyC')cinToggle();if(k=='KeyQ')toss();if(k=='KeyT')call();if(k=='KeyR'&&P.car){radio=(radio+1)%4;rS=0;$('radio').textContent=ST[radio]}
-  if(k=='KeyL')lampKey()}
+  if(k=='KeyL')lampKey();if(k=='KeyX')forkKey()}
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey)return;if(started&&['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code)&&!paused)e.preventDefault();if(!e.repeat){K[e.code]=true;key(e.code)}});addEventListener('keyup',e=>K[e.code]=false);addEventListener('blur',()=>{for(const k in K)K[k]=false});
 const cvs=$('v');let drag=null;const look=(x,y)=>{const k=opt.sens/100;cy-=x*.0026*k;cp=clamp(cp+y*.0022*k*(opt.inv?-1:1),-.25,1.1);lookT=0};
 cvs.addEventListener('pointerdown',e=>{if(cine){if(!cine.live)skip();return}if(!started||paused)return;if(e.pointerType=='mouse'){if(fon){closeFon();return}if(document.pointerLockElement){if(e.button==0){if(shotM)snapQ=1;else punch()}return}try{const p=cvs.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch{}}if(e.pointerType!='touch')drag={id:e.pointerId,x:e.clientX,y:e.clientY}});

@@ -134,7 +134,7 @@
 
  // ── 국회의사당 ── 넓은 돌기단 위에 팔각기둥 스물넷, 그 위에 청록빛 큰 돔
  {const c=0xa59d8b,k=0xb3ab99,d2=0x8f887a;const G=site('AS',{no:(x,z)=>{const u=x*.786-z*.618,v=x*.618+z*.786;return v>10&&abs(u)<(v<62?30:20)},lm:[['국회의사당','fount'],['국회도서관','lawn']],gate:['국회의사당','gate',.667,26],tr:[0,2,1,2,3],cr:[['fount',10,8,10],['lawn',16,12,10],['mem',5,8,5]]},{
-   1:(e,Q)=>{const ry=.667,o=obb(e,ry),Y=5;o.x+=3.7;o.z+=4.7;later(o.x,o.z,ry,Y,()=>{const w=62,d=42,y0=3.2,H=17;
+   1:(e,Q)=>{const ry=.667,o=obb(e,ry),Y=5;o.x+=3.7;o.z+=4.7;skyAt(o.x,o.z,ry,Y,()=>{const w=62,d=42,y0=3.2,H=17;
      // 기단과 앞뒤 큰 계단
      B.gr.box(0,-5,0,w+16,5+y0,d+14,0xc9c2b2,0,3.2);box(0,y0-.2,0,w+17,.4,d+15,k);for(let i=0;i<9;i++)for(const s of[-1,1])box(0,-3,s*(d/2+7+(9-i)*.75),30,3+y0*(i+1)/9.5,.8,i%2?0xa39c8c:0xafa898);for(const s of[-1,1])for(const q of[-1,1])box(s*16,-3,q*(d/2+10.4),2,3+y0+.8,8,c);
      // 몸체: 유리와 세로 돌띠

@@ -117,7 +117,8 @@ for(const e of E)for(let s=0;s<=e.L;s+=1.4){const p=at(e,s);for(let o=-(e.hw+e.s
 // 고가 위에 있으면 상판 높이, 아니면 null. y는 지금 발이나 바퀴의 높이
 // 김포공항 3층 출발 고가: 상판, 양쪽 경사로, 청사로 건너가는 통로
 function gdAt(x,z){const u=x-GMP[0]+2112.4,a=GMP[1]-130-z;if(u<-10.4||u>4.1||a<-142||a>126)return null;if(u<-4)return abs(abs(abs(a)-41)-17)<2.1?11.5:null;const r=a<-108?-108-a:a>92?a-92:0;return lerp(11.66,5.12,r/34)}
-function deckAt(x,z,y){const G=gdAt(x,z);if(G!==null&&y>G-2.4)return G;const u=(x+MX)/GC,v=(z+MZ)/GC,i=floor(u),j=floor(v),f=u-i,g=v-j;let s=0,w=0;const add=(q,k)=>{const d=deck.get(q);if(d!==undefined){s+=d*k;w+=k}};const q=i+j*GW;add(q,(1-f)*(1-g));add(q+1,f*(1-g));add(q+GW,(1-f)*g);add(q+GW+1,f*g);if(w<.01)return null;s/=w;return y>s-2.4?s:null}
+const CTW=[27,-157,60],twAt=(x,z)=>hypot(x-GMP[0]+2180-CTW[0],z-GMP[1]+130-CTW[1])<9?5.12+CTW[2]:null;
+function deckAt(x,z,y){const W=twAt(x,z);if(W!==null&&y>W-2.4)return W;const G=gdAt(x,z);if(G!==null&&y>G-2.4)return G;const u=(x+MX)/GC,v=(z+MZ)/GC,i=floor(u),j=floor(v),f=u-i,g=v-j;let s=0,w=0;const add=(q,k)=>{const d=deck.get(q);if(d!==undefined){s+=d*k;w+=k}};const q=i+j*GW;add(q,(1-f)*(1-g));add(q+1,f*(1-g));add(q+GW,(1-f)*g);add(q+GW+1,f*g);if(w<.01)return null;s/=w;return y>s-2.4?s:null}
 function hgt(x,z,y){if(x<SWC[0]+56&&z<SWC[1]+14&&x>SWC[0]-56&&z>SWC[1]-14)return SWY;if(y!==undefined){const d=deckAt(x,z,y);if(d!==null)return d}const u=clamp((x+MX)/GC,0,GW-1.001),v=clamp((z+MZ)/GC,0,GH-1.001),i=floor(u),j=floor(v),f=u-i,g=v-j,q=i+j*GW;return lerp(lerp(GY[q],GY[q+1],f),lerp(GY[q+GW],GY[q+GW+1],f),g)}
 const foot=(x,z,y)=>hgt(x,z,y)+(GK[gi(x,z)]==1&&(y===undefined||deckAt(x,z,y)===null)?.17:.04);
 const inRiver=(x,z,y)=>(y===undefined||deckAt(x,z,y)===null)&&!GK[gi(x,z)]&&hgt(x,z)<WL+.5;

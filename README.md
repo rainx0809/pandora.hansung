@@ -81,6 +81,9 @@ node build.mjs
 | 추가 승용차, 작업차, 버스 | `src/js/07b2-morecars.js` |
 | 사람 모델 (`people.js`) | 입히고 움직이기 `src/js/09-people.js`, 만들기 `tools/people` (Microsoft Rocketbox, MIT. `tools/people/LICENSE-Rocketbox.md`) |
 | 경적, 전조등 | `src/js/17c-horn-lamp.js` |
+| 김포공항 비행장, 관제탑, 작업차 모양과 제원 (`GSK`) | `src/js/07-airfield.js` |
+| 여의도 파크원, IFC, LG트윈타워와 멀리서도 보이는 건물 묶음 (`skyl`) | `src/js/07-b-yeouido.js` |
+| 작업차 움직임과 타기, 지게발, 출입문, 관제탑 승강기 | `src/js/16e-air2.js` |
 | 시내버스 모델 (`buses.js`) | 입히기, 실내, 접이문 `src/js/07b4-buses.js`, 만들기 `tools/cars/bus.mjs` |
 | 차 모델 (`cars.js`) | 입히기 `src/js/07b3-realcars.js`, 만들기 `tools/cars` (실제 차 모형. 만든 사람과 이용 조건은 `tools/cars/CREDITS.md`) |
 | 걷고 달리는 발 (디딘 발을 바닥에 고정) | `src/js/09a-gait.js` |
