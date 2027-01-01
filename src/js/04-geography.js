@@ -130,6 +130,8 @@ const TUN=E.find(e=>e.tn);function tunTop(x,z,y){{const q=gi(x,z);if(und.size&&u
 function hgt(x,z,y){if(x<SWC[0]+56&&z<SWC[1]+14&&x>SWC[0]-56&&z>SWC[1]-14)return SWY;if(y!==undefined){const d=deckAt(x,z,y);if(d!==null)return d}const u=clamp((x+MX)/GC,0,GW-1.001),v=clamp((z+MZ)/GC,0,GH-1.001),i=floor(u),j=floor(v),f=u-i,g=v-j,q=i+j*GW;if(y!==undefined&&x>UB[0]&&x<UB[1]&&z>UB[2]&&z<UB[3]){const h=k=>{const b=und.get(k);return b!==undefined&&y<GY[k]-1.9?b:GY[k]};return lerp(lerp(h(q),h(q+1),f),lerp(h(q+GW),h(q+GW+1),f),g)}return lerp(lerp(GY[q],GY[q+1],f),lerp(GY[q+GW],GY[q+GW+1],f),g)}
 const foot=(x,z,y)=>hgt(x,z,y)+(GK[gi(x,z)]==1&&(y===undefined||deckAt(x,z,y)===null)?.17:.04);
 let LAKE=null; // 일감호 (07-c-0lake.js)
+function pondMesh(m0,A,y){const s=new T.Shape(A.map(p=>new T.Vector2(p[0],-p[1]))),t=new T.DataTexture(new Uint8Array([118,0,0,255]),1,1,T.RGBAFormat);t.needsUpdate=true;const m=m0.clone();m.uniforms={...m0.uniforms,dt:{value:t}};m.fragmentShader=m0.fragmentShader.replace('mix(1.,.38,','mix(.34,.16,')/* 바람이 적은 물이라 물결이 잔잔하다 */;const g=new T.Mesh(new T.ShapeGeometry(s),m),a=A.map(p=>p[0]),b=A.map(p=>p[1]);g.rotation.x=-PI/2;g.position.y=y;g.updateMatrix();g.matrixAutoUpdate=false;scene.add(g);chunks.push({g,x:(min(...a)+max(...a))/2,z:(min(...b)+max(...b))/2,r:FAR+110})}
+const PONDS=[]; // 한강과 같은 물을 깔 연못 [윤곽, 높이, 섬]
 const wlAt=(x,z)=>LAKE&&LAKE.near(x,z)?LAKE.y:WL,inRiver=(x,z,y)=>LAKE&&LAKE.near(x,z)?hgt(x,z)<LAKE.y+.1&&LAKE.d(x,z)>.3:(y===undefined||deckAt(x,z,y)===null)&&!GK[gi(x,z)]&&hgt(x,z)<WL+.5;
 
 

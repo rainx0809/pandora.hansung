@@ -35,6 +35,6 @@
    B.gr.poly([[BW,ar(s0),z0],[BW,ar(s1),z1],[-BW,ar(s1),z1],[-BW,ar(s0),z0]],[0,-1,0],col(0x6f695e),[[0,0],[0,.3],[1,.3],[1,0]])}});
  function beam2L(x,y0,z0,y1,z1){B.gr.poly([[x-.12,y0,z0],[x-.12,y1,z1],[x+.12,y1,z1],[x+.12,y0,z0]],[0,1,0],col(0xb3ab98),[[0,0],[0,.3],[.1,.3],[.1,0]]);for(const e of[-1,1]){const q=[[x+e*.12,y0-.14,z0],[x+e*.12,y1-.14,z1],[x+e*.12,y1,z1],[x+e*.12,y0,z0]];B.gr.poly(e>0?q.reverse():q,[e,0,0],col(0xa39b88),[[0,0],[.3,0],[.3,.1],[0,.1]])}}
  for(const e of[-1,1])for(let i=0;i<3;i++){const s=(i+.5)*BL/3;setP(a[0]+bx*s-bz*e*(BW+.1),up(s),a[1]+bz*s+bx*e*(BW+.1),atan2(bx,bz));addCol(0,0,.3,BL/3,1);XF=null}
+ PONDS.push([A,y]);
  LAKE={near:(x,z)=>x>X0-9&&x<X1+9&&z>Z0-9&&z<Z1+9,d,J,y,Y0,W:(u,v)=>w([[u,v]])[0],
-  mesh(m0){const s=new T.Shape(A.map(p=>new T.Vector2(p[0],-p[1]))),t=new T.DataTexture(new Uint8Array([118,0,0,255]),1,1,T.RGBAFormat);t.needsUpdate=true;const m=m0.clone();m.uniforms={...m0.uniforms,dt:{value:t}};m.fragmentShader=m0.fragmentShader.replace('mix(1.,.38,','mix(.34,.16,')/* 바람이 적은 호수라 물결이 잔잔하다 */;const g=new T.Mesh(new T.ShapeGeometry(s),m);g.rotation.x=-PI/2;g.position.y=y;g.updateMatrix();g.matrixAutoUpdate=false;scene.add(g);chunks.push({g,x:(X0+X1)/2,z:(Z0+Z1)/2,r:FAR+110})},
   map(g){const f=(P,c)=>{g.fillStyle=c;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()};f(A,'#68b2d6');f(I,'#a5cc86')}}}

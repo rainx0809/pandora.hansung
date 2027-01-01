@@ -68,7 +68,7 @@ const water=new T.Mesh(new T.PlaneGeometry(9600,8000,96,80),new T.ShaderMaterial
  #include <tonemapping_fragment>
  #include <encodings_fragment>
  ${HQ?'gl_FragColor.a=1./gl_FragCoord.w;':''}}`}));
-let nearW=true;water.rotation.x=-PI/2;water.position.set(0,WL,0);scene.add(water);LAKE&&LAKE.mesh(water.material);
+let nearW=true;water.rotation.x=-PI/2;water.position.set(0,WL,0);scene.add(water);PONDS.forEach(p=>pondMesh(water.material,...p));
 flush();
 // 나무: 덩어리 잎
 {// 잎 뭉치 그림을 붙인 판을 구면에 심은 나무 (잎마다 알파 텍스처)
