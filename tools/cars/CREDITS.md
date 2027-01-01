@@ -103,3 +103,17 @@ CC BY-SA 4.0인 `p911`과 `venue`는 바꾼 모형도 같은 조건(CC BY-SA 4.0
 | `b_cb` | [City Bus](https://sketchfab.com/3d-models/dd99ebfc07e54d4fa674fd07b4bbef92) | polylabs1 | CC BY 4.0 |
 | `q16` | [Bus](https://sketchfab.com/3d-models/9237e918de35460baf2568e3e3467b5f) | m4cgregor | CC BY 4.0 |
 | `q18` | [Bus](https://sketchfab.com/3d-models/cc159e95590b49999c6e08793eb0a76a) | businessyuen | CC BY 4.0 |
+
+## 공항 작업차
+
+`gse.js`에 든 공항 작업차 모형이다. Sketchfab에 올라온 작품을 [Objaverse](https://huggingface.co/datasets/allenai/objaverse)에서 받아 면을 줄이고, 지게차의 지게발을 나누고, 급유차 뒤의 글씨를 바꿨다.
+
+| 이름 | 작품 | 만든 사람 | 이용 조건 |
+|---|---|---|---|
+| `tug` 견인차와 토잉카 | [Aircraft tractor lowpoly model](https://sketchfab.com/3d-models/2e9a078c365243c888f4c70f85be7b85) | menX1151 | CC BY 4.0 |
+| `fork` 지게차 | [Forklift](https://sketchfab.com/3d-models/ce8b2c714b2f472bbac58c6eab088ba2) | ezbreneman | CC BY 4.0 |
+| `food` 기내식차 | [Airport Catering Truck](https://sketchfab.com/3d-models/289f4e2cfa3f4722b0476b1fc37681d8) | spot1studios | CC BY 4.0 |
+| `fuel` 급유차 | [Airport Fuel Truck](https://sketchfab.com/3d-models/15a96ac34ece464480a9b8620dc3a3d3) | nguyentuannghia17a | CC BY 4.0 |
+| `cart` 수하물 수레 | [Airport baggage equipment (cart) lowpoly](https://sketchfab.com/3d-models/7ae8444bb5044376a04ee7bb0664ff39) | menX1151 | CC BY 4.0 |
+| `dolly` 화물 받침대 | [AIRPORT GROUND LEVEL SUPPORT DOLLIES](https://sketchfab.com/3d-models/a8f78d2c15044ea38c5a8fd26a8428fa) | killer456 | CC BY 4.0 |
+| `gpu` 지상 발전기 | [GPU (Airport Ground Power Unit)](https://sketchfab.com/3d-models/b18e62dda2e04e97a95312bb6a284f1c) | omri_ha_muglob | CC BY 4.0 |
