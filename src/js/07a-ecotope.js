@@ -44,7 +44,7 @@ const isGreen=(x,z)=>{if(SP.sev&&abs(x-SP.sev.p[0])<50&&z-SP.sev.p[1]>-20&&z-SP.
 let TSH=null;const shade=(x,z)=>{if(!TSH){TSH=new Set();for(const l of TR)for(const t of l)TSH.add(Math.round(t[0]/5)+Math.round(t[1]/5)*9973)}return TSH.has(Math.round(x/5)+Math.round(z/5)*9973)};
 const ecoM=new Map();
 function ecoAt(x,z){const i=floor(x/3),j=floor(z/3),k=i+j*99991;let e=ecoM.get(k);if(e!==undefined)return e;if(ecoM.size>60000)ecoM.clear();x=(i+.5)*3;z=(j+.5)*3;const near1=(r,f)=>{for(let n=0;n<8;n++)if(f(x+cos(n*.785)*r,z+sin(n*.785)*r))return true;return false},y=hgt(x,z),rv=dRiv(x,z),rd=near1(4,(a,b)=>GK[gi(a,b)]);
-  if(rv<116&&y<3.2)e=y<WL+2.3||near1(9,(a,b)=>inRiver(a,b))?'shore':rd?'verge':'flood';else if(dStr(x,z)<24)e='stream';
+  if(rv<116&&y<3.2)e=y<WL+2.3||near1(9,(a,b)=>inRiver(a,b))?'shore':rd?'verge':'flood';else if(dStr(x,z)<24)e='stream';else if(hjAt(x,z)){const v=abs(hjAt(x,z).v);e=v<6?'stream':v>13?'verge':'park'}
   else if(y>13&&occ[gi(x,z)]!=4||y>24)e=near1(9,(a,b)=>GK[gi(a,b)])?'edge':y>70&&vn(x*.02,z*.02)>.55?'ridge':'wood';else e=rd?'verge':shade(x,z)?'bed':'park';ecoM.set(k,e);return e}
 function grassStep(dt){windU.value+=dt;const on=touch||gfx.q>0;for(const k in FLORA)FLORA[k].m.visible=on&&FLORA[k].c>0;if(!on||hypot(P.x-gx0,P.z-gz0)<(touch?4:7))return;gx0=P.x;gz0=P.z;
   const X=grassStep.X,q=grassStep.q,U=grassStep.U,v=grassStep.v,s=grassStep.s,k=grassStep.k,R=touch?15:gfx.q>1?40:26,st=touch?1:.8;for(const a in FLORA)FLORA[a].c=0;

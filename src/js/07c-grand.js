@@ -45,7 +45,7 @@ function grand(w,d,h,x,z){const c=rp(GC1),st=rp(ST1),G=rp(['glass','glassB','gla
   for(let i=0;i<n;i++){const x=-w/2+(i+.5)*w/n;dt(x,.35+pod*.62,d/2+.2,w/n-.75,.16,.2,LWR.mt);for(const q of[-.25,0,.25])dt(x+q*(w/n-.8),.35,d/2+.18,.07,pod*.62,.14,LWR.mt);dt(x,.35+pod*.3,d/2+.18,w/n-.8,.06,.12,LWR.mt)}for(let i=0;i<=n;i++){dt(-w/2+i*w/n,.3,d/2+.3,1.05,.7,1.05,0x8f897e);dt(-w/2+i*w/n,pod-.7,d/2+.3,1.1,.5,1.1,st)}
   B.flat.box(w*.33,.1,d/2+3.4,2.6,1.25,.45,LWR.mt);dt(w*.33,.6,d/2+3.64,1.9,.16,.03,0xd9c08a);dt(w*.33,.95,d/2+3.64,1.4,.1,.03,0xd9c08a)}
 // 고층 아파트: 판상형과 네 날개 탑상형. 옥상 조형물에 불이 들어온다
-function aptHi(w,d,h){const c=rp([0x4a6a94,0x8a5a48,0x4f7f68,0x9a7a44,0x5a5f6a,0x2f4a6a]),b=rp([0xcfcabd,0xc4bba9,0xc9c7c0,0xb7bfc2]),no=101+floor(sr()*18),li=rp([0xffd9a0,0xffffff,0x9fd8ff]);
+function aptHi(w,d,h){let c=rp([0x4a6a94,0x8a5a48,0x4f7f68,0x9a7a44,0x5a5f6a,0x2f4a6a]),b=rp([0xcfcabd,0xc4bba9,0xc9c7c0,0xb7bfc2]),no=101+floor(sr()*18),li=rp([0xffd9a0,0xffffff,0x9fd8ff]);if(XF&&mjN(XF.x,XF.z)<330){c=0x7f8a96;b=0xa9aeb2}
   const crown=(X,Z,W,D)=>{B.flat.box(X,h,Z,W+.8,.9,D+.8,0xc4c0b5);for(const s of[-1,1]){B.flat.box(X+s*W*.42,h,Z,1,7,D*.9,c);B.neon.box(X+s*W*.42,h+7,Z,1.2,.22,D*.92,li)}B.flat.box(X,h+6,Z,W*.86,1,D*.35,c);B.neon.box(X,h+5.85,Z,W*.8,.14,D*.3,li);B.flat.box(X,h,Z,W*.4,4,D*.6,0xc9c4b9)};
   const legs=(X,Z,W,D)=>{B.flat.box(X,-6,Z,W,6.2,D,0x9b948a);const n=max(2,Math.round(W/5));for(let i=0;i<=n;i++)for(const s of[-1,1])B.flat.box(X-W/2+.6+i*(W-1.2)/n,.1,Z+s*(D/2-.6),1.1,4,1.1,0xb7a48c);B.flat.box(X,.1,Z,W*.7,4,D*.5,0x8d867b);B.flat.box(X,4,Z,W+.5,.5,D+.5,0xb7a48c)};
   const num=(X,Z,ry)=>sub(X,Z,ry,()=>{[...''+no].forEach((q,i)=>B.num.wall((i-1)*2.1,h-9,.06,2,3.4,0,0xffffff,[[q/10,0],[(+q+1)/10,0],[(+q+1)/10,1],[q/10,1]]))});

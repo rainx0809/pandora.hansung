@@ -45,7 +45,9 @@ node build.mjs
 | 도로표지(방향, 도로명, 속도·주차금지 등) | `src/js/05-signs.js` |
 | 상가와 빌라 양식, 옥상, 난간, 큰 창 | `src/js/07-a-lowrise.js` |
 | 추가 차종 26종 (제원·차체·덧붙임) | `src/js/07b2-morecars.js` |
-| 경희대, 서강대, 한양대, 명지대, 국립중앙박물관, 국회 건물 | `src/js/07-campus2.js` |
+| 경희대, 서강대, 한양대, 국립중앙박물관, 국회 건물 | `src/js/07-campus2.js` |
+| 명지대 인문캠퍼스와 둘레 골목, 아파트 | `src/js/07-c-myongji.js` |
+| 홍제천, 백련시장 | `src/js/06d-hongje.js`, `07-c-hongje.js`, `07-c-baekryeon.js` |
 | 위 여섯 곳의 배치 자료 (© OpenStreetMap contributors, ODbL) | `src/js/03d-campus-maps.js` |
 | 청계천 물길과 청계광장 | `src/js/06c-cheong.js`(자리, 높이), `07-c-cheong.js`(그림) |
 | 롯데월드, 매직아일랜드, 석촌호수, 남대문경찰서 | `src/js/07-c-lotte.js`, 움직이는 놀이기구 `07-g-lotte.js` |
@@ -108,5 +110,6 @@ node build.mjs
 
 - 지하철역 좌표: [nemorize](https://gist.github.com/nemorize/ac5f39ff62b6bf82dc496d10c69b2b46) (CC0 1.0)
 - 지하철 노선과 역 위치, 영문 이름: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [korea-mcp](https://www.npmjs.com/package/korea-mcp)(MIT)가 정리한 자료에서 골라 `src/js/04b-subway-data.js`에 담았다
+- 명지대 건물 윤곽, 둘레 골목과 아파트, 홍제천 물길: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 한강과 하천 물길: [southkorea/seoul-maps](https://github.com/southkorea/seoul-maps) (Apache 2.0)의 행정구역 경계에서 추출해 단순화
 - 3D 렌더링: [Three.js](https://threejs.org) r128 (MIT)
