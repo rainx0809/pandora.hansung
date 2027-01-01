@@ -53,10 +53,10 @@
    setP(X0+42,5,Z0,PI/2);const W=172;term(W,16.4,26,46,'김포국제공항','국내선');const[cx,cz]=xw(0,0);LMK.push(['김포공항',cx+18,cz]);CROWD.push({x:xw(0,20)[0],z:cz,s:XF.s,c:XF.c,a:40,b:2,n:12});
    setP(X0+42,5,Z0+119,PI/2);term(46,13.6,25,0,'국제선 청사','국제선');mapB.push([X0+42,Z0+119,25,46,0]);
    // 3층 출발 고가도로와 양쪽 경사로
-   setP(X0+42,5,Z0,PI/2);{const y=6.6,A=-108,C=92,z=25.6,dk=0x55585b,pr=0xdfe2e2;box((A+C)/2,y-.9,z,C-A,.9,8.4,0xbfc3c4);box((A+C)/2,y,z,C-A,.06,7.6,dk);for(let i=0;i<(C-A)/9;i++)B.mark.flat(A+4+i*9,y+.1,z,3.6,.16,0xf4f4f2);const br=[-58,-24,24,58],rail=(a,b,q)=>{box((a+b)/2,y,z+q*4.05,b-a,.9,.28,pr);box((a+b)/2,y+.9,z+q*4.05,b-a,.1,.1,0x8f979c);XF.y+=y;colUp=1;addCol((a+b)/2,z+q*4.1,b-a,.3,1.2);colUp=0;XF.y-=y};rail(A,C,1);[A,...br,C].forEach((v,i,l)=>{if(i<5)rail(v+(i?2.1:0),l[i+1]-(i<4?2.1:0),-1)});
+   setP(X0+42,5,Z0,PI/2);{const y=6.6,A=-108,C=92,z=25.6,dk=0x55585b,pr=0xdfe2e2;box((A+C)/2,y-.9,z,C-A,.9,8.4,0xbfc3c4);B.flat.poly([[A,y-.91,z-4.2],[C,y-.91,z-4.2],[C,y-.91,z+4.2],[A,y-.91,z+4.2]],[0,-1,0],col(0xa9adae));box((A+C)/2,y,z,C-A,.06,7.6,dk);for(let i=0;i<(C-A)/9;i++)B.mark.flat(A+4+i*9,y+.1,z,3.6,.16,0xf4f4f2);const br=[-58,-24,24,58],rail=(a,b,q)=>{box((a+b)/2,y,z+q*4.05,b-a,.9,.28,pr);box((a+b)/2,y+.9,z+q*4.05,b-a,.1,.1,0x8f979c);XF.y+=y;colUp=1;addCol((a+b)/2,z+q*4.1,b-a,.3,1.2);colUp=0;XF.y-=y};rail(A,C,1);[A,...br,C].forEach((v,i,l)=>{if(i<5)rail(v+(i?2.1:0),l[i+1]-(i<4?2.1:0),-1)});
     for(let i=0;i<=11;i++){const a=A+6+i*(C-A-12)/11;cyl(.75,.75,y-1.6,a,0,z,0xc3c6c6);box(a,y-1.7,z,1.5,.85,7,0xc3c6c6);addCol(a,z,1.5,1.5,y-.9);if(i%2){box(a,y+.9,z+4.05,.14,5,.14,0x8f979c);B.neon.box(a,y+5.9,z+3.3,.3,.12,1.7,0xfff0cf)}}
-    for(const s of[-1,1]){const e=s<0?A:C,l=34,p=[[e,y],[e+s*l,.12]],q=(y0,y1,z1,z2,c,m='flat')=>B[m].poly([[e,y+y0,z1],[e+s*l,.12+y1,z1],[e+s*l,.12+y1,z2],[e,y+y0,z2]],[0,1,0],col(c));q(.05,.05,z-4,z+4,dk);for(const t of[-1,1]){B.flat.poly([[e,0,z+t*4.1],[e+s*l,0,z+t*4.1],[e+s*l,.9,z+t*4.1],[e,y+.9,z+t*4.1]],[0,0,t],col(pr));B.flat.poly([[e,0,z+t*3.9],[e+s*l,0,z+t*3.9],[e+s*l,.9,z+t*3.9],[e,y+.9,z+t*3.9]],[0,0,-t],col(pr))}for(let k=0;k<8;k++){const m=e+s*l*(k+.5)/8;for(const t of[-1,1])addCol(m,z+t*4.12,l/8,.24,y*(1-k/8)+.9);if(k<7)addCol(m,z,l/8,7.8,y*(1-(k+1)/8)-.2)}}
-    for(const a of br){box(a,y-.5,18.6,4.4,.4,6.6,0xcfd4d5);XF.y+=y;colUp=1;for(const q of[-1,1]){box(a+q*2.1,-.1,18.6,.1,1,6.6,0x8f979c);addCol(a+q*2.1,18.6,.16,6.6,1.2);box(a+q*2.1,0,z-4.05,.18,3.1,.18,0x2f6fb5)}colUp=0;XF.y-=y;box(a,y+2.9,z-4.05,4.4,.8,.18,0x2f6fb5);B.neon.box(a,y+3,z-3.94,3.8,.6,.05,0xe8f2fa);B.neon.wall(a,y+.02,15.1,3.6,2.7,0,0xfff0cf);door('air',a,16.3,'3층 출발장')}
+    for(const s of[-1,1]){const e=s<0?A:C,l=34,p=[[e,y],[e+s*l,.12]],q=(y0,y1,z1,z2,c,m='flat')=>B[m].poly([[e,y+y0,z1],[e+s*l,.12+y1,z1],[e+s*l,.12+y1,z2],[e,y+y0,z2]],[0,1,0],col(c));q(.05,.05,z-4,z+4,dk);B.flat.poly([[e,y-.25,z-4.1],[e+s*l,-.1,z-4.1],[e+s*l,-.1,z+4.1],[e,y-.25,z+4.1]],[0,-1,0],col(0xa9adae));for(const t of[-1,1]){B.flat.poly([[e,0,z+t*4.1],[e+s*l,0,z+t*4.1],[e+s*l,.9,z+t*4.1],[e,y+.9,z+t*4.1]],[0,0,t],col(pr));B.flat.poly([[e,0,z+t*3.9],[e+s*l,0,z+t*3.9],[e+s*l,.9,z+t*3.9],[e,y+.9,z+t*3.9]],[0,0,-t],col(pr))}for(let k=0;k<8;k++){const m=e+s*l*(k+.5)/8;for(const t of[-1,1])addCol(m,z+t*4.12,l/8,.24,y*(1-k/8)+.9);if(k<7)addCol(m,z,l/8,7.8,y*(1-(k+1)/8)-.2)}}
+    for(const a of br){box(a,y-.5,18.6,4.4,.4,6.6,0xcfd4d5);B.flat.poly([[a-2.2,y-.51,15.3],[a+2.2,y-.51,15.3],[a+2.2,y-.51,21.9],[a-2.2,y-.51,21.9]],[0,-1,0],col(0xa9adae));XF.y+=y;colUp=1;for(const q of[-1,1]){box(a+q*2.1,-.1,18.6,.1,1,6.6,0x8f979c);addCol(a+q*2.1,18.6,.16,6.6,1.2);box(a+q*2.1,0,z-4.05,.18,3.1,.18,0x2f6fb5)}colUp=0;XF.y-=y;box(a,y+2.9,z-4.05,4.4,.8,.18,0x2f6fb5);B.neon.box(a,y+3,z-3.94,3.8,.6,.05,0xe8f2fa);B.neon.wall(a,y+.02,15.1,3.6,2.7,0,0xfff0cf);door('air',a,16.3,'3층 출발장')}
     // 승하차 자리: 진짜 차가 선다 (07-g-parking.js)
     for(const m of[-54,44]){const st=[];for(let a=m-44;a<=m+44;a+=8.5)if(a>-100&&a<86&&br.every(b=>abs(a-b)>5)){const[x,q]=xw(a,z-2.7);st.push([x,q,PI,11.66,1])}const[x,q]=xw(m,z);PKD.push({x,z:q,st})}}
    // 탑승교 넷: 고정 통로, 둥근 연결부, 비행기 문까지 가는 팔
@@ -65,25 +65,25 @@
    // 활주로와 계류장 사이 유도선, 조명탑
    setP(X0,5,Z0,0);B.mark.flat(-46,.22,-6,.34,340,0xf0b52c);for(const b of[-168,-84,0,84,168]){setP(X0-14,5,Z0+b,0);if(abs(b)!=84)continue;box(0,0,0,.6,19,.6,0x9aa1a5);box(0,19,0,.8,1,6,0x4a5258);for(const s of[-1,1])B.neon.box(s*.45,19.1,0,.1,.8,5.6,0xfff4d8);B.glow.flat(0,.3,0,40,40,0xfff0cf);addCol(0,0,.9,.9,20)}
    // 청사 앞: 하차장 보도, 순환로(실제 도로), 주차장, 가로수 띠. 좌표는 (x: 동, z: 남)이고 X0+58이 청사 문 앞이다
-   const G=(x,z,w,d,c,m='road',u=3.1,h=.09)=>{setP(X0+x,5,Z0+z,0);B[m].flat(0,h,0,w,d,c,[[0,0],[w/u,0],[w/u,d/u],[0,d/u]])};
+   const G=(x,z,w,d,c,m='road',u=3.1,h=.09)=>{setP(X0+x,4.64,Z0+z,0);B[m].flat(0,h,0,w,d,c,[[0,0],[w/u,0],[w/u,d/u],[0,d/u]])};
    for(let k=0;k<9;k++)G(60.6,-88+k*28,9.6,28,0xc4beb2,'walk',3,.1);G(68.6,-7,6.4,264,0xb3ada1,'walk',3,.1);
    for(const[z,l]of[[-131,14],[136,13]])G(67.6,z>0?149.5:-136.5,8.4,z>0?14:13,0x707274);
    {const x0=91,x1=121,z0=-124,z1=140,L=z1-z0,m=(z0+z1)/2;for(let k=0;k<11;k++)G((x0+x1)/2,z0+12+k*24,x1-x0,24,0x6d6f70);
-    setP(X0+x1+.2,5,Z0+m,0);box(0,-.2,0,.4,.5,L,0xd5d2c8);for(let k=0;k<5;k++){const a=k?z0+k*66-30:z0,b=k<4?z0+k*66+30:z1;setP(X0+x0-.2,5,Z0+(a+b)/2,0);box(0,-.2,0,.4,.5,b-a,0xd5d2c8);if(k<4)G(89,z0+33+k*66,4,6,0x7b7d7e,'road',3.1,.17)}
+    setP(X0+x1+.2,4.64,Z0+m,0);box(0,-.2,0,.4,.5,L,0xd5d2c8);for(let k=0;k<5;k++){const a=k?z0+k*66-30:z0,b=k<4?z0+k*66+30:z1;setP(X0+x0-.2,4.64,Z0+(a+b)/2,0);box(0,-.2,0,.4,.5,b-a,0xd5d2c8);if(k<4)G(89,z0+33+k*66,4,6,0x7b7d7e,'road',3.1,.17)}
     // 칸: 네 줄, 차로 둘. 한 줄은 5m 깊이
     const ST=[[],[],[],[]],rows=[[93.6,1],[104,-1],[109.2,1],[119,-1]];
-    rows.forEach(([x,f],r)=>{for(let z=z0+4;z<=z1-4;z+=2.75){if(abs((z-z0)%66-33)<4)continue;setP(X0+x,5,Z0+z,0);B.mark.flat(0,.12,-1.37,5,.12,0xf4f4f2);ST[min(3,floor((z-z0)/66))].push([X0+x,Z0+z,f*PI/2])}});for(let k=0;k<4;k++)PKL.push({x:X0+106,z:Z0+z0+33+k*66,ry:0,w:30,d:66,n:'김포공항 주차장',st:ST[k]});
+    rows.forEach(([x,f],r)=>{for(let z=z0+4;z<=z1-4;z+=2.75){if(abs((z-z0)%66-33)<4)continue;setP(X0+x,4.64,Z0+z,0);B.mark.flat(0,.12,-1.37,5,.12,0xf4f4f2);ST[min(3,floor((z-z0)/66))].push([X0+x,Z0+z,f*PI/2])}});for(let k=0;k<4;k++)PKL.push({x:X0+106,z:Z0+z0+33+k*66,ry:0,w:30,d:66,n:'김포공항 주차장',st:ST[k]});
     // 가로지르는 통로와 화살표, 가운데 화단, 등
     for(let z=z0+33;z<z1;z+=66)G((x0+x1)/2,z,x1-x0,6,0x7b7d7e,'road',3.1,.1);
-    for(const x of[98.8,114.1])for(let z=z0+14;z<z1;z+=24){setP(X0+x,5,Z0+z,x<100?0:PI);B.mark.flat(0,.12,0,.18,2.6,0xf4f4f2);B.mark.flat(-.28,.12,1,.5,.18,0xf4f4f2);B.mark.flat(.28,.12,1,.5,.18,0xf4f4f2)}
-    for(let z=z0+12;z<z1;z+=30){setP(X0+106.6,5,Z0+z,0);cyl(.09,.14,8,0,0,0,0x8f979c,'flat',8);box(0,8,0,3.4,.14,.3,0x8f979c);for(const s of[-1,1])B.neon.box(s*1.4,7.93,0,.7,.08,.26,0xfff0cf);addCol(0,0,.3,.3,8);B.glow.flat(0,.16,0,16,16,0xfff0cf)}
+    for(const x of[98.8,114.1])for(let z=z0+14;z<z1;z+=24){setP(X0+x,4.64,Z0+z,x<100?0:PI);B.mark.flat(0,.12,0,.18,2.6,0xf4f4f2);B.mark.flat(-.28,.12,1,.5,.18,0xf4f4f2);B.mark.flat(.28,.12,1,.5,.18,0xf4f4f2)}
+    for(let z=z0+12;z<z1;z+=30){setP(X0+106.6,4.64,Z0+z,0);cyl(.09,.14,8,0,0,0,0x8f979c,'flat',8);box(0,8,0,3.4,.14,.3,0x8f979c);for(const s of[-1,1])B.neon.box(s*1.4,7.93,0,.7,.08,.26,0xfff0cf);addCol(0,0,.3,.3,8);B.glow.flat(0,.16,0,16,16,0xfff0cf)}
     // 주차장 들머리: 차단기와 요금소
-    for(const z of[z0+33,z0+99,z0+165,z0+231]){setP(X0+x0+1,5,Z0+z,0);box(0,0,-2.6,1.6,2.3,1.1,0x2f6fb5);box(0,2.3,-2.6,2.2,.2,1.8,0xf1f2f1);box(0,.9,-1.9,.12,4.2,.12,0xf0b52c);addCol(0,-2.6,1.6,1.1,2.4)}
+    for(const z of[z0+33,z0+99,z0+165,z0+231]){setP(X0+x0+1,4.64,Z0+z,0);box(0,0,-2.6,1.6,2.3,1.1,0x2f6fb5);box(0,2.3,-2.6,2.2,.2,1.8,0xf1f2f1);box(0,.9,-1.9,.12,4.2,.12,0xf0b52c);addCol(0,-2.6,1.6,1.1,2.4)}
     // 도로와 주차장 사이 잔디와 나무
     for(const[x,w]of[[89,3],[124,4]]){G(x,m,w,L,0x5f8a45,'flat',3,.14);for(let z=z0+6;z<z1;z+=11){if(x<100&&abs((z-z0)%66-33)<6)continue;tree(X0+x,Z0+z,.95,1,true)}}}
    // 남쪽 들머리 녹지와 이름 돌
    G(33,185.5,186,39,0x628c48,'flat',3,.1);G(107,143.5,38,7,0x628c48,'flat',3,.1);G(107,-128,38,8,0x628c48,'flat',3,.1);for(let i=0;i<22;i++){const x=-46+(i%11)*15,z=172+floor(i/11)*20;if(x>46&&x<100)tree(X0+x,Z0+z,1.1,i%3?0:2,true)}
-   setP(X0+108,5,Z0+172,PI/2);box(0,-.3,0,14,1,2,0x9d9586);box(0,.7,0,13,2.4,.8,0x5b574f);addCol(0,0,14,2,3);nameP('김포국제공항',1.05,.45,'#1b4f9c');
+   setP(X0+108,4.64,Z0+172,PI/2);box(0,-.3,0,14,1,2,0x9d9586);box(0,.7,0,13,2.4,.8,0x5b574f);addCol(0,0,14,2,3);nameP('김포국제공항',1.05,.45,'#1b4f9c');
    // 관제탑
    setP(X0+26,5,Z0-150,0);cyl(3.4,4.6,34,0,0,0,0xe6e4dd);cyl(7,4,3,0,34,0,0xd0d4d6);cyl(7.6,6.8,4,0,37,0,0x7fb0c4,'glassB');cyl(8,8,.8,0,41,0,0xe6e4dd);cyl(.2,.4,9,0,41.8,0,0xd6402f);B.neon.geo(SPH,0,51,0,0xff3a2a,.5,.5,.5);addCol(0,0,8,8,46);
    for(let k=1;k<3;k++){setP(X0+20,5,Z0+128+k*26,0);B.conc.box(0,0,0,40,12,20,0xd9dcdc,0,12);B.flat.prism([[-10.5,12],[0,17],[10.5,12]],41,0x8fa3b0);box(20.2,0,0,.3,9.5,15,0x59646b);addCol(0,0,40,20,16)}},5);mapB.push([X0+42,Z0,26,172,0]);mapB.push([X0-82,Z0,30,420,0])}

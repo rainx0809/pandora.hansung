@@ -54,7 +54,7 @@ function pmat(l,own){const key=(own?1:0),e=PMT.get(l)||PMT.set(l,[]).get(l);if(e
 // 안경, 모자, 헤드셋은 머리에, 과잠 글자는 몸통에 붙는다
 const PXT=new Map();function pextra(l){if(PXT.has(l))return PXT.get(l);const o=l.m[2]||{},f=l.m[0][0]=='f',b=new Batch(),r={};
   if(o.gl){const g=new T.TorusGeometry(.021,.0028,6,18);for(const q of[-1,1]){b.geo(g,q*.034,0,.016,0x15171a,1.12,.95,1);b.box(q*.07,.002,-.03,.004,.006,.094,0x15171a)}b.box(0,.004,.017,.022,.004,.004,0x15171a)}
-  if(o.cap!=null){const c=o.cap;b.geo(HAIR,0,.0,-.06,c,.104,.102,.128);tube(b,[[-.012,.106,.13,-.06],[.014,.105,.129,-.06]],c);b.geo(SPB,0,-.004,.07,o.cb??c,.078,.008,.066);if(o.cb!=null)b.geo(SPH,0,.045,.062,0xe0b040,.016,.018,.008)}
+  if(o.cap!=null){const c=o.cap;b.geo(HAIR,0,.04,-.06,c,.104,.088,.126);tube(b,[[.024,.106,.13,-.06],[.052,.105,.129,-.06]],c);b.geo(SPB,0,.034,.085,o.cb??c,.074,.008,.082);if(o.cb!=null)b.geo(SPH,0,.078,.06,0xe0b040,.016,.018,.008)}
   if(o.hs){b.geo(new T.TorusGeometry(.112,.012,8,24,PI),0,.0,-.075,0x222428);for(const q of[-1,1])b.geo(new T.CylinderGeometry(.034,.034,.03,16).rotateZ(PI/2),q*.102,-.02,-.075,0xe23a5a)}
   if(b.p.length)r.hd=b.build();
   if(o.tx){const B=pdec(l.m[0]),zs=(x,y,w,h,s)=>{let z=0;for(let i=0;i<B.n;i++)if(B.si[i*4]==0&&abs(B.p[i*3]-x)<w&&abs(B.p[i*3+1]-y)<h)z=max(z,B.p[i*3+2]*s);return s*(z+.006)},z1=zs(.075,1.24,.03,.03,1),z2=zs(0,1.27,.09,.05,-1),g=new T.BufferGeometry(),q=[];for(const[x,y,w,h,z,d]of[[.075,1.24,.04,.045,z1,1],[0,1.27,.15,.05,z2,-1]])for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1]])q.push(x+u*w*d,y+v*h,z);
@@ -64,7 +64,7 @@ const PXT=new Map();function pextra(l){if(PXT.has(l))return PXT.get(l);const o=l
 const SKI={};
 function skinBody(o,l,own){const[bd,hd]=l.m,J=pdec(bd).j,f=bd[0]=='f',N=[o.b,new T.Object3D(),o.aL,o.aR,o.eL,o.eR,o.lL,o.lR,o.kL,o.kR],hj=N[1];hj.position.set(...J.head);o.b.add(hj);o.hd=hj;
   o.aL.position.set(...J.aL);o.aR.position.set(...J.aR);o.lL.position.set(...J.lL);o.lR.position.set(...J.lR);o.eL.position.y=o.eR.position.y=-J.el;o.kL.position.y=o.kR.position.y=-J.kn;
-  const hp=o.hp=new T.Object3D();hp.position.set(0,-1.672*1.06+.142,f?-.006:.004);hj.add(hp);hp.scale.setScalar(1.06);
+  const hp=o.hp=new T.Object3D();hp.position.set(0,f?-1.672*.9+.098:-1.672*1.06+.142,f?-.006:.004);hj.add(hp);hp.scale.setScalar(f?.9:1.06);
   const inv=SKI[f]||(SKI[f]=[[0,0,0],J.head,J.aL,J.aR,[J.aL[0],J.aL[1]-J.el,J.aL[2]],[J.aR[0],J.aR[1]-J.el,J.aR[2]],J.lL,J.lR,[J.lL[0],J.lL[1]-J.kn,J.lL[2]],[J.lR[0],J.lR[1]-J.kn,J.lR[2]]].map(p=>new T.Matrix4().makeTranslation(-p[0],-p[1],-p[2])));
   const G=pgeo(bd,hd),m=new T.SkinnedMesh(G[0],pmat(l,own==1));m.castShadow=m.receiveShadow=true;m.bind(new T.Skeleton(N,inv),new T.Matrix4());o.i.add(m);o.sk=m;o.G=G;o.own=own;o.ex=[m];
   const X=pextra(l);if(X.hd){const e=new T.Mesh(X.hd,own==1?OWN.cloth:CM_.cloth);e.castShadow=true;e.position.set(0,.107,f?.07:.073);hj.add(e);o.ex.push(e);o.hx=e}if(X.bd){const e=new T.Mesh(X.bd,X.bm);o.b.add(e);o.ex.push(e)}
