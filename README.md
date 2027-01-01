@@ -6,7 +6,7 @@
 
 ## 실행
 
-`index.html`을 브라우저에서 엽니다. Three.js와 글꼴을 CDN에서 받으므로 인터넷 연결이 필요합니다.
+`index.html`을 브라우저에서 엽니다. Three.js와 글꼴을 CDN에서 받으므로 인터넷 연결이 필요합니다. 사람 모델은 옆에 있는 `people.js`에서 읽습니다.
 
 ## 고치기
 
@@ -73,7 +73,10 @@ node build.mjs
 | 대학 과잠 | `src/js/09b-varsity.js` |
 | 큰 지도 | `src/js/16e-map.js` |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
-| 로고와 아이콘 (`logo.svg`, `word.svg`, `icon.svg`을 만든다) | `tools/logo.py`, 글자 윤곽은 `tools/logo-glyphs.json` (Ranchers, New Rocker 글꼴, 둘 다 SIL OFL) |
+| 시작할 때 나오는 인트로 | `src/js/20c-intro.js` |
+| 추가 승용차, 작업차, 버스 | `src/js/07b2-morecars.js` |
+| 사람 모델 (`people.js`) | 입히고 움직이기 `src/js/09-people.js`, 만들기 `tools/people` (Microsoft Rocketbox, MIT. `tools/people/LICENSE-Rocketbox.md`) |
+| 로고와 아이콘 (`logo.svg`, `word.svg`, `icon.svg`을 만든다) | `tools/logo.py`, 글자 윤곽은 `tools/logo-glyphs.json` (Alfa Slab One 글꼴, SIL OFL) |
 | 첫 화면 표지 칸 그림 (게임 장면을 만화풍으로 바꾼 것) | `src/art/` |
 | 남산과 남산서울타워, 산길, 케이블카 | `src/js/07-c-namsan.js` |
 | 용산역 | `src/js/07-c-yongsan.js` |

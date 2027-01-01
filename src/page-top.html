@@ -103,6 +103,13 @@ body.film .lb{height:var(--bar)}
 #menu.title{background:linear-gradient(90deg,#000000e8,#0000008c 30%,#0000 58%),linear-gradient(0deg,#000000d9,#0000 34%)}
 #menu.title::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(28deg,#ff2f7d59,#ff7a2a1f 26%,#0000 48%,#2a3cff2b)}
 /* 표지: 여러 칸으로 나뉜 그림 한가운데 로고. 잠시 뒤 칸이 흩어지며 실제 도시가 보인다 */
+#intro{position:fixed;inset:0;z-index:12;color:#fff;overflow:hidden;cursor:pointer;touch-action:manipulation}#intro::before,#intro::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000}#intro::before{top:0}#intro::after{bottom:0}
+#intro>p{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:3.6vh;z-index:3;margin:0;font-size:13px;color:#fffb}
+#intx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:400 clamp(28px,6.4vw,92px)/1.25 'Black Han Sans','Noto Sans KR',sans-serif;letter-spacing:-.01em;text-shadow:0 6px 30px #000c;padding:0 6vw}#intx.pl{place-items:end start;padding:0 0 16vh 6vw;font-size:clamp(34px,7vw,104px);text-align:left}#intx.big{font-size:clamp(70px,21vw,300px);color:#ffd23c}#intx b{font-weight:400;display:block;animation:inup .5s cubic-bezier(.1,.9,.2,1) both}#intx.big b{animation:inpunch .28s cubic-bezier(.1,.9,.2,1) both}
+#incd{position:absolute;right:0;top:11vh;bottom:11vh;width:min(46vw,76vh);display:none}#incd.on{display:block;animation:incard .45s cubic-bezier(.1,.9,.2,1) both}#incd.lf{right:auto;left:0}#incd img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);animation:inzoom 5s linear both}#incd.lf img{clip-path:polygon(0 0,86% 0,100% 100%,0 100%)}#incd div{position:absolute;left:-16%;bottom:9%;padding:10px 26px 12px 20px;background:#ffd23c;color:#14121c;font:400 clamp(26px,4.6vw,66px)/1.05 'Black Han Sans','Noto Sans KR',sans-serif;transform:rotate(-3deg);box-shadow:0 10px 30px #0007}#incd.lf div{left:auto;right:-16%}#incd small{display:block;font:700 clamp(13px,1.5vw,20px)/1.4 'Noto Sans KR',sans-serif}
+#inlg{position:absolute;inset:0;display:none;place-items:center}#inlg.on{display:grid;animation:inslam .5s cubic-bezier(.1,.9,.2,1) both}#inlg img{width:min(56vw,68vh);filter:drop-shadow(0 20px 60px #000c)}#infl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#infl.on{animation:infl .55s ease-out both}
+@keyframes inup{from{opacity:0;transform:translateY(.35em)}}@keyframes inpunch{from{transform:scale(1.7);opacity:0}}@keyframes incard{from{transform:translateX(40%);opacity:0}}@keyframes inzoom{from{transform:scale(1.12)}}@keyframes inslam{from{transform:scale(2.2);opacity:0}}@keyframes infl{from{opacity:.95}}
+@media(prefers-reduced-motion:reduce){#intro *{animation:none!important}}
 #mlogo{display:none;position:absolute;left:var(--px);top:clamp(14px,4.5vh,44px);width:min(20vw,34vh);pointer-events:none;filter:drop-shadow(0 8px 22px #000a);transition:left .7s cubic-bezier(.3,.8,.2,1),top .7s cubic-bezier(.3,.8,.2,1),width .7s cubic-bezier(.3,.8,.2,1)}#menu.title #mlogo{display:block}#menu.title h1{display:none}
 #mart{display:none;position:absolute;inset:0 0 0 27%;z-index:-1;overflow:hidden}#menu.title #mart{display:block}
 #mart div{position:absolute;overflow:hidden;transform:translate(var(--f));transition:transform .8s cubic-bezier(.6,0,.3,1)}#mart img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:mpan 16s ease-in-out infinite alternate}#mart div:nth-child(even) img{animation-direction:alternate-reverse}
@@ -138,16 +145,17 @@ body.film .lb{height:var(--bar)}
  #menu.title #ml{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end!important;width:calc(27vw - 24px);min-width:200px}#menu.title.open #ml{display:none}#menu.title:not(.cover) #mlogo,#menu.title.open #mlogo{left:auto;right:16px;top:12px;width:34vh}#mtag{display:none}#menu.title{--px:14px}#menu.title #mnav{min-width:0;max-width:none;margin:auto 0 0;overflow-y:auto}#menu.title #mnav small{font-size:12px}#menu.title #mnav b{font-size:21px}#menu.title #mnav button{padding:5px 14px;min-height:42px}#mloc{font-size:20px;bottom:34px}#menu.title{background:linear-gradient(90deg,#000000e6,#0000008c 62%,#0000)}}
 </style>
 <div id="load"><img src="@LOGO@" alt="PANDORA Hansung City"><i></i>한성시를 불러오는 중</div>
+<section id="intro" hidden aria-label="인트로"><div id="incd"></div><div id="intx" role="status"></div><div id="inlg"><img src="@LOGO@" alt="PANDORA HANSUNG CITY"></div><i id="infl"></i><p>아무 키나 누르면 건너뛰기</p></section>
 <section id="menu" hidden>
   <div id="mart" aria-hidden="true">
-    <div style="left:0.00%;top:0.00%;width:30.87%;height:35.00%;clip-path:polygon(0.0% 0.0%,96.4% 0.0%,100.0% 91.4%,0.0% 100.0%);--f:-110%,-60%"><img src="@ART:heli@" alt=""></div>
-    <div style="left:0.00%;top:34.00%;width:32.20%;height:36.00%;clip-path:polygon(0.0% 8.3%,96.1% 0.0%,100.0% 100.0%,0.0% 91.7%);--f:-130%,0"><img src="@ART:girl@" alt=""></div>
-    <div style="left:0.00%;top:69.00%;width:33.25%;height:31.00%;clip-path:polygon(0.0% 0.0%,97.1% 9.7%,100.0% 100.0%,0.0% 100.0%);--f:-110%,70%"><img src="@ART:lamb@" alt=""></div>
-    <div style="left:31.25%;top:0.00%;width:37.50%;height:49.00%;clip-path:polygon(0.0% 0.0%,100.0% 0.0%,96.1% 100.0%,4.4% 95.9%);--f:0,-120%"><img src="@ART:duo@" alt=""></div>
-    <div style="left:33.42%;top:62.00%;width:33.41%;height:38.00%;clip-path:polygon(0.0% 0.0%,100.0% 5.3%,96.8% 100.0%,4.0% 100.0%);--f:0,120%"><img src="@ART:gun@" alt=""></div>
-    <div style="left:69.26%;top:0.00%;width:30.74%;height:37.00%;clip-path:polygon(3.2% 0.0%,100.0% 0.0%,100.0% 100.0%,0.0% 89.2%);--f:110%,-60%"><img src="@ART:bike@" alt=""></div>
-    <div style="left:68.15%;top:35.00%;width:31.85%;height:35.00%;clip-path:polygon(3.3% 0.0%,100.0% 11.4%,100.0% 88.6%,0.0% 100.0%);--f:130%,0"><img src="@ART:boss@" alt=""></div>
-    <div style="left:67.25%;top:68.00%;width:32.75%;height:32.00%;clip-path:polygon(2.6% 12.5%,100.0% 0.0%,100.0% 100.0%,0.0% 100.0%);--f:110%,70%"><img src="@ART:boat@" alt=""></div>
+    <div style="left:0.00%;top:0.00%;width:30.87%;height:35.00%;clip-path:polygon(0.0% 0.0%,96.4% 0.0%,100.0% 91.4%,0.0% 100.0%);--f:-110%,-60%"><img data-k="heli" src="@ART:heli@" alt=""></div>
+    <div style="left:0.00%;top:34.00%;width:32.20%;height:36.00%;clip-path:polygon(0.0% 8.3%,96.1% 0.0%,100.0% 100.0%,0.0% 91.7%);--f:-130%,0"><img data-k="girl" src="@ART:girl@" alt=""></div>
+    <div style="left:0.00%;top:69.00%;width:33.25%;height:31.00%;clip-path:polygon(0.0% 0.0%,97.1% 9.7%,100.0% 100.0%,0.0% 100.0%);--f:-110%,70%"><img data-k="lamb" src="@ART:lamb@" alt=""></div>
+    <div style="left:31.25%;top:0.00%;width:37.50%;height:49.00%;clip-path:polygon(0.0% 0.0%,100.0% 0.0%,96.1% 100.0%,4.4% 95.9%);--f:0,-120%"><img data-k="duo" src="@ART:duo@" alt=""></div>
+    <div style="left:33.42%;top:62.00%;width:33.41%;height:38.00%;clip-path:polygon(0.0% 0.0%,100.0% 5.3%,96.8% 100.0%,4.0% 100.0%);--f:0,120%"><img data-k="gun" src="@ART:gun@" alt=""></div>
+    <div style="left:69.26%;top:0.00%;width:30.74%;height:37.00%;clip-path:polygon(3.2% 0.0%,100.0% 0.0%,100.0% 100.0%,0.0% 89.2%);--f:110%,-60%"><img data-k="bike" src="@ART:bike@" alt=""></div>
+    <div style="left:68.15%;top:35.00%;width:31.85%;height:35.00%;clip-path:polygon(3.3% 0.0%,100.0% 11.4%,100.0% 88.6%,0.0% 100.0%);--f:130%,0"><img data-k="boss" src="@ART:boss@" alt=""></div>
+    <div style="left:67.25%;top:68.00%;width:32.75%;height:32.00%;clip-path:polygon(2.6% 12.5%,100.0% 0.0%,100.0% 100.0%,0.0% 100.0%);--f:110%,70%"><img data-k="boat" src="@ART:boat@" alt=""></div>
   </div>
   <div id="mloc" aria-hidden="true"></div>
   <div id="ml"><img id="mlogo" src="@LOGO@" alt="PANDORA Hansung City"><h1><img id="mword" src="@WORD@" alt=""><span id="mtt"></span><small id="msub"></small></h1><p id="mtag"></p><div id="mwho"></div><nav id="mnav" aria-label="메뉴"></nav></div>
@@ -352,4 +360,5 @@ body.touch.fon #tr,body.touch.fon #tb,body.touch.fon #tt,body.touch.fon #spd{vis
 <div id="ridef" hidden><span></span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="people.js"></script>
 <script type="module">

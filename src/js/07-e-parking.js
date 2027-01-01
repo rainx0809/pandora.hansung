@@ -1,7 +1,7 @@
 /* ───────── 주차장 ─────────
    길가 빈터에 공영주차장을 놓는다. 명소 가까이부터 잡고, 나머지는 동네마다 고르게 둔다.
    PKL: {x,z,ry,w,d,y,n 이름,st:[[x,z,방향]...] 주차 칸}. 세워 둔 내 차는 S.pk에 남아 저장된다 */
-const PKL=[];
+
 function lots(){const TY2=[[27,20,2],[19.5,13.5,1]];
  const draw=(w,d,rows,ln,y)=>{const F=B.flat,W=0xdfe1e0,box=(x,y,z,w,h,d,c)=>F.box(x,y,z,w,h,d,c);F.box(0,-3,0,w,3.06,d,0x4b4e52);
   // 진입로
@@ -28,4 +28,4 @@ function lots(){const TY2=[[27,20,2],[19.5,13.5,1]];
  const far=(x,z,r)=>!PKL.some(l=>abs(l.x-x)<r&&hypot(l.x-x,l.z-z)<r),ok=e=>!(e.br||e.el||e.hw<6||e.hw==5);
  for(const[n,x,z]of LMK){if(!far(x,z,110))continue;const C=[];for(const e of E)if(ok(e))for(let s=e.j0+18;s<e.L-e.j1-18;s+=6){const p=at(e,s),d=hypot(p.x-x,p.z-z);if(d<125)for(const q of[-1,1])C.push([d,e,s,q])}C.sort((a,b)=>a[0]-b[0]);let h=0;for(const T of TY2){for(const[,e,s,q]of C)if(put(e,s,q,n.replace(/ .*/,'')+' 주차장',T)){h=1;break}if(h)break}}
  for(const e of E)if(ok(e))for(let s=e.j0+24;s<e.L-e.j1-24;s+=9){const p=at(e,s);if(!far(p.x,p.z,210))continue;for(const q of[1,-1])if(put(e,s,q,(e.nm||guOf(p.x,p.z))+' 공영주차장',TY2[0])||put(e,s,q,(e.nm||guOf(p.x,p.z))+' 공영주차장',TY2[1]))break}}
-const pkAt=(x,z)=>PKL.find(l=>{const a=x-l.x,b=z-l.z;return abs(a)<20&&abs(b)<20&&abs(a*cos(l.ry)-b*sin(l.ry))<l.w/2&&abs(a*sin(l.ry)+b*cos(l.ry))<l.d/2});
+const pkAt=(x,z)=>PKL.find(l=>{const a=x-l.x,b=z-l.z;return abs(a)<36&&abs(b)<36&&abs(a*cos(l.ry)-b*sin(l.ry))<l.w/2&&abs(a*sin(l.ry)+b*cos(l.ry))<l.d/2});

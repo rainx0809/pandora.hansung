@@ -62,16 +62,17 @@ addEventListener('keydown',e=>{if($('menu').hidden||e.ctrlKey||e.metaKey)return;
 /* 메인 메뉴 뒤의 장면 */
 // 도시 풍경: [이름, 동네, 가운데, 둘레 거리, 눈높이, 보는 높이, 시각, 화각]
 const lmP=n=>{const l=LMK.find(l=>l[0]==n);return[l[1],l[2]]};
-const TOUR=[['남산서울타워','중구',()=>[TWX,TWZ],250,70,74,17.7,52],['반포대교','서초구',()=>LL(126.9965,37.5150),170,46,6,18.3,50],['광화문','종로구',()=>[SQX,SQZ],82,30,8,17.2,48],['롯데월드타워','송파구',()=>lmP('롯데월드타워'),330,120,130,20.3,54],['용산역','용산구',()=>YG.W(-4,30),100,46,12,18.2,48],['한강','영등포구',()=>LL(126.9330,37.5290),230,70,14,20.6,52]].filter((t,i)=>!touch||i<3);
+const TOUR0=[['남산서울타워','중구',()=>[TWX,TWZ],250,70,74,17.7,52],['반포대교','서초구',()=>LL(126.9965,37.5150),170,46,6,18.3,50],['광화문','종로구',()=>[SQX,SQZ],82,30,8,17.2,48],['롯데월드타워','송파구',()=>lmP('롯데월드타워'),330,120,130,20.3,54],['용산역','용산구',()=>YG.W(-4,30),100,46,12,18.2,48],['한강','영등포구',()=>LL(126.9330,37.5290),230,70,14,20.6,52]],TOUR=TOUR0.filter((t,i)=>!touch||i<3);
 let mTour=-1,mTT=0,mT0=0;const mCap=(a,b)=>{const e=$('mloc');e.textContent='';if(a)e.append(mel('small','',b),a)};
 const cover=v=>$('menu').classList.toggle('cover',v);
-function tourScene(){mFade=1;chT=0;const[n,g,at0,r,h,l,t,fv]=TOUR[mTour];[P.x,P.z]=at0();P.gy=hgt(P.x,P.z);P.y=0;P.h=mTour*1.3;tod=t;rain=rainT=0;envT=0;scan();for(const c of[...cars])if(c.role=='traffic'&&near(c)>215)rmCar(c);
- const[a,k]=openSky(r,h,l,.25),y=P.gy,x=P.x,z=P.z,L=innerWidth>innerHeight;mT0=mT;mShot=t=>{const u=t-mT0,b=a-.2+u*.036,q=r*max(.55,k)*(1.06-u*.011),m=L?q*.22:0;camTo([x+sin(b)*q,y+h*(1.12-u*.016),z+cos(b)*q],[x+cos(b)*-m,y+l,z+sin(b)*m],fv);grade.df=0;grade.key=null};mCap(n,g)}
+function tourScene(){sceneAt(TOUR[mTour]);mCap(TOUR[mTour][0],TOUR[mTour][1])}
+function sceneAt(def,v=.036){mFade=1;chT=0;const[,,at0,r,h,l,t,fv]=def;[P.x,P.z]=at0();P.gy=hgt(P.x,P.z);P.y=0;P.h=mTour*1.3;tod=t;rain=rainT=0;envT=0;scan();for(const c of[...cars])if(c.role=='traffic'&&near(c)>215)rmCar(c);
+ const[a,k]=openSky(r,h,l,.25),y=P.gy,x=P.x,z=P.z,L=innerWidth>innerHeight;mT0=mT;mShot=t=>{const u=t-mT0,b=a-v*5.5+u*v,q=r*max(.55,k)*(1.06-u*.011),m=L?q*.22:0;camTo([x+sin(b)*q,y+h*(1.12-u*.016),z+cos(b)*q],[x+cos(b)*-m,y+l,z+sin(b)*m],fv);grade.df=0;grade.key=null}}
 function menuScene(i){cover(i<0);mTT=0;mCap('','');P.fly=null;const m=MIS[i];if(!m){mTour=0;return tourScene()}
   mTour=-1;mFade=1;chT=0;mShot=null;[P.x,P.z]=m.at.p;P.h=m.at.h;tod=m.tod??17.9;rain=rainT=m.rain||0;P.gy=foot(P.x,P.z);P.y=0;envT=0;scan();
   for(const c of[...cars])if(c.role=='traffic'&&(near(c)>215||near(c)<14))rmCar(c);for(const p of peds)if(p.role=='walk'&&near(p)>110)placePed(p);
   const[a,k]=openSky(24,11,2,.5);mShot=t=>{const b=a+sin(t*.05)*.25,r=24*k;camTo([P.x+sin(b)*r,P.gy+2+11*k,P.z+cos(b)*r],[P.x+cos(b)*4*(innerWidth>innerHeight),P.gy+2,P.z-sin(b)*4*(innerWidth>innerHeight)],42);grade.df=0;grade.key=null}}
-function menuFrame(dt){mT+=dt;if(mSeeT>0&&(mSeeT-=dt)<=0&&(mSee!==menuFrame.at)){menuFrame.at=mSee;menuScene(mSee)}// 열어 둔 창이 없으면 11초마다 다음 장면으로
+function menuFrame(dt){mT+=dt;if(IN)return introFrame(dt);if(mSeeT>0&&(mSeeT-=dt)<=0&&(mSee!==menuFrame.at)){menuFrame.at=mSee;menuScene(mSee)}// 열어 둔 창이 없으면 11초마다 다음 장면으로
   let out=0;const cv=$('menu').classList.contains('cover');if(cv&&mSee<0&&mTT>12&&!mPan){cover(false);mTT=0;mT0=mT}if(mSee<0&&!mPan&&!matchMedia('(prefers-reduced-motion:reduce)').matches){mTT+=dt;if(mTT>10.4&&!$('menu').classList.contains('cover')){out=1;if(mFade>=1&&mTT>11){mTT=0;if(mTour+1<TOUR.length){mTour++;tourScene()}else menuScene(-1);out=0}}}
   if((popT-=dt)<0){popT=.35;populate()}ambient(dt);const b=P.b;b.g.visible=mTour<0;
   b.g.position.set(P.x,P.gy,P.z);b.g.rotation.set(0,P.h,0);pose(b,0,dt);

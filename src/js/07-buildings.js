@@ -46,9 +46,10 @@ for(let x=-50;x<=50;x+=GC/2)for(let z=-50;z<=50;z+=GC/2){const q=gi(TWX+x,TWZ+z)
 const DN={conv:'GS52 편의점',cafe:'스타박스',food:'할매국밥',wear:'유신사 스탠다드',pc:'렉없는 PC방',song:'코인노래방',uni:'언더우드관',lib:'중앙도서관',stu:'학생회관',air:'김포공항 청사',sta:'서울역 대합실'};
 const DC={conv:'#1477c9',cafe:'#0f5a3f',food:'#a8321f',wear:'#26304a',pc:'#4a2fa0',song:'#c22f7a'};
 // 옷가게에서 파는 옷. 첫 번째는 원래 입던 옷
-const WEAR=[{n:'배달 조끼',f:0,s:0x33363d,p:0x23262c,h:0x2a1c14,vest:0xe8702a},{n:'검은 정장',f:120000,s:0x1b1c20,p:0x1b1c20,h:0x2a1c14,tie:1},{n:'빨간 후드',f:45000,s:0xc2303a,p:0x2f3a55,h:0x2a1c14},{n:'청재킷과 모자',f:70000,s:0x4a6f9a,p:0x24262c,h:0x2a1c14,cap:0xf4f0e4},{n:'꽃무늬 셔츠',f:38000,s:0xf08a6a,p:0xe6dcc4,h:0x2a1c14},{n:'초록 운동복',f:30000,s:0x2f8f5b,p:0x2f8f5b,h:0x2a1c14}];
+const WEAR=[{n:'배달 조끼',m:['mv','H2',{a:0x2c2f36,p:0x2c3442}],f:0,s:0x33363d,p:0x23262c,h:0x2a1c14,vest:0xe8702a},{n:'검은 정장',m:['mh','H2',{c:0x1b1c20,a:0x1b1c20,p:0x1b1c20}],f:120000,s:0x1b1c20,p:0x1b1c20,h:0x2a1c14,tie:1},{n:'빨간 후드',m:['mg','H2',{c:0xb02a34,a:0xb02a34}],f:45000,s:0xc2303a,p:0x2f3a55,h:0x2a1c14},{n:'청재킷과 모자',m:['mc','H2',{c:0x4a6f9a,a:0x4a6f9a,cap:0xe4e0d4}],f:70000,s:0x4a6f9a,p:0x24262c,h:0x2a1c14,cap:0xf4f0e4},{n:'꽃무늬 셔츠',m:['md','H2',{c:0xe8846a}],f:38000,s:0xf08a6a,p:0xe6dcc4,h:0x2a1c14},{n:'초록 운동복',m:['me','H2',{c:0x2f8f5b,a:0x2f8f5b}],f:30000,s:0x2f8f5b,p:0x2f8f5b,h:0x2a1c14}];
 const RM={},SUB=[],STP=[],BIG=[],SPB2=new T.SphereGeometry(1,22,16);
 // 들어가는 문, 사람들이 모이는 곳, 지하철 입구, 노점, 거리 공연
+const PKL=[],PKD=[]; // 주차장과, 표지 없이 차만 서는 자리
 const DOORS=[],CROWD=[],STAL=[],BUSK=[],ENT={};
 const xw=(x,z)=>[XF.x+x*XF.c+z*XF.s,XF.z-x*XF.s+z*XF.c],door=(k,x,z,n)=>{const[a,b]=xw(x,z);DOORS.push({k,n,x:a,z:b,h:atan2(XF.s,XF.c)})};
 const sub=(x,z,ry,fn)=>{const X=XF,[a,b]=xw(x,z);setP(a,X.y,b,atan2(X.s,X.c)+ry);fn();XF=X;chunk(X.x,X.z)};

@@ -2,18 +2,18 @@
 /* ═════ 등장인물: 이름, 겉모습(옷 s, 바지 p, 머리 h …)을 여기서 바꿉니다 ═════ */
 const CAST={
   '강도현':L_ME,
-  '박태식':{s:0x6b4a2e,p:0x2b2b2e,h:0x3b3a3a,beard:0x3b3a3a,tie:1},
-  '제이':{s:0x6a3fb0,p:0x1f2126,h:0xe6d28a,headset:1,long:1},
-  '이건우':{s:0x17181c,p:0x17181c,h:0xd8d8d8,tie:2,glasses:1},
-  '최만석':{s:0x1d2b52,p:0x1a2440,h:0x222222,cap:0x1d2b52,tie:2,big:1},
-  '교주':{s:0xf6f0dc,p:0xf6f0dc,h:0x1a1a1a,long:1,tie:2,glasses:1},
-  '피 흘리는 남자':{s:0x2a2d33,p:0x2a2d33,h:0x1a1614,tie:1},
-  '사채업자':{s:0xb03a48,p:0x222222,h:0x0f0d0c,big:1,tie:2},
-  '구도심 보스':{s:0x23402f,p:0x111111,h:0x111111,big:1,tie:2,beard:0x111111},
-  '렉카 기사':{s:0xe8b52c,p:0x34373c,h:0x2a2320,cap:0xd6432f},
-  '용병대장':{s:0x30343a,p:0x24272c,h:0x15110f,vest:0x15171a,cap:0x15171a,big:1},
-  '뉴스 앵커':{s:0x2f5fa8,p:0x222222,h:0x1a1412,long:1}};
-const L_GANG=[{s:0x3a2a55,p:0x141416,h:0x0b0a0a,tie:2,big:1},{s:0x7a2b2b,p:0x1c1c1f,h:0x1a1412},{s:0x26323f,p:0x141416,h:0x2b211c,beard:0x2b211c}],L_MERC=[CAST['용병대장'],{s:0x3b4038,p:0x2a2d28,h:0x111111,vest:0x1d201c,cap:0x2a2d28}],L_CULT=[{s:0xf0ead2,p:0xe5dcc0,h:0x2a201a},{s:0xe8dfb8,p:0xe5dcc0,h:0x111111,long:1}];
+  '박태식':{m:['mb','H1',{h:0x3b3836}],s:0x6b4a2e,p:0x2b2b2e,h:0x3b3a3a,beard:0x3b3a3a,tie:1},
+  '제이':{m:['fe','H4',{h:0x9a7a4a,hs:1}],s:0x6a3fb0,p:0x1f2126,h:0xe6d28a,headset:1,long:1},
+  '이건우':{m:['mh','H3',{h:0x8d8d8d,gl:1,c:0x1b1c20,a:0x1b1c20,p:0x1b1c20}],s:0x17181c,p:0x17181c,h:0xd8d8d8,tie:2,glasses:1},
+  '최만석':{m:['mh','H1',{cap:0x1d2b52,cb:0x10131a,h:0x3a3a3a}],s:0x1d2b52,p:0x1a2440,h:0x222222,cap:0x1d2b52,tie:2,big:1},
+  '교주':{m:['mi','H1',{p:0xe8e2d0,gl:1}],s:0xf6f0dc,p:0xf6f0dc,h:0x1a1a1a,long:1,tie:2,glasses:1},
+  '피 흘리는 남자':{m:['mc','H3',{c:0x5a2a2a}],s:0x2a2d33,p:0x2a2d33,h:0x1a1614,tie:1},
+  '사채업자':{m:['mf','H1',{c:0xa03440,a:0xa03440}],s:0xb03a48,p:0x222222,h:0x0f0d0c,big:1,tie:2},
+  '구도심 보스':{m:['mb','H2',{c:0x23402f,a:0x23402f}],s:0x23402f,p:0x111111,h:0x111111,big:1,tie:2,beard:0x111111},
+  '렉카 기사':{m:['mv','H3',{cap:0xc23a2c}],s:0xe8b52c,p:0x34373c,h:0x2a2320,cap:0xd6432f},
+  '용병대장':{m:['mg','H1',{c:0x22252b,a:0x22252b,cap:0x15171a}],s:0x30343a,p:0x24272c,h:0x15110f,vest:0x15171a,cap:0x15171a,big:1},
+  '뉴스 앵커':{m:['fg','H6',{c:0x2f5fa8,a:0x2f5fa8}],s:0x2f5fa8,p:0x222222,h:0x1a1412,long:1}};
+const L_GANG=[{s:0x3a2a55,p:0x141416,h:0x0b0a0a,tie:2,big:1,m:['mh','H1',{c:0x34264e,a:0x34264e}]},{s:0x7a2b2b,p:0x1c1c1f,h:0x1a1412,m:['mf','H3',{c:0x7a2b2b,a:0x7a2b2b}]},{s:0x26323f,p:0x141416,h:0x2b211c,m:['mg','H2',{c:0x26323f,a:0x26323f}]}],L_MERC=[CAST['용병대장'],{s:0x3b4038,p:0x2a2d28,h:0x111111,m:['mg','H2',{c:0x3b4038,a:0x3b4038,cap:0x2a2d28}]}],L_CULT=[{s:0xf0ead2,p:0xe5dcc0,h:0x2a201a,m:['mi','H3',{p:0xe5dcc0}]},{s:0xe8dfb8,p:0xe5dcc0,h:0x111111,long:1,m:['ff','H5',{c:0xf0ead2,a:0xf0ead2,p:0xe5dcc0}]}];
 
 /* ═════ 장소 ═════ */
 const Q=(a,b,t,s=1)=>rd(a,b,t,s);
@@ -201,7 +201,7 @@ function endStory(s){finale(()=>credits(s))}
 function credits(s){S.end=S.end||{};S.end[s.k]=1;const n=Object.keys(S.end).length;doneM();S.mi=MIS.length;save();$('cr').hidden=false;$('crt').textContent=s.title;$('crn').textContent=`결말 ${s.k} · 본 결말 ${n}/3`;if(document.pointerLockElement)document.exitPointerLock();paused=true;$('touch').hidden=true;$('crb').focus()}
 $('crb').onclick=()=>{$('fade').style.opacity=0;$('cr').hidden=true;paused=false;$('touch').hidden=!touch;last=performance.now();paintSigns();news('자유롭게 한성시를 돌아다닐 수 있다. 지도 화면에서 다른 결말을 골라 보자');lock()};
 function mkFoe(x,z,look,gun,hp=3){const p=mkPed('thug',x,z,look);p.gun=gun;p.hp=hp;p.t=rr2(.5,1.6);if(gun)gunOn(p.b);mis.peds.push(p);return p}
-const gunG=(()=>{const b=new Batch();b.box(0,0,0,.05,.3,.07,0x1b1c1f);b.box(0,-.05,.06,.05,.09,.16,0x2a2c30);return b.build()})();function gunOn(b){if(b.gn)return;b.gn=new T.Mesh(gunG,MAT.flat);b.gn.position.set(0,-.62,.03);b.eR.add(b.gn)}
+const gunG=(()=>{const b=new Batch();b.box(0,0,0,.05,.3,.07,0x1b1c1f);b.box(0,-.05,.06,.05,.09,.16,0x2a2c30);return b.build()})();function gunOn(b){if(b.gn)return;b.gn=new T.Mesh(gunG,MAT.flat);b.gn.position.set(0,b.sk?-.47:-.62,b.sk?.045:.03);b.eR.add(b.gn)}
 function nextS(){const q=mis;q.s++;q.wd=0;const s=q.m.steps[q.s];if(!s)return doneM();if(s.if&&!s.if())return nextS();q.st=s;q.warn=0;q.det=0;q.tg=s.p||null;q.hunt=s.hunt||0;q.far=0;if(!q.hunt)for(const c of q.cars)if(c.role=='hunter'){c.role='left';c.drv=null;c.nav=null}
   if(s.ck)q.ck={s:q.s,p:[P.x,P.z],h:P.h,crew:crew.map(p=>p.who),car:q.car&&P.car===q.car?{t:q.car.t,c:q.car.col}:null};
   if(s.solo)clrCrew();if(s.join)addCrew(s.join);if(s.say)for(const l of s.say)talk(...l);if(s.heat){heat=max(heat,s.heat);wanted=min(5,floor(heat));seen=0}
