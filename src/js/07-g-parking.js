@@ -9,4 +9,7 @@ function keepCar(c){const l=pkAt(c.x,c.z);if(!l||mis||wanted||c.rot||c.role!='le
 function keptStep(){for(const c of[...cars])if(c.kept&&c!==P.car&&(!(S.pk||[]).includes(c.kept)||c.hp<=0||near(c)>215)){if(c.hp<=0)S.pk=(S.pk||[]).filter(k=>k!==c.kept);rmCar(c)}
  for(const k of S.pk||[]){if(!SPEC[k.t]||hypot(k.x-P.x,k.z-P.z)>170||cars.some(c=>c.kept===k))continue;for(const o of[...cars])if(o.role=='parked'&&hypot(o.x-k.x,o.z-k.z)<2.4)park(o);const c=mkCar(k.t,k.x,k.z,k.h,k.c);c.y=hgt(k.x,k.z);c.role='left';c.mine=true;c.kept=k;c.hp=k.hp}}
 const takeCar=c=>{if(!c.kept)return;S.pk=(S.pk||[]).filter(k=>k!==c.kept);c.kept=null;save()};
+// 본사 로비의 전시차: 가까이 가면 세운다. 몰고 나가면 그 자리는 멀리 갔다 올 때까지 비어 있다
+function hqStep(){if(!HQC.length)return;const d=hypot(HQC[0].x-P.x,HQC[0].z-P.z);if(d>190){for(const q of HQC){if(q.c&&q.c!==P.car&&cars.includes(q.c)&&near(q.c)>150)rmCar(q.c);q.c=null}return}
+ if(d>120)return;const R=[/^(현대|제네시스)/,/^기아/],L=hqStep.L||(hqStep.L=R.map(r=>Object.keys(SPEC).filter(k=>r.test(SPEC[k].n)&&SPEC[k].L<5.1&&!SPEC[k].bike)));HQC.forEach((q,i)=>{if(q.c||touch&&i%2)return;const l=L[q.k],c=mkCar(l[(i*(q.k?1:1)+(q.k?0:0))%l.length],q.x,q.z,q.h);c.y=hgt(q.x,q.z);c.role='left';q.c=c})}
 const nearLot=()=>PKL.slice().sort((a,b)=>hypot(a.x-P.x,a.z-P.z)-hypot(b.x-P.x,b.z-P.z))[0];
