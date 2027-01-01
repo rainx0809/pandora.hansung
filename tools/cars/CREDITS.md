@@ -20,13 +20,28 @@ Sketchfab에 올라온 작품을 [Objaverse](https://huggingface.co/datasets/all
 | `porter` | [Hyundai - Pother II (Bongo III)](https://sketchfab.com/3d-models/3869c5bc8dff40ad97ee165ba31e0ee1) | yunho98 | CC BY 4.0 |
 | `k5b` | [Kia Optima K5 2021 3d Modele](https://sketchfab.com/3d-models/98b27f2c284146b7b64698f094c0f7d5) | ua1k | CC BY 4.0 |
 | `optsx` | [Kia Optima SX T-GDI](https://sketchfab.com/3d-models/1cc0466a1cf14992b3329b13676e1295) | SpoonSports | CC BY 4.0 |
+| `g70` | [Genesis G70](https://sketchfab.com/3d-models/ded2c8428fb9499ebd2bfc69c5592b02) | Lucas.Karlsmoen | CC BY 4.0 |
+| `kona` | [Hyundai Kona 2022](https://sketchfab.com/3d-models/7d1d7fda8e0a445491ddff8634d8de95) | Techno Kunal Gamerz | CC BY 4.0 |
+| `starex` | [Hyundai Starex 2018](https://sketchfab.com/3d-models/0cd483437f464f00b0d892d4cf31e479) | beastblox124 | CC BY 4.0 |
 
-`k5b`, `optsx`, `i30`, `rodius`의 바퀴는 `sportage`의 것을, `tico`, `pony1`의 바퀴는 `damas1`의 것을 크기만 맞춰 썼다. `db11`의 바퀴는 `mustang`의 것이다.
+`k5b`, `optsx`, `i30`, `rodius`의 바퀴는 `sportage`의 것을, `tico`, `pony1`의 바퀴는 `damas1`의 것을 크기만 맞춰 썼다. `db11`의 바퀴는 `mustang`의 것이다. `es350`은 `accord`, `supra`와 `m5`는 `x5`, `compass`와 `esca`는 `kona`, `modely`는 `malibu`의 바퀴를 쓴다.
 
 ## 그 밖의 차
 
 | 이름 | 작품 | 만든 사람 | 이용 조건 |
 |---|---|---|---|
+| `modely` | [Tesla Model Y 2021](https://sketchfab.com/3d-models/c0a86cac582d4b33aba0fb1b1912d970) | 763468712 | CC BY 4.0 |
+| `m5` | [2021 Bmw M5cs](https://sketchfab.com/3d-models/238f73474e984021ad598f483f197c1f) | RADMATTER12 | CC BY 4.0 |
+| `x5` | [2020 BMW X5 M Competition](https://sketchfab.com/3d-models/9b211d525797457e988c903f67d0b753) | David_Holiday | CC BY 4.0 |
+| `eqe` | [Mercedes Benz EQE AMG](https://sketchfab.com/3d-models/1f1dfa0adfc943039d3870a5b958f069) | Casacade Models | CC BY 4.0 |
+| `es350` | [2021 Lexus ES350 F Sport](https://sketchfab.com/3d-models/ec3a23f5653d44a68b4b2d5d6c3a582b) | David_Holiday | CC BY 4.0 |
+| `tiguan` | [VW Tiguan 2021](https://sketchfab.com/3d-models/0a11d748fd8f4b3f9bc879aed8d6d208) | Hyap | CC BY 4.0 |
+| `rrs` | [Range Rover Sport SVR-2022](https://sketchfab.com/3d-models/1ecc16b36de747f3afed18071ec96a8f) | abodevleri | CC BY 4.0 |
+| `supra` | [Toyota GR Supra](https://sketchfab.com/3d-models/9231f2d5e71a43dd87603dc0b339d99d) | thelightning | CC BY 4.0 |
+| `malibu` | [Chevrolet Malibu Premier 2022](https://sketchfab.com/3d-models/55aa80115ee04aa79c802f3baf454326) | Type_S | CC BY 4.0 |
+| `compass` | [Jeep Compass 2022 Lowpoly](https://sketchfab.com/3d-models/e4087350c4d84d8391de09b405c96488) | Davidson | CC BY 4.0 |
+| `esca` | [2021 Cadillac Escalade](https://sketchfab.com/3d-models/8330bdf5cbaf4e25a9031990ca8621de) | David_Holiday | CC BY 4.0 |
+| `accord` | [2020 Honda Accord Hybrid LX](https://sketchfab.com/3d-models/fea3914433e148508c857ac578a0f331) | GT500Kicks! | CC BY 4.0 |
 | `revuelto` | [Lamborghini Revuelto](https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3) | ALIEEEN | CC BY 4.0 |
 | `phantom` | [Rolls-Royce Phantom](https://sketchfab.com/3d-models/rollsroyce-phantom-1a2f117c8f1b4324b5a5dd70d38d396b) | Jagguz_wrld | CC BY 4.0 |
 | `db11` | [Aston Martin DB11](https://sketchfab.com/3d-models/936854ba7dde46f09a47d355d433808c) | Hari | CC BY 4.0 |
@@ -46,9 +61,7 @@ CC BY-SA 4.0인 `p911`과 `venue`는 바꾼 모형도 같은 조건(CC BY-SA 4.0
 |---|---|---|
 | `audi_q7_2015` | 1.11 | 2019 razor24 <https://sketchfab.com/razor24> |
 | `audi_tt_2014_roadster` | 0.72 | 2019 razor24 <https://sketchfab.com/razor24> |
-| `bmw_x4_2014` | 2.44 | 2022 mk2design <https://sketchfab.com/mk2design> |
 | `dacia_duster_2010` | 1.13 | 2019 razor24 <https://sketchfab.com/razor24> |
-| `fiat_ducato_2014` | 1.01 | 2019 razor24 <https://sketchfab.com/razor24> |
 | `generic_compact_2007` | 0.52 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
 | `generic_hatchback_2007` | 0.54 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
 | `generic_hatchback_2011` | 0.64 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
@@ -57,8 +70,6 @@ CC BY-SA 4.0인 `p911`과 `venue`는 바꾼 모형도 같은 조건(CC BY-SA 4.0
 | `generic_sedan_1994` | 0.52 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
 | `generic_sedan_1995` | 0.42 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
 | `generic_sedan_1998` | 0.68 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
-| `generic_sedan_1999` | 0.63 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
-| `generic_sedan_2003` | 0.64 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
 | `generic_suv_1965` | 0.97 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
 | `generic_van_1992` | 0.68 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |
 | `generic_wagon_1980` | 0.75 | 2020-2025 Daniel Zhabotinsky <https://sketchfab.com/DanielZhabotinsky> |

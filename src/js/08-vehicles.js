@@ -1,13 +1,13 @@
 /* ───────── 탈것 ───────── */
 const SPEC={
-  gran:{n:'준중형 세단 (2003년식)',L:5,w:1.9,acc:13.5,max:40,yaw:2.2,m:1.6,hp:120},gen:{n:'준중형 세단 (2003년식)',L:5,w:1.92,acc:15,max:43,yaw:2.3,m:1.7,hp:125},casp:{n:'타타 알트로즈',L:3.6,w:1.62,acc:11,max:33,yaw:2.7,m:1,hp:85},
-  ev:{n:'테슬라 모델 3',L:4.75,w:1.92,acc:19,max:43,yaw:2.5,m:1.8,hp:115},ioniq:{n:'현대 아이오닉 5',L:4.6,w:1.89,acc:17,max:41,yaw:2.5,m:1.7,hp:115},mini:{n:'미니 컨트리맨',L:3.85,w:1.73,acc:14,max:39,yaw:2.8,m:1.1,hp:90},
+  gran:{n:'혼다 어코드',L:4.88,w:1.86,acc:13.5,max:40,yaw:2.2,m:1.6,hp:120},gen:{n:'제네시스 G70',L:4.685,w:1.85,acc:15,max:43,yaw:2.3,m:1.7,hp:125},casp:{n:'타타 알트로즈',L:3.6,w:1.62,acc:11,max:33,yaw:2.7,m:1,hp:85},
+  ev:{n:'테슬라 모델 Y',L:4.75,w:1.92,acc:19,max:43,yaw:2.5,m:1.8,hp:115},ioniq:{n:'현대 아이오닉 5',L:4.6,w:1.89,acc:17,max:41,yaw:2.5,m:1.7,hp:115},mini:{n:'미니 컨트리맨',L:3.85,w:1.73,acc:14,max:39,yaw:2.8,m:1.1,hp:90},
   sedan:{n:'기아 K5 (1세대)',L:4.6,w:1.86,acc:13,max:39,yaw:2.3,m:1.3,hp:100},hatch:{n:'대우 티코',L:3.5,w:1.6,acc:11,max:32,yaw:2.7,m:.9,hp:80},
-  suv:{n:'아우디 Q7',L:4.7,w:1.95,acc:12,max:37,yaw:2.1,m:1.7,hp:130},taxi:{n:'K5 택시',L:4.6,w:1.86,acc:13.5,max:40,yaw:2.4,m:1.3,hp:110},
+  suv:{n:'폭스바겐 티구안',L:4.51,w:1.84,acc:12,max:37,yaw:2.1,m:1.7,hp:130},taxi:{n:'K5 택시',L:4.6,w:1.86,acc:13.5,max:40,yaw:2.4,m:1.3,hp:110},
   truck:{n:'마쓰다 타이탄 트럭',L:5.2,w:1.9,acc:9.5,max:31,yaw:2,m:2.2,hp:160},bus:{n:'시내버스',L:10.9,w:2.5,acc:8,max:29,yaw:1.35,m:6,hp:320},
   kick:{n:'전동킥보드',L:1.15,w:.5,acc:7,max:8.4,yaw:3,m:.3,hp:35},scooter:{n:'배달 스쿠터',L:1.9,w:.75,acc:15,max:33,yaw:3,m:.35,hp:60},cop:{n:'K5 순찰차',L:4.6,w:1.86,acc:15.5,max:42,yaw:2.5,m:1.5,hp:150},
   k5:{n:'기아 K5 (3세대)',L:4.7,w:1.88,acc:15,max:43,yaw:2.45,m:1.5,hp:220},cub:{n:'시티백 오토바이',L:1.9,w:.75,acc:17,max:37,yaw:3,m:.35,hp:160},van:{n:'쌍용 로디우스',L:5,w:1.98,acc:13,max:37,yaw:2.1,m:2,hp:150},tow:{n:'견인차',L:6,w:2.05,acc:12.5,max:37,yaw:2.1,m:3,hp:260},super:{n:'황금 벤츠 SL 65 AMG',L:4.5,w:2,acc:22,max:56,yaw:2.7,m:1.4,hp:170},apc:{n:'장갑차',L:6.4,w:2.6,acc:11,max:35,yaw:1.8,m:6,hp:500},heli:{n:'헬기',L:7,w:2.6,acc:10,max:46,yaw:1.5,m:4,hp:260},
-  boss:{n:'회장님 대형 세단',L:5,w:1.95,acc:12,max:38,yaw:2.2,m:1.6,hp:160},...Object.fromEntries(Object.entries(MORE).map(([k,v])=>[k,v.S]))};
+  boss:{n:'회장님 벤츠 EQE',L:4.95,w:1.91,acc:12,max:38,yaw:2.2,m:1.6,hp:160},...Object.fromEntries(Object.entries(MORE).map(([k,v])=>[k,v.S]))};
 for(const k in RCAR){const d=rcDim(k);SPEC[k].L=d.h*2;SPEC[k].w=min(d.w*2,2.5)}
 const CC=[0xf2f1ee,0xf2f1ee,0x1f2226,0x34383d,0x9a9fa3,0xc6c9c9,0x243a63,0x8e2b25,0x6a7f6a,0xd9b13a];
 const geoCache={},rotG=(()=>{const b=new Batch();for(const a of[0,PI/2])b.box(0,0,0,10.5,.05,.32,0x24272a,a);b.box(0,-.1,0,.5,.2,.5,0x3a3d40);return b.build()})();
