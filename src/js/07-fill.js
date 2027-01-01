@@ -22,6 +22,7 @@ function doorway(d){B.neon.wall(0,.14,d/2+.09,2.1,2.5,0,0xffe8c0);for(const s of
 // 길가를 따라 채우기
 
 frontage();
+gasStations();
 lots();
 for(const e of E){if(e.br||e.hw==5)continue;for(const q of[-1,1])for(let s=e.j0+3;s<e.L-e.j1-3;){const m=off(e,s+6,q*(e.hw+12)),t=dis(m[0],m[1]);let w,d,h;
    if(t=='o'){w=rr(19,28);d=rr(18,24);h=3*Math.round(lerp(13,e.hw>=13?46:e.hw>=9?34:24,sr()**1.35))}else if(t=='c'){w=rr(10,16);d=rr(11,15);h=3*floor(rr(3,e.hw>=9?13:9))}else if(t=='k'){w=rr(8,13);d=rr(9,13);h=3*floor(rr(2,6))}else if(t=='h'){w=rr(9,13);d=rr(7,9);h=0}else if(t=='a'){if(sr()<.45){w=rr(10,16);d=11;h=3*floor(rr(2,5))}else{w=rr(24,38);d=10;h=3*floor(rr(15,33))}}else{w=rr(8,12);d=rr(8.5,11);h=3*floor(rr(3,6))}

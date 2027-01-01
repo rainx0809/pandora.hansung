@@ -7,7 +7,7 @@ const K={},joy={x:0,y:0};
 function hurt(v){if(P.down>0||!started||cutQ||cine)return;P.hp-=v;flash=min(.6,flash+v/50);P.rest=6;if(P.hp<=0)faint()}
 function respawn(q,fee,t,s){P.down=2.4;big(t,s);failM(t=='탈진'?'병원에 실려 갔다':'경찰서에 다녀왔다');setTimeout(()=>{if(P.car)leave(true);const f=min(P.money,fee);P.money-=f;unfly();[P.x,P.z]=q.p;P.hp=100;heat=wanted=arrest=0;P.down=0;P.h=0;P.gy=hgt(P.x,P.z);scan();for(const c of cars.filter(c=>c.role=='cop'))rmCar(c);tod=(tod+3)%24;save()},2300)}
 function lostM(t,w){P.hp=0;arrest=0;P.down=2.2;big(t,mis.m.n);const q=mis;setTimeout(()=>{P.hp=100;P.down=0;if(mis===q)failM(w)},1900)}
-function faint(){slowmo(1.6,.3,1);if(mis)return lostM('탈진','도현이 쓰러졌다');P.hp=0;respawn(SP.hosp,50000,'탈진','한성의료원에서 눈을 뜬다. 진료비 최대 5만 원')}
+function faint(){slowmo(1.6,.3,1);if(mis)return lostM('탈진','도현이 쓰러졌다');P.hp=0;respawn(SP.sev||SP.hosp,50000,'탈진','신촌 세브란스병원 응급실에서 눈을 뜬다. 진료비 최대 5만 원')}
 function busted(){if(mis)return lostM('검거','경찰에 붙잡혔다');arrest=0;respawn(SP.police,80000,'훈방 조치','반성문 한 장, 범칙금 최대 8만 원')}
 function enter(c){takeCar(c);if(c.drv=='npc'){const p=mkPed('walk',c.x-cos(c.h)*-1.9,c.z+sin(c.h)*-1.9,c.look||pick(LOOKS));p.st='flee';p.t=5;say3(p,pick(['내 차! 내 차!','할부도 안 끝났는데!','도둑이야!','어어? 어어어?']));addHeat(c.role=='cop'?1.6:1.05);if(c.out){rmPed(c.out);c.out=null}dropRiders(c)}
   else if(!c.mine&&Math.random()<.3){addHeat(.5);say3(c,'삐용! 삐용!')}

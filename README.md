@@ -74,6 +74,7 @@ node build.mjs
 | 큰 지도 | `src/js/16e-map.js` |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
 | 시작할 때 나오는 인트로 | `src/js/20c-intro.js` |
+| 주유소 짓기, 기름 넣기와 폭발 | `src/js/07-f-gas.js`, `src/js/14b-gas.js` |
 | 추가 승용차, 작업차, 버스 | `src/js/07b2-morecars.js` |
 | 사람 모델 (`people.js`) | 입히고 움직이기 `src/js/09-people.js`, 만들기 `tools/people` (Microsoft Rocketbox, MIT. `tools/people/LICENSE-Rocketbox.md`) |
 | 로고와 아이콘 (`logo.svg`, `word.svg`, `icon.svg`을 만든다) | `tools/logo.py`, 글자 윤곽은 `tools/logo-glyphs.json` (Alfa Slab One 글꼴, SIL OFL) |

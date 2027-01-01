@@ -13,7 +13,7 @@ function drawBig(g,v){const W=g.canvas.width,H=g.canvas.height,k=v.k,u=v.px/k,x0
   const pin=(x,z,c,r,s)=>{if(!inn(x,z,30*u))return;g.fillStyle='#fff';g.beginPath();g.arc(x,z,(r+2.4)*u,0,7);g.fill();g.fillStyle=c;g.beginPath();g.arc(x,z,r*u,0,7);g.fill();if(s){g.fillStyle='#fff';g.font=`700 ${r*1.25*u}px 'Noto Sans KR','Noto Sans CJK KR',sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,z+.5*u)}R.push([x-r*u,z-r*u,x+r*u,z+r*u])};
   v.hit=[];if(t)pin(t[0],t[1],'#e23a2e',12,'!');if(t&&t.n)tx(t.n,t[0],t[1]-23*u,14,'#c22418',{f:1});
   if(MKIND.pk){if(k>.34)for(const l of PKL)if(inn(l.x,l.z,20*u)){pin(l.x,l.z,'#1f56b8',k>.6?7.5:5,'P');v.hit.push([l.x,l.z,l.n])}for(const q of S.pk||[]){pin(q.x,q.z,'#e08a1e',9,'차');v.hit.push([q.x,q.z,'세워 둔 '+(SPEC[q.t]||{}).n])}}
-  if(MKIND.sh)for(const s of SHOPS)if(k>.3){pin(s.x,s.z,s.c,8.5,s.i);v.hit.push([s.x,s.z,{식:'포장마차',차:'정비소',집:'아지트'}[s.i]||'가게'])}
+  if(MKIND.sh)for(const s of SHOPS)if(k>.3&&!s.hid){pin(s.x,s.z,s.c,8.5,s.i);v.hit.push([s.x,s.z,{식:'포장마차',차:'정비소',집:'아지트',유:'주유소'}[s.i]||'가게'])}
   if(MKIND.lm){const seen=S.lm||[];for(const l of LMK)if(inn(l[1],l[2],20*u)){const b=seen.includes(l[0]);if(k<.24&&!/타워|빌딩|경복궁|숭례문|공항|서울역|국회|대학교$/.test(l[0]))continue;pin(l[1],l[2],b?'#8a2f6b':'#c2608f',4.4);v.hit.push([l[1],l[2],l[0]]);tx(l[0],l[1],l[2]-12*u,12.5,'#7a2359')}}
   if(MKIND.sub&&k>.26)for(const e of entL)if(inn(e.x,e.z,20*u)){const l=linesAt(e.k);pin(e.x,e.z,l.length?SLN[l[0]].c.replace(/^#?/,'#'):'#2456e0',k>.6?6.5:4.4);v.hit.push([e.x,e.z,stN(e.k)]);if(k>.42)tx(stN(e.k),e.x,e.z+14*u,12,'#1d4f9a')}
   if(k>.38)for(const[n,l]of RNM){const e=l.filter(e=>vis.includes(e)).sort((a,b)=>b.L-a.L)[0];if(!e)continue;const p=at(e,e.L/2);tx(n,p.x,p.z,11.5,'#5f5646')}

@@ -12,7 +12,7 @@
  // 굴다리: 연세로 위 철교에 붙은 이름
  {const e=E.find(e=>e.nm=='연세로');let b=null,d=1e9;for(let s=0;s<e.L;s+=2){const p=at(e,s);GYE.q.forEach((q,i)=>{const k=hypot(q[0]-p.x,q[1]-p.z);if(k<d){d=k;b=i*GYE.ds}})}const p=at(GYE,b),y=r.Y(b),h=atan2(-p.tz,p.tx);for(const s of[0,PI])BIG.push([p.x+sin(h+s)*4.2,y-1.3,p.z+cos(h+s)*4.2,h+s,s?'젊음의 거리 신촌':'연세대학교 앞','#ffffff',13])}
  // 세브란스병원: 20층 본관, 암병원, 제중관과 어린이병원
- mark('신촌 세브란스병원',126.9456,37.5607,72,40,()=>{const G=0xe6e8e6,W=0xc9ccc8,Q=XF;B.walk.flat(0,.14,14,71,12,0xc4bfb2,[[0,0],[18,0],[18,3],[0,3]]);
+ mark('신촌 세브란스병원',126.9456,37.5607,72,40,()=>{const G=0xe6e8e6,W=0xc9ccc8,Q=XF;SP.sev={p:xw(0,16)};B.walk.flat(0,.14,14,71,12,0xc4bfb2,[[0,0],[18,0],[18,3],[0,3]]);
   later(Q.x,Q.z,0,Q.y,()=>{// 본관: 살짝 휜 병동과 유리 로비
    const n=9;for(let i=0;i<n;i++){const a=(i/(n-1)-.5),x=-13+a*38,z=-6+a*a*14,ry=-a*.62;B.conc.box(x,9,z,4.9,58,15,W,ry,12);for(let f=0;f<18;f++)B.flat.box(x,11.6+f*3.1,z,5,.42,15.4,G,ry);B.flat.box(x,67,z,5,1.5,15.6,G,ry)}addCol(-13,-3.5,40,18,68);B.flat.box(-13,68,-5,20,5,8,W);B.flat.geo(CYL,-13,73.3,-5,0x5f666a,6,.4,6);for(const[a,b]of[[4,1],[1,4]])B.neon.box(-13,73.6,-5,a,.06,b,0xffffff);
    B.glassB.box(-12,0,3,44,9,18,0xb0c6cc,0,12);B.flat.box(-12,9,3,45,.9,19,G);for(let i=0;i<=14;i++)B.flat.box(-34+i*3.14,0,12.2,.3,9,.4,G);addCol(-12,3,44.5,18.5,10);B.flat.box(-12,4.6,15,16,.4,6,0x8d9296);for(const s of[-1,1])B.flat.box(-12+s*7,.1,17.4,.5,4.6,.5,W);

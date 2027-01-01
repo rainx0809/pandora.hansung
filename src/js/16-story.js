@@ -169,9 +169,9 @@ function tracer(a,b){const q=trs[tri=(tri+1)%14],l=hypot(b[0]-a[0],b[1]-a[1],b[2
 const foe=p=>p.role=='thug'&&p.hp>0;
 function shoot(){if(P.fly||P.cd>0||P.down)return;if(P.mag<=0){P.cd=1.1;P.mag=12;news('재장전');sfx.door();return}P.cd=.24;P.mag--;P.act=.34;const f=cam.getWorldDirection(new T.Vector3()),o=cam.position;if(!P.car)P.h=atan2(f.x,f.z);let best=null,ba=touch?.2:.055;
   const tst=(x,y,z,r,q)=>{const dx=x-o.x,dy=y-o.y,dz=z-o.z,d=hypot(dx,dy,dz);if(d>90)return;const a=Math.acos(clamp((dx*f.x+dy*f.y+dz*f.z)/d,-1,1))-r/d;if(a<ba&&los(P.x,P.z,x,z)){ba=a;best=q}};
-  for(const p of peds)if(p.role!='ally'&&!p.down&&p.hp>0)tst(p.x,hgt(p.x,p.z)+1.2,p.z,.4,{p});for(const c of cars)if(c!==P.car&&!best)tst(c.x,c.y+.9,c.z,1.1,{c});
-  const m=[P.x+sin(P.h)*.7,P.gy+1.35+P.y,P.z+cos(P.h)*.7],e=best?best.p?[best.p.x,hgt(best.p.x,best.p.z)+1.25,best.p.z]:[best.c.x,best.c.y+.9,best.c.z]:[o.x+f.x*70,o.y+f.y*70,o.z+f.z*70];tracer(m,e);sfx.gun(.5);shake=max(shake,.12);
-  if(best?.p){const p=best.p;p.alert=1;strike(p,p.role=='thug'?2:3,sin(P.h)*2,cos(P.h)*2)}else if(best){best.c.hp-=9;best.c.daze=.5;puff(e[0],1.2,e[2],0xffd27a,.5)}
+  for(const p of peds)if(p.role!='ally'&&!p.down&&p.hp>0)tst(p.x,hgt(p.x,p.z)+1.2,p.z,.4,{p});for(const c of cars)if(c!==P.car&&!best)tst(c.x,c.y+.9,c.z,1.1,{c});if(!best)for(const s of GST)if(abs(s.x-P.x)<100&&abs(s.z-P.z)<100&&!(s.off>clockT))for(const q of s.p)tst(q[0],s.y+1.2,q[1],.5,{g:[s,q]});
+  const m=[P.x+sin(P.h)*.7,P.gy+1.35+P.y,P.z+cos(P.h)*.7],e=best?best.g?[best.g[1][0],best.g[0].y+1.2,best.g[1][1]]:best.p?[best.p.x,hgt(best.p.x,best.p.z)+1.25,best.p.z]:[best.c.x,best.c.y+.9,best.c.z]:[o.x+f.x*70,o.y+f.y*70,o.z+f.z*70];tracer(m,e);sfx.gun(.5);shake=max(shake,.12);
+  if(best?.p){const p=best.p;p.alert=1;strike(p,p.role=='thug'?2:3,sin(P.h)*2,cos(P.h)*2)}else if(best?.g)gasBoom(...best.g);else if(best){best.c.hp-=9;best.c.daze=.5;puff(e[0],1.2,e[2],0xffd27a,.5)}
   for(const p of peds){if(p.role=='walk'&&p.st=='walk'&&near(p)<40){p.st='flee';p.t=5}if(p.role=='thug'&&near(p)<45)p.alert=1}if(!mis)addHeat(.16)}
 function foeShot(x,y,z,d){if(shotT>0)return false;shotT=.36;const hit=Math.random()<clamp(.5-d*.008-(P.car?abs(P.car.vf)*.012:P.sp*.035),.08,.5);const a=hit?0:rr2(-1.4,1.4);tracer([x,y,z],[P.x+a,P.gy+1.1+(hit?0:rr2(0,1.3)),P.z+a]);sfx.gun(.25);if(hit){if(P.car){P.car.hp-=4;hurt(1.5)}else hurt(rr2(5,8))}return true}
 // 적과 동료의 움직임
@@ -240,7 +240,7 @@ function mission(dt){use=null;shotT-=dt;for(const q of trs)if(q.t>0&&(q.t-=dt)<=
     else if(s.t=='go'){q.tg=s.p;if(dp<(s.foot?3.2:9)&&!P.fly){if(s.foot&&P.car)txt+='\n차에서 내리세요';else if(abs(P.car?P.car.vf:0)<5){sfx.coin();return nextS()}else txt+='\n멈추세요'}}
   }else if(job){const p=job.p;job.t-=dt;txt=job.txt+`\n남은 시간 ${Math.ceil(job.t)}초 · ${won(job.pay)}`;if(P.car!==job.car){job=null;news('콜이 취소됐다')}else if(job.t<=0){job=null;news('늦었다. 콜 취소')}else if(hypot(p[0]-P.x,p[1]-P.z)<6&&abs(P.car.vf)<4){sfx.coin();if(job.pick){const o=job;newLeg(o);duo(o.who,pick(RIDE[o.who]))}else{P.money+=job.pay;news('운임 '+won(job.pay)+' 입금');const fd=job.car.t=='scooter';job=null;save();if(fd)duo('음식 시킨 손님',pick(HAND))}}}
   else{const m=MIS[S.mi];if(m){txt='시작 지점으로 가세요';const d=hypot(m.at.p[0]-P.x,m.at.p[1]-P.z);if(d<3&&!P.car&&!wanted)use={txt:`「${m.n}」 시작`,fn:()=>startM(S.mi)};else if(d<9)txt+=wanted?'\n경찰부터 따돌리세요':P.car?'\n차에서 내리세요':''}else txt='자유 행동 중';if(way)txt=`${way.n}\n${dst(...way)} 남음`;if(ev)txt=ev.txt}
-  if(!use)for(const s of SHOPS)if(hypot(s.x-P.x,s.z-P.z)<(s.road?4.5:2.3)&&(s.road||!P.car)&&(!s.road||P.car)&&(!P.car||abs(P.car.vf)<3))use=s;
+  if(!use)for(const s of SHOPS)if(hypot(s.x-P.x,s.z-P.z)<(s.r||(s.road?4.5:2.3))&&(s.road||!P.car)&&(!s.road||P.car)&&(!P.car||abs(P.car.vf)<3))use=s;
   if(!use)use=lifeUse(q);
   if(P.fly)use=null;else if(!use&&!P.car&&!wanted&&!P.down&&!cutQ&&!cine&&(!q||q.st&&q.st.t=='go'&&!q.hunt)&&!nearCar()){const p=peds.find(canChat);if(p)use={txt:'말 걸기',fn:()=>chat(p)}}
   if(q&&q!==mis)return;const[a,b]=txt.split(/\n(.*)/s),o=$('obj');if(o.dataset.t!==txt){o.dataset.t=txt;o.textContent='';const i=document.createElement('i');const wy=!q&&!job&&(ev||way);i.textContent=q?q.m.n:job?'콜':ev&&wy?ev.n:wy?'길 안내':MIS[S.mi]?'다음 이야기':'한성시';o.append(i,!q&&!job&&!wy&&MIS[S.mi]?MIS[S.mi].n:a);if(b){const e=document.createElement('small');e.textContent=b;o.append(e)}}
