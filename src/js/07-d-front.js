@@ -104,5 +104,5 @@ function frontage(){const lt=LMK.find(l=>l[0]=='롯데월드타워');if(lt){cons
    if(fr&&V-d/2>17&&st&&st[1]=='s')for(const s of[-1,1])for(let i=1;i<N-1;i++){const v0=lerp(d/2,V-6,i/N),v1=lerp(d/2,V-6,(i+1)/N),a=pw/2+1.8,b=min(W/2-3,a+w*.36);if(oc(s*b,v1)||oc(s*a,v1)||oc(s*b,v0))continue;if(sp&&s*sp[0]>a-6&&s*sp[0]<b+6&&sp[1]>v0-3&&sp[1]<v1+3)continue;const P=(u,v)=>{const[a,b]=W2(u,v);return[a,hgt(a,b)+.12,b]},[cx,cz]=W2(s*a,v0);XF=null;chunk(cx,cz);for(let q=0;q<3;q++){const u0=lerp(a,b,q/3),u1=lerp(a,b,(q+1)/3);B.flat.poly([P(s*u0,v0),P(s*u1,v0),P(s*u1,v1),P(s*u0,v1)],[0,1,0],col((i+q)%2?0x5c8a3e:0x64934a))}}
    if(fr&&gt!='0'){const gv=V-(gt=='s'&&V-d/2>13?7:gt=='s'&&V-d/2>10?5.4:2.2),[a,b]=W2(0,gv);let q=1;for(const s of[-1,1])if(GK[gi(...W2(s*(pw/2+1),gv))])q=0;if(q)later(a,b,ry,hgt(a,b),()=>signGate(n,a,b,ry,pw+1.6,gt))}}
   for(let v=d/2-1;v<V+1;v+=1.7)for(let u=-W/2;u<=W/2;u+=1.7)put(u,v);
-  for(let i=0;i<W/10;i++)for(const q of[-1,1]){const u=q*(W/2-2.5),v=d/2+4+i*9;if(v>V-4)break;const[a,b]=W2(u,v);if(occ[gi(a,b)]==3&&!(sp&&abs(sp[0]-u)<8&&abs(sp[1]-v)<5))tree(a,b,1,i%2)}}
+  if(n!='서강대학교')/* 정문 앞 진입로에는 나무를 세우지 않는다 */for(let i=0;i<W/10;i++)for(const q of[-1,1]){const u=q*(W/2-2.5),v=d/2+4+i*9;if(v>V-4)break;const[a,b]=W2(u,v);if(occ[gi(a,b)]==3&&!(sp&&abs(sp[0]-u)<8&&abs(sp[1]-v)<5))tree(a,b,1,i%2)}}
  XF=null}

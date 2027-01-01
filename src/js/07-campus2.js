@@ -37,7 +37,7 @@
    for(let i0=0;i0<p.length-1;i0+=14){const L=p.slice(i0,i0+15),[X,Z]=L[0];later(X,Z,0,0,()=>{const pt=(q,o,y=0)=>{const x=q[0]-q[4]*o,z=q[1]+q[3]*o;return[x-X,H(x,z)+y,z-Z]},k=col(0x4d5054),yl=col(0xd9b23a);for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],n=i0+i;
      // 가로로 네 조각: 비탈에서도 땅에 붙는다
      for(let c=0;c<4;c++){const u=c/2-1,v=u+.5;B.flat.poly([pt(a,a[2]*u),pt(a,a[2]*v),pt(b,b[2]*v),pt(b,b[2]*u)],[0,1,0],k)}
-     for(const g of[-1,1]){const m=[(a[0]+b[0])/2-a[4]*g*a[2],(a[1]+b[1])/2+a[3]*g*a[2]];if(onO(m[0],m[1],p,-.15))continue;const A=pt(a,g*a[2],.1),E=pt(b,g*b[2],.1),A2=pt(a,g*(a[2]+.3),.1),E2=pt(b,g*(b[2]+.3),.1),dn=q=>[q[0],q[1]-.3,q[2]],c=col(0xb4b0a6);B.flat.poly([A,A2,E2,E],[0,1,0],c);B.flat.poly([A,E,dn(E),dn(A)],[a[4]*g,0,-a[3]*g],c);B.flat.poly([A2,E2,dn(E2),dn(A2)],[-a[4]*g,0,a[3]*g],c)}
+     for(const g of[-1,1]){const m=[(a[0]+b[0])/2-a[4]*g*a[2],(a[1]+b[1])/2+a[3]*g*a[2]];if(onO(m[0],m[1],p,-.15)||s.k=='SG'&&sgIn(m[0]-s.ux(106),m[1]-s.uz(242)))continue;const A=pt(a,g*a[2],.1),E=pt(b,g*b[2],.1),A2=pt(a,g*(a[2]+.3),.1),E2=pt(b,g*(b[2]+.3),.1),dn=q=>[q[0],q[1]-.3,q[2]],c=col(0xb4b0a6);B.flat.poly([A,A2,E2,E],[0,1,0],c);B.flat.poly([A,E,dn(E),dn(A)],[a[4]*g,0,-a[3]*g],c);B.flat.poly([A2,E2,dn(E2),dn(A2)],[-a[4]*g,0,a[3]*g],c)}
      if(min(a[2],b[2])>1.9&&n%2==0&&!onO(a[0],a[1],p,0))B.flat.poly([pt(a,-.07,.02),pt(a,.07,.02),pt(b,.07,.02),pt(b,-.07,.02)],[0,1,0],yl);
      if(n%34==17&&a[2]>1.5&&!onO(a[0],a[1],p,-2))for(let c=0;c<6;c++){const w=a[2]*2/6,o=-a[2]+c*w,q=[a[0]+a[3]*.55,a[1]+a[4]*.55,0,a[3],a[4]];B.flat.poly([pt(a,o,.05),pt(a,o+w,.05),pt(q,o+w,.05),pt(q,o,.05)],[0,1,0],c%2?yl:col(0xdfe1e0))}}})}}};
  // 캠퍼스 하나를 세운다. f: 특별한 건물(표식 -> 짓는 함수)
@@ -84,6 +84,7 @@
   const{A}=G;
   // 알바트로스탑: 두 날개를 세운 흰 탑
   {const[x,z]=A.alba;later(x,z,PI/2,hgt(x,z),()=>{cyl(5,5.3,.8,0,-.2,0,std,'flat',28);cyl(4.4,4.4,.12,0,.6,0,0x4f7a38,'flat',28);box(0,.5,0,3.4,1.5,2.4,0x77736a);for(const s of[-1,1])side([[s*.25,2],[s*1.5,2],[s*1.15,8],[s*2.6,15.5],[s*.5,11.5],[s*.18,6]],.9,0xcfccc3);B.flat.geo(SPH,0,12.6,0,0xb08a3c,.55,.55,.55);addCol(0,0,3.6,3,14)})}
+  sogangGate(A.alba);
  }
 
  // ── 한양대학교 ── 지하철역에서 이어지는 애지문, 사자상, 돌기둥 본관
