@@ -47,6 +47,7 @@ node build.mjs
 | 추가 차종 26종 (제원·차체·덧붙임) | `src/js/07b2-morecars.js` |
 | 경희대, 서강대, 한양대, 국립중앙박물관, 국회 건물 | `src/js/07-campus2.js` |
 | 명지대 인문캠퍼스와 둘레 골목, 아파트 | `src/js/07-c-myongji.js` |
+| 코엑스, 스타필드 코엑스몰, 별마당도서관, 무역센터 블록 | `src/js/07-c-coex.js`, 2층 바닥은 `src/js/04-geography.js`의 `twAt` |
 | 역 이름에 들어간 대학교 12곳(광운·서울교대·동국·성신·한성·숙명·총신·숭실·중앙·세종·동덕·시립) | `src/js/07-c-unis.js`, 자료 `src/js/03e-uni-map.js`, 공용 틀 `src/js/07-c-0kit.js`, 변환 `tools/uni/convert.py` |
 | 당산철교와 당산역, 2호선 전동차 | `src/js/06b2-dangsan.js`, `src/js/07-c-dangsan.js` |
 | 63빌딩(금빛 탑, 별관 미술관, 전망층) | `src/js/07-b2-63.js` |
@@ -115,6 +116,7 @@ node build.mjs
 - 지하철역 좌표: [nemorize](https://gist.github.com/nemorize/ac5f39ff62b6bf82dc496d10c69b2b46) (CC0 1.0)
 - 지하철 노선과 역 위치, 영문 이름: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [korea-mcp](https://www.npmjs.com/package/korea-mcp)(MIT)가 정리한 자료에서 골라 `src/js/04b-subway-data.js`에 담았다
 - 명지대 건물 윤곽, 둘레 골목과 아파트, 홍제천 물길: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
+- 코엑스 블록의 건물 윤곽과 층수: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 대학교 12곳의 건물 윤곽, 길, 운동장: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 당산철교 선형과 당산역 승강장 배치: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 63빌딩 평면과 높이: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
