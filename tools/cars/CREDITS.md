@@ -21,7 +21,7 @@ Sketchfab에 올라온 작품을 [Objaverse](https://huggingface.co/datasets/all
 | `k5b` | [Kia Optima K5 2021 3d Modele](https://sketchfab.com/3d-models/98b27f2c284146b7b64698f094c0f7d5) | ua1k | CC BY 4.0 |
 | `optsx` | [Kia Optima SX T-GDI](https://sketchfab.com/3d-models/1cc0466a1cf14992b3329b13676e1295) | SpoonSports | CC BY 4.0 |
 
-`k5b`, `optsx`, `i30`, `rodius`의 바퀴는 `sportage`의 것을, `tico`, `pony1`의 바퀴는 `damas1`의 것을 크기만 맞춰 썼다.
+`k5b`, `optsx`, `i30`, `rodius`의 바퀴는 `sportage`의 것을, `tico`, `pony1`의 바퀴는 `damas1`의 것을 크기만 맞춰 썼다. `db11`의 바퀴는 `mustang`의 것이다.
 
 ## 그 밖의 차
 

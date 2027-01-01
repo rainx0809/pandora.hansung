@@ -17,7 +17,7 @@ function matOX(n,c,w){if(/Logo|^Badge|Wheel_Badge|Caliper|^Lens_Clear|Plate_Blac
 const R={
  revuelto:{len:4.95,paint:/^Body$/,tyre:/^Tire$/,glass:/^Windows$/,lens:/[Hh]eadlight_glass|Turning_light_glass/,red:/Tail/,white:/^(Headlight.*|Light|Turning.*)$/,chrome:/mirror|Exhaust|rotor/,skip:/Logo|Caliper|Engine|lol/},
  phantom:{len:5.76,paint:/^car_body_in$/,tyre:/^tire$/,glass:/^car_glass$/,lens:/head_light_glass|back_light_glass/,red:/^brake_3$/,white:/bulb|light_inc/,chrome:/mettal|rim|grill|logo|stand/,skip:/button|digital/},
- db11:{flip:1,len:4.74,paint:/^Body_Color$/,tyre:/^Tire/,glass:/^Glass$/,lens:/Lights_Glass/,red:/Tail|Brake_Lights|Rear_Lights/,white:/Beams|Day_Lights|Reverse/,chrome:/Chrome|Alumin|Rim_White|Disc/,skip:/Badge|Sticker|Engine|Hose|Stitch|Letter|License/},
+ db11:{wh:'mustang',flip:1,len:4.74,paint:/^Body_Color$/,tyre:/^Tire/,glass:/^Glass$/,lens:/Lights_Glass/,red:/Tail|Brake_Lights|Rear_Lights/,white:/Beams|Day_Lights|Reverse/,chrome:/Chrome|Alumin|Rim_White|Disc/,skip:/Badge|Sticker|Engine|Hose|Stitch|Letter|License/},
  c8:{flip:1,len:4.63,paint:/^Body_Color$/,tyre:/^Tire/,glass:/Windshield/,dark:/Dark_Engine/,red:/Taill|Brake_Lights/,white:/Headlights|Day_Lights|Reverse|^Lights$/,chrome:/Chrome$|Mirror|Alumin|Disc|^material$/,skip:/Badge|Engine_(Decals|Cover)|Pipes|Buttons|supergt|License/},
  mustang:{flip:1,len:4.79,paint:/^CarPaint2$/,tyre:/^material$|^Gum/,node:/Gum/,glass:/WindowGlass/,red:/Material\.00[37]/,chrome:/Chrome|Silver|Weels/,skip:/logo/},
  e30:{len:4.35,paint:/PAINT$/,tyre:/TIRE$/,rim:/RIM$|Disc/,lens:/LENS$/,skip:/EMBLEM|Caliper/,pal:1},
@@ -32,7 +32,7 @@ const R={
  soul:{len:4.12,paint:/^Car_Paint/,tyre:/^Tire$/,glass:/^$/,dark:/^Tinted/,lens:/^Clear/,red:/^Tail/,chrome:/^Chrome|^Headl|^Mirror/,skip:/logo/},
  rodius:{wh:'sportage',flip:1,len:5.13,paint:/^SYRo_lak/,tyre:/^Gar_p4b/,glass:/^$/,chrome:/_chr|_cbs|_sbs|_alu_3/,rim:/^Gar_alu_[5-8]/,set:[[/_v(gr|bl)|_kob/,'trim',[.05,.05,.055]],[/_vwh/,'trim',[.4,.38,.34]]],cut:[[/_skl/,c=>c[1]>c[0]*1.03&&c[1]>=c[2]?['glass',[1,1,1]]:c[0]>.5&&c[1]<.1?['light',[1,.03,.02]]:['trim',c]]]},
  porter:{len:5.12,paint:/^Material_29$/,tyre:/^$/,glass:/^$/,dark:/^Material_87$/,sub:.045,skip:/_227$/,auto:.335},
- damas1:{flip:1,mir:-1,tri:17000,hub:.14,len:3.49,paint:/^material_3$/,tyre:/^\.001$/,glass:/^material_5$/,lens:/^material_11$/,red:/^material_(2|12)$/,chrome:/^material_8$|^material$/,set:[[/^material_9$/,'trim',[.9,.3,.03]]]},
+ damas1:{flip:1,mir:-1,mirf:1.3,tri:17000,hub:.14,len:3.49,paint:/^material_3$/,tyre:/^\.001$/,glass:/^material_5$/,lens:/^material_11$/,red:/^material_(2|12)$/,chrome:/^material_8$|^material$/,set:[[/^material_9$/,'trim',[.9,.3,.03]]]},
  tico:{wh:'damas1',turn:1,len:3.34,paint:/^RandomColor_3$/,tyre:/^Tires/,glass:/^RandomColor_4$/,rim:/^Rims/,set:[[/^RandomColor_[567]/,'trim',[.03,.03,.033]],[/^222/,'light',[1,.03,.02]],[/^s_MLV/,'light',[1,.96,.86]],[/^RandomColor_4$/,'gdark',[1,1,1]]]},
  pony1:{wh:'damas1',turn:1,len:3.97,paint:/^1001/,tyre:/^1004/,glass:/^$/,rim:/^1003/,cut:[[/^1004/,c=>c[0]>.2?['rim',[.45,.45,.47]]:['tyre',[.012,.012,.013]]],[/^1005/,c=>c[0]>.5&&c[1]<.3?['light',c[1]>.08?[1,.3,.03]:[1,.03,.02]]:c[0]>.5?['light',[1,.96,.86]]:['gdark',[1,1,1]]]]}};
 const mul=(a,b)=>{const o=Array(16).fill(0);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o},trs=n=>{const[t,q,s]=[n.translation||[0,0,0],n.rotation||[0,0,0,1],n.scale||[1,1,1]],[x,y,z,w]=q;return n.matrix||[(1-2*(y*y+z*z))*s[0],2*(x*y+z*w)*s[0],2*(x*z-y*w)*s[0],0,2*(x*y-z*w)*s[1],(1-2*(x*x+z*z))*s[1],2*(y*z+x*w)*s[1],0,2*(x*z+y*w)*s[2],2*(y*z-x*w)*s[2],(1-2*(x*x+y*y))*s[2],0,...t,1]};
@@ -75,6 +75,8 @@ async function loadR(f,r){const d=await io.read(f),g=d.getRoot(),raw={},tex=new 
  if(r.wh){const q=await loadR(`${RL}/${r.wh}.glb`,R[r.wh]),k0=(W.RF||W.LF).r/q.wr;for(const k in o.bk)if(k[0]=='w')delete o.bk[k];for(const k in q.bk)if(k[0]=='w')o.bk[k]={...q.bk[k],p:q.bk[k].p.map(v=>v*k0)}}
  // 한쪽 문짝이 빠진 모델은 반대쪽 도장면을 뒤집어 붙인다
  if(r.mir){const a=o.bk['b|paint'],n=a.p.length/3,I=[];for(let i=0;i<a.i.length;i+=3){const t=[a.i[i],a.i[i+1],a.i[i+2]];if(t.every(v=>a.p[v*3]*r.mir>=-.01)){I.push(...t,t[0]+n,t[2]+n,t[1]+n)}}const f=q=>q.map((v,i)=>i%3?v:-v);a.p=a.p.concat(f(a.p));a.n=a.n.concat(f(a.n));a.c=a.c.concat(a.c);a.i=I}
+/* mirf: 앞얼굴(z > mirf)에서 깨진 쪽을 성한 쪽으로 뒤집어 바꾼다 */
+ if(r.mirf)for(const k in o.bk){if(k[0]!='b'||k=='b|paint')continue;const a=o.bk[k],n=a.p.length/3,I=[];let hit=0;for(let i=0;i<a.i.length;i+=3){const t=[a.i[i],a.i[i+1],a.i[i+2]],x=(a.p[t[0]*3]+a.p[t[1]*3]+a.p[t[2]*3])/3*r.mir,z=(a.p[t[0]*3+2]+a.p[t[1]*3+2]+a.p[t[2]*3+2])/3;if(z<r.mirf||abs(x)<.25){I.push(...t);continue}hit=1;if(x>0)I.push(...t,t[0]+n,t[2]+n,t[1]+n)}if(!hit)continue;const f=q=>q.map((v,i)=>i%3?v:-v);a.p=a.p.concat(f(a.p));a.n=a.n.concat(f(a.n));a.c=a.c.concat(a.c);a.i=I}
  o.wr=(W.RF||W.LF).r; return o}
 // 사방에서 그려 봐서 한 번도 안 보이는 면은 버린다. 유리는 비친다
 function cull(Q,wheel){const D=[],N=wheel?9:30,G=wheel?300:640;if(wheel)for(let a=0;a<9;a++){const t=a/8*6.283,e=a?.75:0;D.push([-1,e*Math.cos(t),e*Math.sin(t)])}else for(let i=0;i<N;i++){const y=1-i/(N-1)*1.12,r=Math.sqrt(max(0,1-y*y)),t=i*2.39996;D.push([r*Math.cos(t),y,r*Math.sin(t)])}
