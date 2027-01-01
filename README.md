@@ -1,8 +1,82 @@
-<img src="logo.svg" alt="판도라: 한성시" width="420">
+<div align="center">
 
-# 판도라: 한성시
+<img src="logo.svg" alt="판도라: 한성시" width="180">
 
-서울 지리를 축약한 가상의 도시를 배경으로 한 3D 오픈월드 범죄 액션 게임입니다. 브라우저에서 바로 실행됩니다.
+### 이 가방, 절대 열지 마.
+
+서울을 통째로 줄여 담은 3D 오픈월드 범죄 액션 게임<br>
+설치 없이 브라우저에서 바로, PC와 휴대폰 모두
+
+[![지금 플레이](https://img.shields.io/badge/지금_플레이-e0442e?style=for-the-badge&logoColor=white)](https://rainx0809.github.io/pandora.hansung/)
+
+<a href="https://rainx0809.github.io/pandora.hansung/"><img src="docs/title.jpg" alt="판도라: 한성시 첫 화면" width="820"></a>
+
+</div>
+
+## 이야기
+
+퀵서비스 기사 **강도현**은 비 오는 날 강남에서 가방 하나를 맡습니다. 행선지는 인천항, 조건은 하나, 열어 보지 말 것. 가방 하나로 시작된 일이 흥신소와 렉카 방송인, 가짜 코인과 사이비까지 번집니다. 이야기는 14장이고, 마지막 선택에 따라 결말이 셋으로 갈립니다.
+
+## 이런 게임입니다
+
+<table>
+<tr>
+<td width="50%"><img src="docs/drive.jpg" alt="양재대로를 달리는 차"><br><b>서울을 달린다</b><br>지도에서 목적지를 찍으면 길과 남은 거리를 알려 줍니다.</td>
+<td width="50%"><img src="docs/map3d.jpg" alt="광화문 앞과 3D 지도"><br><b>3D 지도</b><br>구석 지도를 2D, 3D, 큰 3D로 바꿔 봅니다.</td>
+</tr>
+<tr>
+<td><img src="docs/night.jpg" alt="밤의 숭례문 앞길"><br><b>밤과 비</b><br>시간이 흐르고 비가 오고, 전조등을 켜고 달립니다.</td>
+<td><img src="docs/showroom.jpg" alt="기아 본사 로비의 전시차"><br><b>탈것 119종</b><br>경차와 스포츠카부터 시내버스, 소방차, 지게차, 헬기까지 몰 수 있습니다.</td>
+</tr>
+</table>
+
+- **돌아다닐 이유**: 찾아가면 기록되는 명소 223곳, 길에서 벌어지는 사건 21가지(날치기, 레이스, 추격전, 미아 찾기, 화재 등)
+- **일거리**: 택시 손님과 배달 콜, 주유소와 가게, 지하철과 버스
+- **걸어 들어가는 곳**: 별마당도서관과 몰, 63빌딩 전망대, 김포공항 관제탑, 현대자동차·기아 본사 로비
+
+## 한성시 둘러보기
+
+<table>
+<tr>
+<td width="33%"><img src="docs/gyeongbokgung.jpg" alt="경복궁"><br><b>경복궁</b></td>
+<td width="33%"><img src="docs/yeouido.jpg" alt="해 질 녘 여의도"><br><b>여의도</b></td>
+<td width="33%"><img src="docs/library.jpg" alt="별마당도서관"><br><b>별마당도서관</b></td>
+</tr>
+<tr>
+<td><img src="docs/airport.jpg" alt="밤의 김포공항"><br><b>김포공항</b></td>
+<td><img src="docs/konkuk.jpg" alt="건국대 일감호"><br><b>건국대 일감호</b></td>
+<td><img src="docs/dangsan.jpg" alt="당산철교"><br><b>당산철교와 2호선</b></td>
+</tr>
+<tr>
+<td><img src="docs/419.jpg" alt="국립4·19민주묘지"><br><b>국립4·19민주묘지</b></td>
+<td><img src="docs/hyundai.jpg" alt="현대자동차·기아 양재 본사"><br><b>현대자동차·기아 본사</b></td>
+<td valign="middle">이 밖에 홍대, 광화문, 청계천, 잠실, 이태원, 상암 DMC와 여러 대학 캠퍼스가 있습니다.</td>
+</tr>
+</table>
+
+길과 건물 윤곽은 공개 지도 자료를 참고했고, 거리는 걸어 다니기 좋게 줄였습니다.
+
+## 조작법
+
+| PC 걷기 | | PC 운전 | |
+|---|---|---|---|
+| `W` `A` `S` `D` | 이동 | `W` / `S` | 가속, 브레이크 |
+| 마우스 | 시점 | `A` / `D` | 핸들 |
+| `E` | 타기, 대화, 이용 | `E` | 내리기 |
+| `Shift` | 달리기 | `Shift` | 부스터 |
+| `Space` | 점프 | `Space` | 드리프트 |
+| 클릭 / `F` | 주먹, 사격 | `H` / `L` | 경적 / 전조등 |
+| `1` / `2` | 맨손 / 권총 | `C` | 시네마 시점 |
+| `P` | 휴대폰 | `R` / `T` | 라디오 / 택시와 스쿠터 콜 |
+| `V` | 지도 2D, 3D | `M` / `Esc` | 메뉴 |
+
+휴대폰에서는 화면의 조이스틱과 버튼을 씁니다. 가로로 돌리면 더 넓게 보입니다. 버벅거리면 PC는 메뉴의 `설정 → 화면 → 그래픽`을 낮춰 보세요.
+
+> 가상의 이야기입니다. 게임 속 인물과 사건은 실제와 관계가 없고, 상표와 건물 이름은 각 소유자의 것입니다.
+
+---
+
+# 만드는 사람을 위한 안내
 
 ## 실행
 
