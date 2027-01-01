@@ -73,7 +73,7 @@ node build.mjs
 | 대학 과잠 | `src/js/09b-varsity.js` |
 | 큰 지도 | `src/js/16e-map.js` |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
-| 로고와 아이콘 (`logo.svg`, `word.svg`, `icon.svg`을 만든다) | `tools/logo.py` |
+| 로고와 아이콘 (`logo.svg`, `word.svg`, `icon.svg`을 만든다) | `tools/logo.py`, 글자 윤곽은 `tools/logo-glyphs.json` (Ranchers, New Rocker 글꼴, 둘 다 SIL OFL) |
 | 첫 화면 표지 칸 그림 (게임 장면을 만화풍으로 바꾼 것) | `src/art/` |
 | 남산과 남산서울타워, 산길, 케이블카 | `src/js/07-c-namsan.js` |
 | 용산역 | `src/js/07-c-yongsan.js` |
