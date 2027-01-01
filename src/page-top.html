@@ -236,7 +236,7 @@ body.film #hud:not(.dim) #big,body.film #hud:not(.dim) #say{opacity:1}
   <div id="say"></div><div id="hint" hidden></div>
   <div id="big" hidden><b></b><span></span></div>
   <div id="svd" hidden>저장됨</div>
-  <div id="lines"></div><div id="stn" hidden><b></b><span></span></div>
+  <canvas id="drops"></canvas><div id="lines"></div><div id="stn" hidden><b></b><span></span></div>
   <div id="bubs"></div>
 </div>
 
@@ -263,6 +263,7 @@ body.touch #say{bottom:auto;top:66%;font-size:16px}
 /* 부스터, 속도선, 묘기 */
 #bst{width:96px;height:6px;border-radius:3px;background:#0009;margin:3px auto 0;overflow:hidden}#bst i{display:block;height:100%;background:#59c8ff;transform-origin:0 50%}#bst.on i{background:#ffb02e}
 #touch #bbt{background:#1d6fa8cc}#touch #bbt.no{opacity:.45}
+#drops{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
 #lines{position:absolute;inset:0;pointer-events:none;opacity:0;--a:0deg;background:repeating-conic-gradient(from var(--a) at 50% 52%,#fff0 0 4deg,#ffffff59 4.5deg 4.8deg,#fff0 5.4deg 7deg,#ffffff38 7.3deg 7.5deg,#fff0 8deg 13deg);-webkit-mask:radial-gradient(ellipse 62% 66% at 50% 52%,#0000 62%,#000 118%);mask:radial-gradient(ellipse 62% 66% at 50% 52%,#0000 62%,#000 118%)}
 #swh{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:11px;padding:9px 18px 9px 10px;border-radius:16px;background:var(--glass);white-space:nowrap}#swh[hidden],body.sub #mini,body.touch.sub #rname{display:none}i.ln{flex:none;width:20px;height:20px;border-radius:50%}#swh i{font-style:normal;font-weight:700;color:#fff;min-width:38px;height:38px;border-radius:19px;padding:0 9px;display:grid;place-items:center;font-size:17px}#swh b{display:block;font-size:19px}#swh small{display:block;font-size:14px;color:#e4e7ee;line-height:1.35;font-variant-numeric:tabular-nums}#swh em{font-style:normal;font-size:14px;font-weight:700;color:var(--amber);padding-left:11px;border-left:1px solid #fff3}
 #stn{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 8px #000a;animation:stn .22s ease-out}#stn b{display:block;font-size:26px;font-weight:700}#stn span{font-size:17px;font-weight:700;color:var(--amber)}@keyframes stn{from{transform:translateX(-50%) scale(1.5);opacity:0}}body.film #stn,body.film #lines{visibility:hidden}
@@ -367,4 +368,5 @@ body.touch.fon #tr,body.touch.fon #tb,body.touch.fon #tt,body.touch.fon #spd{vis
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="people.js"></script>
+<script src="cars.js"></script>
 <script type="module">

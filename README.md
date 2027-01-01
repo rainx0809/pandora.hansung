@@ -6,7 +6,7 @@
 
 ## 실행
 
-`index.html`을 브라우저에서 엽니다. Three.js와 글꼴을 CDN에서 받으므로 인터넷 연결이 필요합니다. 사람 모델은 옆에 있는 `people.js`에서 읽습니다.
+`index.html`을 브라우저에서 엽니다. Three.js와 글꼴을 CDN에서 받으므로 인터넷 연결이 필요합니다. 사람 모델은 옆에 있는 `people.js`, 차 모델은 `cars.js`에서 읽습니다.
 
 ## 고치기
 
@@ -22,6 +22,8 @@ node build.mjs
 | 거리의 사람, 손님, 가게 주인과의 대화 | `src/js/16b-chat.js` |
 | 컷신 카메라, 몸짓, 임무 시작과 끝 연출, 슬로 모션 | `src/js/19b-cinema.js` |
 | 부스터, 묘기 보너스, 거리 사건 | `src/js/19c-action.js` |
+| 거리 사건 더 (손님, 산모, 음주운전, 뺑소니, 돈가방, 강아지, 길거리 공연 등 18가지) | `src/js/19d-events.js` |
+| 돌아다닐 때 구석 3D 지도 (V 키) | `src/js/13b-map3d.js` |
 | 휴대폰 가로 화면(안쪽 창)과 버튼 배치 | `src/page-top.html` |
 | 운전 도움 (`driveIn`), 오토바이에서 날아가는 세기 (`EJECT`) | `src/js/11-player.js` |
 | 지명, 도로, 강, 산 | `src/js/04-geography.js` |
@@ -77,6 +79,11 @@ node build.mjs
 | 주유소 짓기, 기름 넣기와 폭발 | `src/js/07-f-gas.js`, `src/js/14b-gas.js` |
 | 추가 승용차, 작업차, 버스 | `src/js/07b2-morecars.js` |
 | 사람 모델 (`people.js`) | 입히고 움직이기 `src/js/09-people.js`, 만들기 `tools/people` (Microsoft Rocketbox, MIT. `tools/people/LICENSE-Rocketbox.md`) |
+| 차 모델 (`cars.js`) | 입히기 `src/js/07b3-realcars.js`, 만들기 `tools/cars` (실제 차 모형. 만든 사람과 이용 조건은 `tools/cars/CREDITS.md`) |
+| 걷고 달리는 발 (디딘 발을 바닥에 고정) | `src/js/09a-gait.js` |
+| 풀과 들꽃 (물가, 숲 바닥, 잔디 등 자리에 맞춰 심기) | `src/js/07a-ecotope.js` |
+| 청와대 | `src/js/07-c-bluehouse.js` |
+| 전역조명, 물가 빛무늬, 화면 물방울 | `src/js/03-scene.js`, `src/js/12-particles.js` |
 | 로고와 아이콘 (`logo.svg`, `word.svg`, `icon.svg`을 만든다) | `tools/logo.py`, 글자 윤곽은 `tools/logo-glyphs.json` (Alfa Slab One 글꼴, SIL OFL) |
 | 첫 화면 표지 칸 그림 (게임 장면을 만화풍으로 바꾼 것) | `src/art/` |
 | 남산과 남산서울타워, 산길, 케이블카 | `src/js/07-c-namsan.js` |

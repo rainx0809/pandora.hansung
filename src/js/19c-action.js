@@ -28,7 +28,7 @@ function action(dt){const c=P.car,H=hgt;if((stnT-=dt)<0)$('stn').hidden=true;if(
 /* 거리 사건: 돌아다니면 저절로 벌어진다. 무시해도 손해는 없다 */
 let ev=null,evT=35;
 const evFree=()=>opt.ev&&!mis&&!job&&!wanted&&!cutQ&&!cine&&!mg&&!fon&&!shotM&&!ride&&!P.fly&&!(P.down>0)&&!indoor()&&!(P.car&&P.car.rot);
-function evEnd(win,t){const e=ev;ev=null;evT=rr2(45,80);routeT=0;if(!e)return;for(const c of e.cars)if(c!==P.car&&cars.includes(c)){c.chase=0;c.ai=null;c.drv=null;c.role='left'}if(e.ped&&e.ped.role=='thief')e.ped.role='walk';
+function evEnd(win,t){const e=ev;ev=null;evT=rr2(45,80);routeT=0;if(!e)return;evClean(e);for(const c of e.cars)if(c!==P.car&&cars.includes(c)){c.chase=0;c.ai=null;c.drv=null;c.role='left'}if(e.ped&&e.ped.role=='thief')e.ped.role='walk';
   if(win){P.money+=e.pay;bst=1;big(t,won(e.pay));sfx.win();slowmo(.8,.3,1);save()}else if(t)news(t)}
 const evCar=(t,r,i,col,fast,o)=>{const g=r.p[0],s=clamp(r.s0+g.d*o,3,g.e.L-3),l=min(g.e.n-1,i),[x,z,p]=off(g.e,s,g.d*laneO(g.e,l)),h=atan2(p.tx*g.d,p.tz*g.d);if(cars.some(q=>hypot(q.x-x,q.z-z)<5))return null;const c=mkCar(t,x,z,h,col);c.drv='npc';setAI(c,g.e,g.d,s,r.p.slice(1));c.ai.l=l;c.ai.run=c.ai.push=1;c.ai.fast=fast;c.role='prey';c.vx=sin(h)*9;c.vz=cos(h)*9;return c};
 // 목적지까지 길이가 lo..hi 인 도로 위의 점
@@ -41,5 +41,5 @@ const EV={
 // 사고에 끼어 못 움직이면 풀어 준다. 가까이서 보일 때는 앞을 막은 차만 치운다
 function unjam(c,dt){if(!c.ai||c.hp<=0||abs(c.vf)>1.5||c.ai.done){c.jm=0;return}if((c.jm=(c.jm||0)+dt)<2)return;c.jm=0;for(const o of cars.filter(o=>o.role=='traffic'&&hypot(o.x-c.x,o.z-c.z)<9))placeTraffic(o,90,185);if(near(c)>45){const a=c.ai,s=clamp(a.s+a.d*9,2,a.e.L-2),[x,z,p]=off(a.e,s,a.d*laneO(a.e,a.l));a.s=s;Object.assign(c,{x,z,y:hgt(x,z),h:atan2(p.tx*a.d,p.tz*a.d),w:0,vx:p.tx*a.d*7,vz:p.tz*a.d*7})}}
 let evL='';function evGo(k){if(ev)return false;const e=EV[k]();if(!e)return false;e.k=k;ev=e;e.txt=e.n;e.tg=e.tg||[e.a.x,e.a.z];evL=k;news(e.say);sfx.bell();routeT=0;return true}
-function events(dt){if(ev){if(mis||job||P.down>0||indoor())return evEnd(0);ev.t-=dt;if(ev.t<=0)return evEnd(0,'시간이 다 됐다');for(const c of ev.cars)unjam(c,dt);ev.f(ev);return}
-  if(!evFree())return;evT-=dt;if(evT>0)return;evT=6;const l=(P.car?abs(P.car.vf)>4?['snatch','race','chase']:[]:['thief']).filter(k=>k!=evL||k=='thief');if(l.length)evGo(pick(l))}
+function events(dt){evSweep();if(ev){if(mis||job||P.down>0||indoor())return evEnd(0);ev.t-=dt;if(ev.t<=0)return evEnd(0,'시간이 다 됐다');for(const c of ev.cars)unjam(c,dt);ev.f(ev);return}
+  if(!evFree())return;evT-=dt;if(evT>0)return;evT=6;evPick()}

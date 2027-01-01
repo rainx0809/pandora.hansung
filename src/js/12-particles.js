@@ -1,7 +1,7 @@
 /* ───────── 입자 ───────── */
 const PN=140,pm=new T.InstancedMesh(new T.IcosahedronGeometry(.3,HQ?2:0),new T.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:HQ?.32:.55,depthWrite:false}),PN),parts=[];pm.frustumCulled=false;scene.add(pm);for(let i=0;i<PN;i++){parts.push({t:0});pm.setColorAt(i,col(0xffffff))}let pi=0;
 function puff(x,y,z,c,s=1,vx=0,vy=1.2,vz=0){const p=parts[pi];pm.setColorAt(pi,col(c));pm.instanceColor.needsUpdate=true;pi=(pi+1)%PN;Object.assign(p,{x,y:y+max(hgt(x,z),WL),z,s,vx:vx+rr2(-.6,.6),vy,vz:vz+rr2(-.6,.6),t:1})}
-const splash=(x,z)=>{for(let i=0;i<26;i++)puff(x,.2,z,0xcdeaf5,1.4,rr2(-5,5),rr2(4,10),rr2(-5,5));sfx.splash()};
+const splash=(x,z)=>{if(hypot(x-cam.position.x,z-cam.position.z)<16)splT=1;for(let i=0;i<26;i++)puff(x,.2,z,0xcdeaf5,1.4,rr2(-5,5),rr2(4,10),rr2(-5,5));sfx.splash()};
 const mm=new T.Matrix4();function particles(dt){parts.forEach((p,i)=>{if(p.t>0){p.t-=dt*.9;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}const s=p.t>0?p.s*(1.7-p.t)*min(1,p.t*3):0;mm.makeScale(s,s,s);mm.setPosition(p.x||0,p.y||0,p.z||0);pm.setMatrixAt(i,mm)});pm.instanceMatrix.needsUpdate=true}
 
 // 바닥분수

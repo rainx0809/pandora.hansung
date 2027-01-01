@@ -9,7 +9,6 @@ const FST={},side=(p,t,c,x=0,y=0,z=0,m='flat')=>B[m].prism(p,t,c,0,x,y,z,PI/2);`
 동대문디자인플라자|g|0|DONGDAEMUN DESIGN PLAZA
 명동성당|r|s|MYEONGDONG CATHEDRAL|천주교 서울대교구 주교좌 명동대성당
 독립문|r|0|INDEPENDENCE GATE
-청와대|r|s|CHEONG WA DAE
 창덕궁|h|k|CHANGDEOKGUNG PALACE
 전쟁기념관|g|s|WAR MEMORIAL OF KOREA
 국립중앙박물관|r|s|NATIONAL MUSEUM OF KOREA

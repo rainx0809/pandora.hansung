@@ -65,8 +65,6 @@ const MORE={
 MORE.acad.B=MORE.star.B;MORE.ambu.B=MORE.star.B;
 const INTC=[[0x6b5a48,0x2a2724],[0x3a3d42,0x1e2023],[0xb9b2a4,0x3a3734],[0x7a4a30,0x211d1b],[0x24262a,0x17181a]];
 Object.keys(MORE).forEach((k,i)=>{BODY[k]=MORE[k].B;INT[k]=INTC[i%5]});INT.rolls=[0xe8dcc0,0x3a2230];INT.lamb=[0x2a2a2c,0x141416];INT.p911=[0x7a2f22,0x1b1a1a];INT.ferr=[0xa03020,0x1b1a1a];for(const k of['ebus','dbus','mbus'])INT[k]=INT.bus;INT.tbus=[0x6a3a6a,0x3a3c44];INT.gbus=[0x8a6a4a,0x3a3734];
-// 거리 차 목록에 섞는다. 휴대폰에서는 판마다 몇 종만 뽑아 부담을 줄인다
-const MOREF=(()=>{let k=Object.keys(MORE);if(touch)k=k.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).slice(0,12).map(v=>v[1]);return k})();
 /* 차마다 다른 덧붙임. e: {b 검은 부품, c 크롬, l 등, P 차 색, K, h 반길이, w 반폭, X 짐칸 앞, t 지붕 높이, rib 옆띠} */
 const EXT={
  audi(e){for(let i=0;i<4;i++)e.c.geo(new T.TorusGeometry(.055,.011,6,18),-.135+i*.09,e.ly-.03,e.h+.088,0xe4e8ea)},
