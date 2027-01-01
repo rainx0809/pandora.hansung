@@ -68,7 +68,7 @@ const water=new T.Mesh(new T.PlaneGeometry(9600,8000,96,80),new T.ShaderMaterial
  #include <tonemapping_fragment>
  #include <encodings_fragment>
  ${HQ?'gl_FragColor.a=1./gl_FragCoord.w;':''}}`}));
-let nearW=true;water.rotation.x=-PI/2;water.position.set(0,WL,0);scene.add(water);
+let nearW=true;water.rotation.x=-PI/2;water.position.set(0,WL,0);scene.add(water);LAKE&&LAKE.mesh(water.material);
 flush();
 // 나무: 덩어리 잎
 {// 잎 뭉치 그림을 붙인 판을 구면에 심은 나무 (잎마다 알파 텍스처)
@@ -95,5 +95,5 @@ flush();
 /* 지도 그림 */
 const MS=HQ?.5:.26,mapC=cv(2*MX*MS,2*MZ*MS,g=>{g.scale(MS,MS);g.translate(MX,MZ);const im=cv(TW,TH,q=>{const d=q.createImageData(TW,TH);for(let i=0;i<TY.length;i++){const y=TY[i],s=clamp((TY[i]-(TY[i-1]??y))*9,-26,26),c=y<WL?[104,178,214]:y>14?[118-y*.3,158-y*.35,98-y*.2]:[226,218,202];for(let k=0;k<3;k++)d.data[i*4+k]=c[k]+(y<WL?0:s);d.data[i*4+3]=255}q.putImageData(d,0,0)});g.drawImage(im,-MX-4,-MZ-4,TW*TC,TH*TC);
   g.fillStyle='#8fbf74';for(const[x,z,r]of PARK){g.beginPath();g.arc(x,z,r,0,7);g.fill()}g.fillStyle='#d9c9e6';for(const[x,z]of PLZ)g.fillRect(x-1.2,z-1.2,2.4,2.4);g.fillStyle='#c3b7a5';for(const[x,z,w,d,r]of mapB){g.save();g.translate(x,z);g.rotate(-r);g.fillRect(-w/2,-d/2,w,d);g.restore()}
-  hjMap(g,1);g.lineCap=g.lineJoin='round';for(const p of[0,1])for(const e of E){g.strokeStyle=p?e.hw>=9?'#ffd66e':'#fff':'#8d8578';g.lineWidth=e.hw*2+(p?0:4);g.beginPath();e.q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}});
+  hjMap(g,1);LAKE&&LAKE.map(g);g.lineCap=g.lineJoin='round';for(const p of[0,1])for(const e of E){g.strokeStyle=p?e.hw>=9?'#ffd66e':'#fff':'#8d8578';g.lineWidth=e.hw*2+(p?0:4);g.beginPath();e.q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}});
 

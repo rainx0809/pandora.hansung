@@ -13,7 +13,7 @@ const saveSlot=i=>{save();try{localStorage.setItem(slotK(i),JSON.stringify({...S
 function readS(s){S={mi:s.mi|0,max:max(s.max|0,s.mi|0),debt:s.debt??2e8,tok:Array.isArray(s.tok)?[...s.tok]:[],gun:s.gun,rt:s.rt,fin:s.fin,end:s.end||{},rd:s.rd,cl:s.cl,wp:s.wp,lm:s.lm,fit:s.fit|0,wr:s.wr,pk:Array.isArray(s.pk)?s.pk.slice(-3):[],pt:+s.pt||0};P.wpn=S.gun?1:0;P.money=+s.money||0;if(S.fit||started)wear(S.fit)}
 // 저장한 자리로 돌아간다
 function goBack(a){let old=a.v!==2;if(old){/* 맵을 키우기 전(2.0)에 저장한 자리를 옮긴다 */const q=LL((a.x-672)/13581+127.0035,37.533-(a.z-560)/17075);a={...a,x:q[0],z:q[1],y:undefined,way:null,m:a.m&&{k:a.m.k,ck:null}}}tod=+a.tod||tod;P.hp=clamp(+a.hp||100,20,100);P.wpn=S.gun?a.wpn|0:0;P.y=P.vy=P.mx=P.mz=P.sp=0;let x=clamp(+a.x||0,-MX+14,MX-14),z=clamp(+a.z||0,-MZ+14,MZ-14),h=+a.h||0;
-  if(old||!a.car&&solid(x,z,hgt(x,z)+1)||inRiver(x,z)&&hgt(x,z)<WL+.6||x<-1800+HID[0]&&z<-1430+HID[1]){const r=nearRoad(x,z,e=>!e.br),q=spot(r.e,clamp(r.s,2,r.e.L-2),r.r>=0?1:-1);[x,z]=q.p}
+  if(old||!a.car&&solid(x,z,hgt(x,z)+1)||inRiver(x,z)&&hgt(x,z)<wlAt(x,z)+.6||x<-1800+HID[0]&&z<-1430+HID[1]){const r=nearRoad(x,z,e=>!e.br),q=spot(r.e,clamp(r.s,2,r.e.L-2),r.r>=0?1:-1);[x,z]=q.p}
   P.x=x;P.z=z;P.gy=hgt(x,z,a.y);P.h=cy=h;cp=.2;scan();const m=a.m;if(m&&MIS[m.k]){if(!m.ck){[P.x,P.z]=MIS[m.k].at.p;P.gy=hgt(P.x,P.z);scan()}return startM(m.k,m.ck||undefined)}
   if(a.car&&SPEC[a.car.t]){for(const c of[...cars])if(hypot(c.x-x,c.z-z)<6)rmCar(c);const c=mkCar(a.car.t,x,z,h,a.car.c);c.y=hgt(x,z,a.y);c.mine=true;c.hp=clamp(+a.car.hp||c.s.hp,c.s.hp*.2,c.s.hp);enter(c)}
   rain=+a.rain||0;heat=+a.heat||0;wanted=min(5,floor(heat));if(a.way){way=[a.way[0],a.way[1]];way.n=a.way[2]}routeT=0}

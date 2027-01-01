@@ -129,7 +129,8 @@ function deckAt(x,z,y){const W=twAt(x,z);if(W!==null&&y>W-2.4)return W;const G=g
 const TUN=E.find(e=>e.tn);function tunTop(x,z,y){{const q=gi(x,z);if(und.size&&und.has(q)&&y<GY[q]-1.9)return GY[q]-1.75}if(!TUN)return null;const a=TUN.q[Math.round(TUN.tn[0]/TUN.ds)],b=TUN.q[Math.round(TUN.tn[1]/TUN.ds)];if(hypot(x-(a[0]+b[0])/2,z-(a[1]+b[1])/2)>72)return null;const d=deckAt(x,z,y);return d===null||y>d+7.6||GY[gi(x,z)]<d+2?null:d+6.2}
 function hgt(x,z,y){if(x<SWC[0]+56&&z<SWC[1]+14&&x>SWC[0]-56&&z>SWC[1]-14)return SWY;if(y!==undefined){const d=deckAt(x,z,y);if(d!==null)return d}const u=clamp((x+MX)/GC,0,GW-1.001),v=clamp((z+MZ)/GC,0,GH-1.001),i=floor(u),j=floor(v),f=u-i,g=v-j,q=i+j*GW;if(y!==undefined&&x>UB[0]&&x<UB[1]&&z>UB[2]&&z<UB[3]){const h=k=>{const b=und.get(k);return b!==undefined&&y<GY[k]-1.9?b:GY[k]};return lerp(lerp(h(q),h(q+1),f),lerp(h(q+GW),h(q+GW+1),f),g)}return lerp(lerp(GY[q],GY[q+1],f),lerp(GY[q+GW],GY[q+GW+1],f),g)}
 const foot=(x,z,y)=>hgt(x,z,y)+(GK[gi(x,z)]==1&&(y===undefined||deckAt(x,z,y)===null)?.17:.04);
-const inRiver=(x,z,y)=>(y===undefined||deckAt(x,z,y)===null)&&!GK[gi(x,z)]&&hgt(x,z)<WL+.5;
+let LAKE=null; // 일감호 (07-c-0lake.js)
+const wlAt=(x,z)=>LAKE&&LAKE.near(x,z)?LAKE.y:WL,inRiver=(x,z,y)=>LAKE&&LAKE.near(x,z)?hgt(x,z)<LAKE.y+.1&&LAKE.d(x,z)>.3:(y===undefined||deckAt(x,z,y)===null)&&!GK[gi(x,z)]&&hgt(x,z)<WL+.5;
 
 
 // 자치구: 가까운 중심점으로 정한다

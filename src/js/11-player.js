@@ -43,7 +43,7 @@ function eject(){const{c,v,vx,vz}=P.ej;P.ej=null;if(c!==P.car)return;const l=hyp
 function unfly(){P.ej=null;if(!P.fly)return;P.fly=null;P.y=P.vy=0;P.mx=P.mz=P.sp=0;const b=P.b;b.i.position.z=0;b.i.rotation.set(0,0,0);b.lL.rotation.z=b.lR.rotation.z=0}
 function flyStep(dt){const f=P.fly,b=P.b;f.t+=dt;f.vy-=9.81*dt;P.x=clamp(P.x+f.vx*dt,-MX+12,MX-12);P.z=clamp(P.z+f.vz*dt,-MZ+12,MZ-12);P.y+=f.vy*dt;
   const g=foot(P.x,P.z,P.gy+P.y);P.y+=P.gy-g;P.gy=g;const n=push(P,.35,P.gy+P.y);if(n){const q=f.vx*n.x+f.vz*n.z;if(q<0){f.vx-=n.x*q*1.3;f.vz-=n.z*q*1.3;f.w*=-.5;if(q<-5){sfx.thud();shake=max(shake,.4)}}}
-  if(inRiver(P.x,P.z)&&P.gy+P.y<WL+.6){splash(P.x,P.z);unfly();return dunk()}
+  if(inRiver(P.x,P.z)&&P.gy+P.y<wlAt(P.x,P.z)+.6){splash(P.x,P.z);unfly();return dunk()}
   const lie=.15;if(P.y<=lie){P.y=lie;if(f.vy<-2.4){f.vy*=-.32;f.w*=.55;sfx.thud();shake=max(shake,.35);for(let i=0;i<5;i++)puff(P.x,.2,P.z,0xcfc8bc,.6)}else f.vy=0;f.g=1}
   const up=P.y>lie+.05,k=exp(-(up?.12:3.4)*dt);f.vx*=k;f.vz*=k;const sp=hypot(f.vx,f.vz);if(!up){f.w*=exp(-5*dt);f.rw*=exp(-3*dt);const to=PI/2+Math.round((f.a-PI/2)/PI)*PI;f.a=lerp(f.a,to,1-exp(-9*dt));f.st=sp<1?(f.st||0)+dt:0}f.a+=f.w*dt;f.r+=f.rw*dt;
   let y=P.y,a=f.a,r=f.r,z=1;if(f.st>.9&&!(P.down>0)){const e=ss(0,.85,f.st-.9);if(f.a0==null)f.a0=ang(f.a);a=f.a0*(1-e);r=ang(f.r)*(1-e);y=lerp(lie,.9,e);z=1-e;if(f.st>1.8)return unfly()}
@@ -54,7 +54,7 @@ function player(dt){if(P.ej&&!(P.down>0))eject();if(P.fly){P.cd-=dt;P.act=0;P.do
   if(P.car){const c=P.car;driveIn(c,dt);P.x=c.x;P.z=c.z;P.h=c.h;P.gy=c.y;if(P.en>0){P.en=max(0,P.en-dt/.6);c.th=0}
     if(c.hp<=0&&!c.dead){c.dead=1;news('차가 퍼졌다. 내려서 다른 차를 찾자');sfx.crash(1)}
     if(c.slip>1.4&&Math.random()<dt*min(40,c.slip*12))for(const s of[-1,1])puff(c.x-sin(c.h)*c.s.L*.3+cos(c.h)*s*.8,.3,c.z-cos(c.h)*c.s.L*.3-sin(c.h)*s*.8,0xdedede,.8);
-    if(!c.rot&&inRiver(c.x,c.z)&&c.y<WL+.8){splash(c.x,c.z);leave(true);rmCar(c);dunk()}return}
+    if(!c.rot&&inRiver(c.x,c.z)&&c.y<wlAt(c.x,c.z)+.8){splash(c.x,c.z);leave(true);rmCar(c);dunk()}return}
   const m=min(1,hypot(ix,iy)),run=K.ShiftLeft||K.ShiftRight||joy.run;let sp=m*(run?7.4:4);P.sp=lerp(P.sp,sp,1-exp(-10*dt));
   if(m>.1){const a=cy+atan2(-ix,iy);P.h+=ang(a-P.h)*min(1,dt*11);P.ma=a;const up=hgt(P.x+sin(a)*.7,P.z+cos(a)*.7)-hgt(P.x,P.z),k=up>1.1?0:1-clamp(up,0,.8)*.7;P.k=k}{const a=P.ma??P.h,k=m>.1?(P.k??1):0,gr=P.y>0?.9:m>.1?9:12,q=1-exp(-gr*dt);P.mx=lerp(P.mx||0,sin(a)*sp*k,q);P.mz=lerp(P.mz||0,cos(a)*sp*k,q);P.x+=P.mx*dt;P.z+=P.mz*dt}
   if(K.Space&&P.y<=0){P.vy=4.4;P.y=.01}if(P.y>0){P.vy-=9.81*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;if(P.vy<-8){hurt((-P.vy-7)*7);shake=.4;sfx.thud()}P.vy=0}}
