@@ -88,6 +88,6 @@
  // 안길 어귀를 막는 가로수는 뽑는다
  for(const[a,b,R]of[[97,8,6],[97,-9,6],[245,8,5],[150,-9,5],[201,-9,5],[50,8,5],[54,-9,4],[207,8,5],[8,80,5],[97,147,6],[245,92,5]]){const[x,z]=P(a,b),c=Math.sign(b)||1;for(const D of TR)for(let i=D.length;i--;){const t=D[i],u=t[0]-x,v=t[1]-z,A=u*Ax+v*Az,B2=u*Bx+v*Bz;if(abs(A)<R&&abs(B2)<8||a==8&&hypot(u,v)<7){D.splice(i,1);const q=cells.get(floor(t[0]/24)+floor(t[1]/24)*1000);if(q)for(let j=q.length;j--;)if(abs(q[j].x-t[0])<.05&&abs(q[j].z-t[1])<.05&&q[j].a<.4)q.splice(j,1)}}}
  // 들머리 돌판
- for(const[a,b]of[[43,10],[61,-11]])F(a,b,0,b>0?-1:1,()=>{B.flat.box(0,0,0,7,.6,1.6,0x8d867b);B.flat.box(0,.6,0,6.4,2,.9,0x2c3136);addCol(0,0,7,1.6,2.6);nameP('디지털미디어시티',1.5,.5,'#ffffff')});
+ for(const[a,b]of[[43,10],[61,-11]])F(a,b,0,b>0?-1:1,()=>{B.flat.box(0,0,0,9.2,.6,1.6,0x8d867b);B.flat.box(0,.6,0,8.6,2.1,.9,0x2c3136);addCol(0,0,9.2,1.6,2.6);nameP('디지털미디어시티',1.65,.48,'#2c3136')});
  for(const[a,b,A,Bb,n]of[[50,34,3,20,9],[50,76,3,18,9],[50,118,3,20,7],[146,88,10,7,9],[97+7,60,1.5,24,5],[54,-70,2.4,26,7],[26,42,8,5,5]]){const[x,z]=P(a,b);CROWD.push({x,z,s:-Az,c:-Bz*-1,a:A,b:Bb,n:touch?Math.ceil(n/2):n})}
  lmk('상암 디지털미디어시티',50,60)}

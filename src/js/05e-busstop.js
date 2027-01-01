@@ -3,7 +3,7 @@
    MAT.bs 정류장 이름·노선도·광고 그림판, MAT.bt 도착 안내 전광판(가까우면 계속 바뀐다), MAT.bg 유리 */
 const CUR=[];
 {const spot=['한성시청','우체국 앞','주민센터','초등학교 앞','시장 입구','아파트 정문','사거리','도서관','보건소','파출소 앞'],far=(x,z,r)=>!CUR.some(c=>hypot(c.x-x,c.z-z)<r)&&!CBS.some(c=>hypot(at(c.e,c.z[0].s).x-x,at(c.e,c.z[0].s).z-z)<r);let k=0;
- for(const e of E){if(e.br||e.el||e.bz||e.sz||e.hw<7.5||e.L-e.j0-e.j1<105)continue;const m=at(e,e.L/2);if(!far(m.x,m.z,205))continue;const nm=(e.nm||'한성로').replace(/^.* /,''),A=e.a.n||e.b.n,n=A&&A.length<=6?A+(/역$|앞$|문$|입구$/.test(A)?'':k%3?' 앞':' 입구'):nm+' '+spot[k%spot.length];k++;if(CUR.length>119)break;
+ for(const e of E){if(e.br||e.el||e.bz||e.sz||e.hw<7.5||e.L-e.j0-e.j1<105)continue;const m=at(e,e.L/2);if(!far(m.x,m.z,300))continue;const nm=(e.nm||'한성로').replace(/^.* /,''),A=e.a.n||e.b.n,n=A&&A.length<=6?A+(/역$|앞$|문$|입구$/.test(A)?'':k%3?' 앞':' 입구'):nm+' '+spot[k%spot.length];k++;if(CUR.length>121)break;
   const q=[1,-1].map(d=>({e,d,s:clamp(e.L/2+d*16,e.j0+32,e.L-e.j1-32),o:e.hw+1.6,n,x:m.x,z:m.z}));e.cz=q;CUR.push(...q)}}
 const nearCur=(e,s,r=15)=>e.cz&&e.cz.some(z=>abs(z.s-s)<r);
 const BSN=[...new Set([...CBS.map(c=>c.n),...CUR.map(c=>c.n)])].slice(0,84),bsI=new Map(BSN.map((n,i)=>[n,i]));

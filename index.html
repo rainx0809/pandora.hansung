@@ -1328,7 +1328,7 @@ function brSq(i,x,y,z,s=1.1){B.flat.box(x,y-.04,z,.2,s+.08,s+.08,0xd9dcdd);for(c
    MAT.bs 정류장 이름·노선도·광고 그림판, MAT.bt 도착 안내 전광판(가까우면 계속 바뀐다), MAT.bg 유리 */
 const CUR=[];
 {const spot=['한성시청','우체국 앞','주민센터','초등학교 앞','시장 입구','아파트 정문','사거리','도서관','보건소','파출소 앞'],far=(x,z,r)=>!CUR.some(c=>hypot(c.x-x,c.z-z)<r)&&!CBS.some(c=>hypot(at(c.e,c.z[0].s).x-x,at(c.e,c.z[0].s).z-z)<r);let k=0;
- for(const e of E){if(e.br||e.el||e.bz||e.sz||e.hw<7.5||e.L-e.j0-e.j1<105)continue;const m=at(e,e.L/2);if(!far(m.x,m.z,205))continue;const nm=(e.nm||'한성로').replace(/^.* /,''),A=e.a.n||e.b.n,n=A&&A.length<=6?A+(/역$|앞$|문$|입구$/.test(A)?'':k%3?' 앞':' 입구'):nm+' '+spot[k%spot.length];k++;if(CUR.length>119)break;
+ for(const e of E){if(e.br||e.el||e.bz||e.sz||e.hw<7.5||e.L-e.j0-e.j1<105)continue;const m=at(e,e.L/2);if(!far(m.x,m.z,300))continue;const nm=(e.nm||'한성로').replace(/^.* /,''),A=e.a.n||e.b.n,n=A&&A.length<=6?A+(/역$|앞$|문$|입구$/.test(A)?'':k%3?' 앞':' 입구'):nm+' '+spot[k%spot.length];k++;if(CUR.length>121)break;
   const q=[1,-1].map(d=>({e,d,s:clamp(e.L/2+d*16,e.j0+32,e.L-e.j1-32),o:e.hw+1.6,n,x:m.x,z:m.z}));e.cz=q;CUR.push(...q)}}
 const nearCur=(e,s,r=15)=>e.cz&&e.cz.some(z=>abs(z.s-s)<r);
 const BSN=[...new Set([...CBS.map(c=>c.n),...CUR.map(c=>c.n)])].slice(0,84),bsI=new Map(BSN.map((n,i)=>[n,i]));
@@ -2073,7 +2073,7 @@ function hkH(w,d,o={}){const H=2.35,st=o.st||[0xb3ab9c,0xa39c8e,0xc0b6a4][floor(
  // 안길 어귀를 막는 가로수는 뽑는다
  for(const[a,b,R]of[[97,8,6],[97,-9,6],[245,8,5],[150,-9,5],[201,-9,5],[50,8,5],[54,-9,4],[207,8,5],[8,80,5],[97,147,6],[245,92,5]]){const[x,z]=P(a,b),c=Math.sign(b)||1;for(const D of TR)for(let i=D.length;i--;){const t=D[i],u=t[0]-x,v=t[1]-z,A=u*Ax+v*Az,B2=u*Bx+v*Bz;if(abs(A)<R&&abs(B2)<8||a==8&&hypot(u,v)<7){D.splice(i,1);const q=cells.get(floor(t[0]/24)+floor(t[1]/24)*1000);if(q)for(let j=q.length;j--;)if(abs(q[j].x-t[0])<.05&&abs(q[j].z-t[1])<.05&&q[j].a<.4)q.splice(j,1)}}}
  // 들머리 돌판
- for(const[a,b]of[[43,10],[61,-11]])F(a,b,0,b>0?-1:1,()=>{B.flat.box(0,0,0,7,.6,1.6,0x8d867b);B.flat.box(0,.6,0,6.4,2,.9,0x2c3136);addCol(0,0,7,1.6,2.6);nameP('디지털미디어시티',1.5,.5,'#ffffff')});
+ for(const[a,b]of[[43,10],[61,-11]])F(a,b,0,b>0?-1:1,()=>{B.flat.box(0,0,0,9.2,.6,1.6,0x8d867b);B.flat.box(0,.6,0,8.6,2.1,.9,0x2c3136);addCol(0,0,9.2,1.6,2.6);nameP('디지털미디어시티',1.65,.48,'#2c3136')});
  for(const[a,b,A,Bb,n]of[[50,34,3,20,9],[50,76,3,18,9],[50,118,3,20,7],[146,88,10,7,9],[97+7,60,1.5,24,5],[54,-70,2.4,26,7],[26,42,8,5,5]]){const[x,z]=P(a,b);CROWD.push({x,z,s:-Az,c:-Bz*-1,a:A,b:Bb,n:touch?Math.ceil(n/2):n})}
  lmk('상암 디지털미디어시티',50,60)}
 /* ═════ 경복궁 ═════  (07-buildings.js의 블록이 이어진다)
