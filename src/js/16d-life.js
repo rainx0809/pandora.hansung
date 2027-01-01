@@ -40,7 +40,7 @@ function lifeUse(q){if(P.car||P.fly||P.down||ride||cutQ||cine)return null;const 
   if(s=at2(STP,3.2))return{txt:`버스 타기 (${s.n})`,fn:()=>{busAt=s;openFon('bus')}};
   if(s=at2(STAL,2))return{txt:s[2],fn:food2(s[2].replace(/ [(].*/,''),s[3],s[4])};
   if(s=at2(BUSK,5.5))return{txt:'공연에 돈 넣기 (₩1,000)',fn:()=>{if(!pay(1000,'거리 공연'))return;sfx.coin();news(pick(['고맙습니다! 한 곡 더 갑니다!','감사합니다, 좋은 밤 되세요!','형님 최고!']));s.ch=4}};return null}
-const entL=Object.values(ENT);let busAt=null;
+const entL=[...Object.values(ENT),...DSS_E];let busAt=null;
 /* 지하철은 16g-subway.js. 여기는 철교 위를 달리는 먼 전동차 */
 function mkTrain(sep,lc){if(sep){const G=new T.Group();for(let c=0;c<RC;c++)G.add(trainCar([c],0,c==RC-1,lc));scene.add(G);return G}const g=trainCar([0,1,2,3],1,1);scene.add(g);return g}
 function trainCar(cs,k,head,lc=0x22a34a){const g=new T.Group(),p=new Batch(),n=new Batch(),f=new Batch();for(const c of cs){const x=k?-30+c*20:0;p.box(x,.35,0,19.4,2.9,2.9,0xc9ced1);p.box(x,3.25,0,19,.3,2.4,0x8f979c);f.box(x,.1,0,18,.3,2.3,0x24272b);for(const s of[-1,1]){p.box(x,1.05,s*1.46,19.3,.35,.03,lc);p.box(x,2.75,s*1.46,19.3,.3,.03,lc);for(let i=0;i<4;i++){const a=x-7.2+i*4.8;n.wall(a+2.4,1.6,s*1.47,2.4,1.05,s>0?0:PI,0xdff0ff);n.wall(a,.55,s*1.475,1.35,2.15,s>0?0:PI,0xbfd8e6);f.box(a,.45,s*1.47,.05,2.3,.04,0x3a4046)}}f.box(x+9.9,.4,0,.6,2.6,1.6,0x24272b)}if(head){const X=k?39.75:9.75;for(const q of[-1,1])n.wall(X+.02,1.9,q*.9,.5,.3,PI/2,0xffffff);n.wall(X+.02,2.2,0,1.2,.8,PI/2,0x24303a)}for(const[b,m]of[[p,MAT.paint],[n,MAT.neon],[f,MAT.flat]]){const q=new T.Mesh(b.build(),m);q.castShadow=m!==MAT.neon;g.add(q)}return g}
