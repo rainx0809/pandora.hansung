@@ -20,6 +20,8 @@ function lots(){const TY2=[[27,20,2],[19.5,13.5,1]];
   // 들어가는 길에 기둥이나 정류장이 있으면 다른 자리를 찾는다
   const ln=e.sw+.9;for(let u=-3;u<=3;u+=.75)for(let v=d/2-.5;v<d/2+ln+1;v+=.5){const[a,b]=W2(u,v);if(solid(a,b,hgt(a,b)+.8))return 0}
   for(const v of[d/2+1,d/2+ln]){const[a,b]=W2(0,v);if(cellAt(a,b).some(c=>hypot(c.x-a,c.z-b)<3.4&&max(c.a,c.b)<1))return 0}
+  // 지하철 입구와 버스 정류장 앞은 피한다
+  {const[a,b]=W2(0,d/2+ln/2);for(const k in ENT)if(hypot(ENT[k].x-a,ENT[k].z-b)<11)return 0;if(STP.some(t=>hypot(t.x-a,t.z-b)<9))return 0}
   const y=max(.8,roadY(e,s)+.16);level(x,z,w+1,d+1,ry,y);claim(x,z,w,d,ry);const L={x,z,ry,w,d,y,n:nm,st:[]},n=floor((w-1.2)/2.75),o=-(n-1)/2*2.75;
   for(const r of rows>1?[-1,1]:[-1])for(let i=0;i<n;i++){const u=o+i*2.75;if(r>0&&abs(u)<5.6)continue;const[a,b]=W2(u,r*(d/2-3.2));L.st.push([a,b,ry+(r>0?0:PI)])}
   later(x,z,ry,y,()=>draw(w,d,rows,ln,y));if(rows>1&&dis(x,z)=='o'){const[a,b]=W2(0,-d/2-5);if(free(a,b,9,8.4,ry)){claim(a,b,9,8.4,ry);later(a,b,ry,y,tower)}}PKL.push(L);return 1};

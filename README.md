@@ -45,6 +45,8 @@ node build.mjs
 | 위 여섯 곳의 배치 자료 (© OpenStreetMap contributors, ODbL) | `src/js/03d-campus-maps.js` |
 | 청계천 물길과 청계광장 | `src/js/06c-cheong.js`(자리, 높이), `07-c-cheong.js`(그림) |
 | 롯데월드, 매직아일랜드, 석촌호수, 남대문경찰서 | `src/js/07-c-lotte.js`, 움직이는 놀이기구 `07-g-lotte.js` |
+| 주차장 | `src/js/07-e-parking.js`, `src/js/07-g-parking.js` |
+| 북촌한옥마을 | `src/js/07-c-bukchon.js`, `src/js/03e-bukchon-map.js` |
 | 저장 | `src/js/15-save.js` |
 | 버전 번호 | `src/js/01-core.js`의 `VER` |
 | 김포공항 비행기의 운항과 출발 안내판 | `src/js/16e-air.js` |

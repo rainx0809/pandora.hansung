@@ -26,10 +26,24 @@
  const pitch=(g,A,f)=>{const P=[];for(let i=0;i<A.length;i+=2)P.push([A[i],A[i+1]]);let b=0,L=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length],l=hypot(q[0]-p[0],q[1]-p[1]);if(l>L){L=l;b=i}});g.fillStyle=f;g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill();
   const p=P[b],q=P[(b+1)%P.length],a=atan2(q[1]-p[1],q[0]-p[0]),cx=P.reduce((s,p)=>s+p[0],0)/P.length,cy=P.reduce((s,p)=>s+p[1],0)/P.length;let w=0;for(const r of P)w=max(w,abs(-(r[0]-cx)*sin(a)+(r[1]-cy)*cos(a)));g.save();g.translate(cx,cy);g.rotate(a);const l=L*.44,h=w*.84;g.strokeStyle='#e8ece6';g.lineWidth=2;g.strokeRect(-l,-h,l*2,h*2);g.beginPath();g.moveTo(0,-h);g.lineTo(0,h);g.stroke();g.beginPath();g.arc(0,0,h*.3,0,7);g.stroke();for(const s of[-1,1])g.strokeRect(s>0?l-h*.45:-l,-h*.55,h*.45,h*1.1);g.restore()};
  const SOC='#3f6d3a';
+ // 학교 안 차도: 아스팔트, 연석, 가운데 노란 점선, 과속방지턱. 점마다 너비가 다르다
+ // 끊긴 길을 잇는 연결로 (캠퍼스 가운데에서 잰 게임 좌표)
+ const CLK={HY:'-3,74 -18,88 -28,98 -31,101|-58,-91 -61,-88|86,-27 91,-22 95,-19|58,-53 61,-50|120,-5 105,-20 104,-21|0,-53 15,-68 17,-70',AS:'98,3 123,28 127,33 133,37'};
+ const cRoads=(s,V)=>{const lk=(CLK[s.k]||'').split('|').filter(Boolean).map(t=>{const q=t.split(' ').map(v=>v.split(',').map(Number)),o=[];q.forEach((a,i)=>{const b=q[i+1];if(!b)return o.push([s.ox+a[0],s.oz+a[1],1.9]);const n=max(1,Math.round(hypot(b[0]-a[0],b[1]-a[1])/1.5));for(let j=0;j<n;j++)o.push([s.ox+lerp(a[0],b[0],j/n),s.oz+lerp(a[1],b[1],j/n),1.9])});return o}),R=(V||[]).map(l=>{const p=[];for(let i=0;i<l.length;i+=3)p.push([s.ux(l[i]),s.uz(l[i+1]),l[i+2]*.3]);return p}).concat(lk).map(p=>{
+   // 경계에서 끊긴 길은 가까운 큰길까지 잇는다
+   for(const end of[0,1]){const q=end?p[p.length-1]:p[0];if(abs(s.d(q[0],q[1]))>7)continue;const r=nearRoad(q[0],q[1],e=>!e.br&&!e.el);if(r.d>r.e.hw+46)continue;const t=at(r.e,r.s),l=hypot(t.x-q[0],t.z-q[1])||1,dx=(t.x-q[0])/l,dz=(t.z-q[1])/l,o=p[end?p.length-2:1],b=[];if((q[0]-o[0])*dx+(q[1]-o[1])*dz<-.3*hypot(q[0]-o[0],q[1]-o[1]))continue;let ok=0;for(let v=1.5;v<l;v+=1.5){const x=q[0]+dx*v,z=q[1]+dz*v,k=gi(x,z);b.push([x,z,2.5]);if(GK[k]==2){ok=1;break}if(occ[k]==2||occ[k]==3&&v>6)break}if(ok)end?p.push(...b):p.unshift(...b.reverse())}return p}).map(p=>p.map((q,i)=>{const a=p[max(0,i-1)],b=p[min(p.length-1,i+1)],l=hypot(b[0]-a[0],b[1]-a[1])||1;return[...q,(b[0]-a[0])/l,(b[1]-a[1])/l]}));
+  const onO=(x,z,me,m)=>R.some(p=>p!==me&&p.some(q=>abs(q[0]-x)<4&&abs(q[1]-z)<4&&hypot(q[0]-x,q[1]-z)<q[2]-m)),H=(x,z)=>hgt(x,z)+(GK[gi(x,z)]?.21:.13);CRD.push(...R);
+  for(const p of R){for(const q of p)for(let a=-q[2]-.4;a<=q[2]+.4;a+=.8){const k=gi(q[0]-q[4]*a,q[1]+q[3]*a);if(occ[k]!=1)occ[k]=3}
+   for(let i0=0;i0<p.length-1;i0+=14){const L=p.slice(i0,i0+15),[X,Z]=L[0];later(X,Z,0,0,()=>{const pt=(q,o,y=0)=>{const x=q[0]-q[4]*o,z=q[1]+q[3]*o;return[x-X,H(x,z)+y,z-Z]},k=col(0x4d5054),yl=col(0xd9b23a);for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],n=i0+i;
+     // 가로로 네 조각: 비탈에서도 땅에 붙는다
+     for(let c=0;c<4;c++){const u=c/2-1,v=u+.5;B.flat.poly([pt(a,a[2]*u),pt(a,a[2]*v),pt(b,b[2]*v),pt(b,b[2]*u)],[0,1,0],k)}
+     for(const g of[-1,1]){const m=[(a[0]+b[0])/2-a[4]*g*a[2],(a[1]+b[1])/2+a[3]*g*a[2]];if(onO(m[0],m[1],p,-.15))continue;const A=pt(a,g*a[2],.1),E=pt(b,g*b[2],.1),A2=pt(a,g*(a[2]+.3),.1),E2=pt(b,g*(b[2]+.3),.1),dn=q=>[q[0],q[1]-.3,q[2]],c=col(0xb4b0a6);B.flat.poly([A,A2,E2,E],[0,1,0],c);B.flat.poly([A,E,dn(E),dn(A)],[a[4]*g,0,-a[3]*g],c);B.flat.poly([A2,E2,dn(E2),dn(A2)],[-a[4]*g,0,a[3]*g],c)}
+     if(min(a[2],b[2])>1.9&&n%2==0&&!onO(a[0],a[1],p,0))B.flat.poly([pt(a,-.07,.02),pt(a,.07,.02),pt(b,.07,.02),pt(b,-.07,.02)],[0,1,0],yl);
+     if(n%34==17&&a[2]>1.5&&!onO(a[0],a[1],p,-2))for(let c=0;c<6;c++){const w=a[2]*2/6,o=-a[2]+c*w,q=[a[0]+a[3]*.55,a[1]+a[4]*.55,0,a[3],a[4]];B.flat.poly([pt(a,o,.05),pt(a,o+w,.05),pt(q,o+w,.05),pt(q,o,.05)],[0,1,0],c%2?yl:col(0xdfe1e0))}}})}}};
  // 캠퍼스 하나를 세운다. f: 특별한 건물(표식 -> 짓는 함수)
  const site=(k,o,f)=>{const s=SITE[k],m=s.m,cut=(x,z)=>{if(dRiv(x,z)<67)return 1;const r=nearRoad(x,z);return r.d<r.e.hw+r.e.sw+.6},W=(x,z)=>{const r=m.r*PI/180;return[s.ox+(x*cos(r)+z*sin(r))*mscale[k],s.oz+(-x*sin(r)+z*cos(r))*mscale[k]]};
   const Q=campus({UX:s.ux,UZ:s.uz,UIX:s.ix,UIZ:s.iz,CW:m.W,CH:m.H,CO:0,SG:m.G,BD:m.B,SP:'1234',tag:1,DM:[],GOAL:{},IN:{},x0:s.b[0],x1:s.b[1],z0:s.b[2],z1:s.b[3],cut,draw:g=>m.Q.forEach((q,i)=>pitch(g,q,(o.pf||[])[i]||SOC))}),A={};for(const n in m.A)A[n]=[s.ux(m.A[n][0]),s.uz(m.A[n][1])];
-  for(const e of Q.SPB)f[e[0]]&&f[e[0]](e,Q);
+  cRoads(s,m.V);for(const e of Q.SPB)f[e[0]]&&f[e[0]](e,Q);
   for(const w of m.w)later(s.ux(w[0]),s.uz(w[1]),0,0,()=>{const X=XF;XF=null;water(s,w);XF=X});
   for(let i=0;i<m.T.length;i+=2){const x=s.ux(m.T[i]),z=s.uz(m.T[i+1]);if(occ[gi(x,z)]==4&&!(touch&&i%4)&&!(o.no&&o.no(x-s.ox,z-s.oz))&&!(o.clr||[]).some(([p,r])=>hypot(A[p][0]-x,A[p][1]-z)<r))tree(x,z,R1(.95,1.6),(o.tr||[0,1,2,0,3])[i/2%5],i%4==0)}
   for(let x=s.b[0]+25;x<s.b[1];x+=50)for(let z=s.b[2]+25;z<s.b[3];z+=50)if(s.d(x,z)<20)later(x,z,0,8,Q.lay);
