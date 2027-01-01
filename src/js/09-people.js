@@ -69,7 +69,7 @@ function skinBody(o,l,own){const[bd,hd]=l.m,J=pdec(bd).j,f=bd[0]=='f',N=[o.b,new
   const hp=o.hp=new T.Object3D();hp.position.set(0,f?-1.672*.9+.098:-1.672*1.06+.142,f?-.006:.004);hj.add(hp);hp.scale.setScalar(f?.9:1.06);
   const inv=SKI[f]||(SKI[f]=[[0,0,0],J.head,J.aL,J.aR,[J.aL[0],J.aL[1]-J.el,J.aL[2]],[J.aR[0],J.aR[1]-J.el,J.aR[2]],J.lL,J.lR,[J.lL[0],J.lL[1]-J.kn,J.lL[2]],[J.lR[0],J.lR[1]-J.kn,J.lR[2]],[J.lL[0],.085,J.lL[2]],[J.lR[0],.085,J.lR[2]]].map(p=>new T.Matrix4().makeTranslation(-p[0],-p[1],-p[2])));
   const G=pgeo(bd,hd),m=new T.SkinnedMesh(G[0],pmat(l,own==1));m.castShadow=m.receiveShadow=true;m.bind(new T.Skeleton(N,inv),new T.Matrix4());o.i.add(m);o.sk=m;o.G=G;o.own=own;o.ex=[m];
-  const X=pextra(l);if(X.hd){const e=new T.Mesh(X.hd,own==1?OWN.cloth:CM_.cloth);e.castShadow=true;e.position.set(0,.107,f?.07:.073);hj.add(e);o.ex.push(e);o.hx=e}if(X.bd){const e=new T.Mesh(X.bd,X.bm);o.b.add(e);o.ex.push(e)}
+  const X=pextra(l);if(X.hd){const e=new T.Mesh(X.hd,own==1?OWN.cloth:CM_.cloth);e.castShadow=true;e.position.set(0,.107,f?.07:.073);hj.add(e);o.ex.push(e);o.hx=e}if(l.vj){const e=new T.SkinnedMesh(jkGeo(bd),jkMat(l.vj,l.dp));e.bind(m.skeleton,new T.Matrix4());e.receiveShadow=true;o.i.add(e);o.ex.push(e)}else if(X.bd){const e=new T.Mesh(X.bd,X.bm);o.b.add(e);o.ex.push(e)}
   if(!own){for(const e of o.ex)e.visible=false}PALL.add(o)}
 // 그리는 사람만 켠다: 매 프레임 모두 끄고 putBody가 다시 켠다
 function skinStart(){for(let i=0;i<pskN;i++)for(const e of PSK[i].ex)e.visible=false;pskN=0;if(++skinStart.n%240==0)for(const o of PALL){let r=o.g;while(r.parent)r=r.parent;if(r.isScene)o.off=0;else if(o.off){o.sk.skeleton.dispose();PALL.delete(o)}else o.off=1}}skinStart.n=0;
