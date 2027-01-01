@@ -130,13 +130,15 @@ function swSet(li,k){SW.li=li;SW.k=S.sub=k;const e=ENT[k];if(inR&&e){inR.back=[e
 const hud0={};
 function swMode(s,t,st='away'){const l=SLN[SW.li];let d=l.one?1:s,o=1;if(!swNext(SW.li,SW.k,d,0)){d=-d;o=-1}let br=Math.random()<.4?1:0;const g=SW.goal&&swLeg();if(g&&!g.x&&g.d==d)br=g.br||0;SW.tr[s]={st,t,x:0,d,mi:s,mo:s*o,br,op:0,to:swFor(SW.li,SW.k,d,br),sw:0}}
 function swEnter(k,li){if(!STN[k])k=S.sub='홍대입구';swBuild();SW.on=true;document.body.classList.add('sub');SW.G.visible=true;SW.ride=null;SW.off=0;for(const b of SW.pp){const i=XB.indexOf(b.b);if(i>=0)XB.splice(i,1);scene.remove(b.b.g)}SW.pp=[];const r=SW.goal&&SW.goal!=k?swRoute(k,SW.goal,li):null;if(li==null)li=r&&r.length?r[0].li:linesAt(k)[0];SW.tr={};SW.li=li;SW.k=k;swMode(1,4);swMode(-1,11);swSet(li,k);swCrowd();if(started)news(`${stN(k)} ${lnB(SLN[li])} 승강장`);for(const p of crew){p.x=P.x;p.z=P.z}swGuide()}
-function swClose(){if(!SW.on)return;SW.on=false;document.body.classList.remove('sub');SW.G.visible=false;SW.ride=null;for(const b of SW.pp){const i=XB.indexOf(b.b);if(i>=0)XB.splice(i,1);scene.remove(b.b.g)}SW.pp=[];P.b.g.visible=true;$('swh').hidden=true;swRum(0);try{speechSynthesis.cancel()}catch{}}
+function swClose(){if(!SW.on)return;SW.on=false;document.body.classList.remove('sub');SW.G.visible=false;SW.ride=null;for(const b of SW.pp){const i=XB.indexOf(b.b);if(i>=0)XB.splice(i,1);scene.remove(b.b.g)}SW.pp=[];P.b.g.visible=true;$('swh').hidden=true;swRum(0);swHush(.8);try{speechSynthesis.cancel()}catch{}}
 const swLeg=()=>{if(!SW.goal||SW.goal==SW.k)return null;return swRoute(SW.k,SW.goal,SW.li)[0]};
 function swGuide(){if(!SW.goal)return;if(SW.goal==SW.k){news(`목적지 ${stN(SW.k)}에 도착했다`);SW.goal=null;return}const r=swRoute(SW.k,SW.goal,SW.li),f=r[0];if(!f)return;news(f.x?`${SLN[f.li].n}으로 갈아타세요 (오른쪽 끝 통로)`:`${stN(f.k)} 방면 열차를 타세요`)}
 // 지금 주인공이 탄 열차. 승강장이면 0
 const swIn=()=>{const v=P.z-SWC[1];return abs(v)>5.75?(v>0?1:-1):0};
 // ── 안내 방송 ── 기기에 한국어 목소리가 있으면 읽어 준다
-function say2(ko,en){news(ko);if(mute||!opt.vol||typeof speechSynthesis=='undefined')return;try{speechSynthesis.cancel();const V=speechSynthesis.getVoices();for(const[t,l]of[[ko,'ko'],[en,'en']]){const v=V.find(v=>v.lang.startsWith(l));if(!t||!v)continue;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.volume=.75*opt.vol/100;u.rate=1.02;speechSynthesis.speak(u)}}catch{}}
+// 음악이 먼저 나오고, 방송은 음악을 줄인 뒤에 나온다
+function say2(ko,en){news(ko);setTimeout(()=>{if(SW.on&&SW.ride&&!paused){swDuck();speak2(ko,en)}},2100)}
+function speak2(ko,en){if(mute||!opt.vol||typeof speechSynthesis=='undefined')return;try{speechSynthesis.cancel();const V=speechSynthesis.getVoices();for(const[t,l]of[[ko,'ko'],[en,'en']]){const v=V.find(v=>v.lang.startsWith(l));if(!t||!v)continue;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.volume=.75*opt.vol/100;u.rate=1.02;speechSynthesis.speak(u)}}catch{}}
 let rumN=null;function swRum(v){if(!ac)return;if(!rumN){if(!v)return;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),o=ac.createOscillator(),q=ac.createGain();s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.value=260;g.gain.value=0;o.type='sawtooth';q.gain.value=.05;s.connect(f);o.connect(q);q.connect(f);f.connect(g);g.connect(mast);s.start();o.start();rumN={f,g,o}}const t=ac.currentTime,m=mute||paused?0:1;rumN.g.gain.setTargetAtTime(m*min(.5,v*.024),t,.12);rumN.f.frequency.setTargetAtTime(160+v*26,t,.12);rumN.o.frequency.setTargetAtTime(60+v*17,t,.1)}
 // ── 한 프레임 ──
 const swA=(o,k)=>{const n=o.length;for(let i=0;i<n;i++)o[i].position.x=o[i].q*k*.8};
@@ -144,14 +146,14 @@ function swStep(dt){if(!SW.on)return;if(!inR||inR.k!='sub'||!indoor()){swClose()
   if(R){// 달리는 중: 역이 물러나고 다음 역이 다가온다
     const rem=R.D-R.d,v0=min(R.V,sqrt(2*2.6*max(0,rem))+.25);R.v=min(v0,R.v+3*dt);const D0=R.d;R.d=min(R.D,R.d+R.v*dt);snd=R.v;if(floor(R.d/20)!=floor(D0/20)){sfx.clk();shake=max(shake,.05)}
     if(!R.h&&R.d>=R.D/2){R.h=1;swSet(R.n.li,R.n.k);for(const b of SW.pp)if(b.f=='p')swSpot(b)}
-    if(!R.a&&R.d>38){R.a=1;const n=stN(R.n.k).slice(0,-1),L=linesAt(R.n.k).filter(i=>i!=R.n.li),lt=R.s*R.m>0,end=!swNext(R.n.li,R.n.k,R.n.d,0),g=SW.goal?R.n.k==SW.goal?' 목적지입니다.':(swRoute(R.n.k,SW.goal,R.n.li)[0]||{}).x?' 여기서 갈아타세요.':'':'';sfx.chime();
+    if(!R.a&&R.d>38){R.a=1;const n=stN(R.n.k).slice(0,-1),L=linesAt(R.n.k).filter(i=>i!=R.n.li),lt=R.s*R.m>0,end=!swNext(R.n.li,R.n.k,R.n.d,0),g=SW.goal?R.n.k==SW.goal?' 목적지입니다.':(swRoute(R.n.k,SW.goal,R.n.li)[0]||{}).x?' 여기서 갈아타세요.':'':'';swTune(end?'end':L.length?'xfer':'next');
       say2(`이번 역은 ${end?'이 열차의 종착역인 ':''}${n}, ${n}역입니다. 내리실 문은 ${lt?'왼쪽':'오른쪽'}입니다.${L.length?` ${[...new Set(L.map(i=>lnB(SLN[i])))].join(', ')}으로 갈아타실 수 있습니다.`:''}${g}`,`This stop is ${STN[R.n.k].en}. The doors are on your ${lt?'left':'right'}.`)}
     SW.off=R.d<R.D/2?-R.m*R.d:R.m*(R.D-R.d);if(R.d>=R.D-.03){SW.off=0;SW.ride=null;const s=R.s,n=swNext(R.n.li,R.n.k,R.n.d,R.br),d=n?R.n.d:-R.n.d;swMode(-s,rr2(3,12));const g=SW.goal&&swLeg();let br=R.br;if(g&&!g.x&&g.d==d)br=g.br||0;SW.tr[s]={st:'open',t:0,x:0,d,mi:R.m,mo:n?R.m:-R.m,br,op:0,to:swFor(SW.li,SW.k,d,br),sw:0};swGuide();save()}}
   else for(const s of[1,-1]){const t=SW.tr[s];if(!t)continue;t.t+=t.st=='away'?-dt:dt;const T0=6.5;
-    if(t.st=='away'){t.x=-t.mi*400;if(t.t<=0){t.st='in';t.t=0;t.x=-t.mi*170;t.to=swFor(SW.li,SW.k,t.d,t.br);sfx.chime();if(!me)news(`${t.to} 열차가 들어옵니다`)}}
+    if(t.st=='away'){t.x=-t.mi*400;if(t.t<=0){t.st='in';t.t=0;t.x=-t.mi*170;t.to=swFor(SW.li,SW.k,t.d,t.br);if(!me)swTune(s>0?'up':'dn');if(!me)news(`${t.to} 열차가 들어옵니다`)}}
     else if(t.st=='in'){const q=min(1,t.t/T0);t.x=-t.mi*170*(1-q)**2;snd=max(snd,26*(1-q));if(q>=1){t.st='open';t.t=0;t.x=0}}
     else if(t.st=='open'){const W=13;if(t.t>.5&&!t.sw){t.sw=1;sfx.psd();swSwap(s)}t.op=clamp((t.t-.6)/.9,0,1)*clamp((W-t.t)/.9,0,1);if(t.t>W-1.6&&t.sw==1){t.sw=2;sfx.psd()}
-      if(t.t>W+.5){if(me==s){const n=swNext(SW.li,SW.k,t.d,t.br);if(n){const l=SLN[SW.li],b=lnB(l),rv=SRV.has(b+SW.k+n.k),up=SW.up&&isUp(SLN[n.li],n.k);SW.ride={s,m:t.mo,d:0,D:rv?660:396,V:rv?24:23,v:0,n,br:t.br,kd:rv?'riv':up?'up':'tun'};SW.tr[-s].st='away';SW.tr[-s].t=99;SW.tr[-s].x=-400}else t.t=0}else{t.st='out';t.t=0}}}
+      if(t.t>W+.5){if(me==s){const n=swNext(SW.li,SW.k,t.d,t.br);if(n){const l=SLN[SW.li],b=lnB(l),rv=SRV.has(b+SW.k+n.k),up=SW.up&&isUp(SLN[n.li],n.k);SW.ride={s,m:t.mo,d:0,D:rv?660:396,V:rv?24:23,v:0,n,br:t.br,kd:rv?'riv':up?'up':'tun'};swTune('go');SW.tr[-s].st='away';SW.tr[-s].t=99;SW.tr[-s].x=-400}else t.t=0}else{t.st='out';t.t=0}}}
     else if(t.st=='out'){const q=min(1,t.t/T0);t.x=t.mo*170*q*q;snd=max(snd,26*q);if(q>=1){for(const b of SW.pp)if(b.f==s){if(b.home){[b.u,b.v]=b.home;b.w=[];b.end=null;b.h=b.v*s>TV?s>0?PI:0:s>0?0:PI}else{swSpot(b);b.u=-43;b.v=0;b.w=[[pick(SWD.slice(2,14)),b.side*rr2(3.5,4.2)]];b.end=()=>{b.h=b.side>0?0:PI}}}swMode(s,rr2(11,17))}}}
   // 위치 맞추기
   const Q=SW.ride;SW.st.position.x=SW.off;SW.st.visible=abs(SW.off)<150;for(const s of[1,-1]){const t=SW.tr[s],c=SW.car[s];c.g.visible=t.st!='away'||!!Q&&Q.s==s;c.g.position.x=t.x;swA(c.L,s==1?t.op:t.op);swA(SW.psd[s],t.op)}

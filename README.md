@@ -47,6 +47,7 @@ node build.mjs
 | 롯데월드, 매직아일랜드, 석촌호수, 남대문경찰서 | `src/js/07-c-lotte.js`, 움직이는 놀이기구 `07-g-lotte.js` |
 | 주차장 | `src/js/07-e-parking.js`, `src/js/07-g-parking.js` |
 | 북촌한옥마을 | `src/js/07-c-bukchon.js`, `src/js/03e-bukchon-map.js` |
+| 지하철 음악 | `src/js/17b-subway-music.js` |
 | 저장 | `src/js/15-save.js` |
 | 버전 번호 | `src/js/01-core.js`의 `VER` |
 | 김포공항 비행기의 운항과 출발 안내판 | `src/js/16e-air.js` |
