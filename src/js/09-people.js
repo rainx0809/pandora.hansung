@@ -80,7 +80,7 @@ const peds=[],XB=[]; // XB: 공연하는 사람, 가게 주인처럼 정해진 �
 function mkPed(role,x,z,look){const o={role,look,x,z,h:0,b:mkBody(look),v:0,hp:role=='thug'?3:role=='cop'?4:1,st:'walk',t:0,down:0,vx:0,vz:0,y:0,sp:1.2+Math.random()*.7,cw:Math.random()<.5?1:-1,act:0};peds.push(o);return o}
 function rmPed(p){scene.remove(p.b.g);const i=peds.indexOf(p);if(i>=0)peds.splice(i,1)}
 const pedAt=p=>off(p.e,p.s,p.side*(p.e.hw+1.2+p.lat*1.9));
-function placePed(p){p.lat=Math.random();for(let n=0;n<40&&NR.length;n++){const[e,s,d]=pick(NR);if(e.br||e.hw==5||d>120||d<38&&n<24&&started)continue;p.e=e;p.s=s;p.side=Math.random()<.5?1:-1;if(e===E[0]&&p.side>0&&Math.random()<.75)p.lat=1+Math.random()*13;const q=pedAt(p);p.x=q[0];p.z=q[1];p.st='walk';p.down=0;p.cr=0;p.jay=0;relook(p);return}}
+function placePed(p){p.lat=Math.random();for(let n=0;n<40&&NR.length;n++){const[e,s,d]=pick(NR);if(e.br&&!e.un||e.hw==5||d>120||d<38&&n<24&&started)continue;p.e=e;p.s=s;p.side=Math.random()<.5?1:-1;if(e===E[0]&&p.side>0&&Math.random()<.75)p.lat=1+Math.random()*13;const q=pedAt(p);p.x=q[0];p.z=q[1];p.st='walk';p.down=0;p.cr=0;p.jay=0;relook(p);return}}
 const YELP=['아이고!','사람 살려!','뭐야 이 사람!','112 불러!','어머 어머!','아야야!'];
 function knock(p,vx,vz,pw){p.st='down';p.t=2.6+Math.random();p.vx=vx;p.vz=vz;p.vy=min(5.5,pw*.42);p.tw=clamp(pw*.55,-9,9)*(Math.random()<.5?-1:1);p.tr=0;p.h=atan2(-vx,-vz);say3(p,pick(p.role=='thug'?['으악!','이 양반이!','산재 처리 되나요!']:p.role=='cop'?['지원 요청!','공무집행방해!']:YELP));if(near(p)<40)sfx.thud()}
 function pedStep(p,dt){let tx=0,tz=0,sp=0;const px=P.x,pz=P.z,d=hypot(px-p.x,pz-p.z);

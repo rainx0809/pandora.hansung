@@ -4,12 +4,12 @@
 const mel=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let mPan='',mSee=-1,mSeeT=0,mShot=null,mT=0,mFade=1;
 const DOCS=touch?[['걷기',[['조이스틱','이동'],['화면 밀기','시점'],['행동','타기, 대화, 이용'],['공격','주먹, 사격'],['무기','맨손과 권총 바꾸기'],['휴대폰','전화, 메시지, 지도, 카메라']]],['운전',[['조이스틱','핸들'],['가속 / 브레이크','속도 조절, 후진'],['드리프트','사이드 브레이크'],['부스터','누르는 동안 빠르게'],['시네마','영화 시점'],['콜','택시와 스쿠터 일감'],['라디오','방송 바꾸기']]],['헬기',[['점프','상승'],['달리기','하강']]]]
- :[['걷기',[['W A S D','이동'],['마우스','시점'],['E','타기, 대화, 이용'],['Shift','달리기'],['Space','점프'],['클릭 / F','주먹, 사격'],['1 / 2','맨손, 권총'],['Q','헬멧 던지기'],['P','휴대폰'],['↑ ↓ Enter','휴대폰 고르기']]],['운전',[['W / S','가속, 브레이크'],['A / D','핸들'],['Space','드리프트'],['Shift','부스터'],['C','시네마 시점'],['H','경적'],['R','라디오'],['T','택시와 스쿠터 콜'],['E','내리기']]],['헬기와 화면',[['Space','헬기 상승'],['Shift','헬기 하강'],['M / Esc','메뉴']]]];
+ :[['걷기',[['W A S D','이동'],['마우스','시점'],['E','타기, 대화, 이용'],['Shift','달리기'],['Space','점프'],['클릭 / F','주먹, 사격'],['1 / 2','맨손, 권총'],['Q','헬멧 던지기'],['P','휴대폰'],['V','지도 2D, 3D'],['↑ ↓ Enter','휴대폰 고르기']]],['운전',[['W / S','가속, 브레이크'],['A / D','핸들'],['Space','드리프트'],['Shift','부스터'],['C','시네마 시점'],['H','경적'],['R','라디오'],['T','택시와 스쿠터 콜'],['E','내리기']]],['헬기와 화면',[['Space','헬기 상승'],['Shift','헬기 하강'],['M / Esc','메뉴']]]];
 const saveOpt=()=>{try{localStorage.setItem('pandora-opt',JSON.stringify(opt))}catch{}};
-function setOpt(s){Object.assign(opt,s);saveOpt();mute=!opt.vol;if(ac)mast.gain.setTargetAtTime(.55*opt.vol/100,ac.currentTime,.03);menuSync()}
+function setOpt(s){Object.assign(opt,s);saveOpt();mute=!opt.vol;if(ac)mast.gain.setTargetAtTime(.55*opt.vol/100,ac.currentTime,.03);menuSync();M3.sync()}
 // 설정: [이름, 설명, 종류, 값 읽기, 값 쓰기, 선택지]
 const SETS=[['게임',[['운전 도움','쉽고 안 미끄러지는 운전. 끄면 사실적인 물리','sw',()=>opt.easy,v=>setOpt({easy:v})],['영화 연출','장면 카메라, 슬로 모션, 배경 음악','sw',()=>opt.cin,v=>setOpt({cin:v})],['거리 사건','돌아다닐 때 날치기, 레이스, 추격전이 벌어집니다','sw',()=>opt.ev,v=>setOpt({ev:v})]]],
- ['화면',[...(HQ?[['그래픽','버벅거리면 낮춰 보세요','ch',()=>gfx.q,v=>setGfx({q:v}),['낮음','보통','높음','최상']],['모션 블러','빠르게 달릴 때 번지는 효과','sw',()=>gfx.mb,v=>setGfx({mb:v})]]:[]),['시점 감도','화면이 돌아가는 빠르기','rg',()=>opt.sens,v=>setOpt({sens:v}),[30,250]],['위아래 반전','시점의 위아래를 뒤집습니다','sw',()=>opt.inv,v=>setOpt({inv:v})]]],
+ ['화면',[['구석 지도','돌아다닐 때 보이는 지도','ch',()=>opt.m3|0,v=>setOpt({m3:v}),['2D','3D','3D 크게']],...(HQ?[['그래픽','버벅거리면 낮춰 보세요','ch',()=>gfx.q,v=>setGfx({q:v}),['낮음','보통','높음','최상']],['모션 블러','빠르게 달릴 때 번지는 효과','sw',()=>gfx.mb,v=>setGfx({mb:v})]]:[]),['시점 감도','화면이 돌아가는 빠르기','rg',()=>opt.sens,v=>setOpt({sens:v}),[30,250]],['위아래 반전','시점의 위아래를 뒤집습니다','sw',()=>opt.inv,v=>setOpt({inv:v})]]],
  ['소리',[['전체 소리','','rg',()=>opt.vol,v=>setOpt({vol:v}),[0,100]],['음악','라디오와 배경 음악','rg',()=>opt.mus,v=>setOpt({mus:v}),[0,100]]]]];
 const syncs=[];const menuSync=()=>syncs.forEach(f=>f());
 const PANEL={
