@@ -69,7 +69,7 @@ node build.mjs
 | 버스 정류장 쉼터, 표지 기둥, 도착 전광판, 길가 정류장 자리 | `src/js/05e-busstop.js`, `src/js/07-d-busstop.js`, 가운데 차로는 `07-city.js` |
 | 전동킥보드, 불법주차, 꼬리물기, 무단횡단 | `src/js/08c-kick.js` |
 | 경복궁과 광화문 | `src/js/07-c-gyeongbok.js` (광화문 건물은 `05c-korean.js`의 `gwanghwa`) |
-| 홍대 / 신촌 / 상암 방송국 | `src/js/07-c-hongdae.js` / `07-c-sinchon.js` / `07-c-dmc.js` |
+| 홍대 / 신촌 / 상암 방송국 | `src/js/07-c-hongdae.js` / `07-c-sinchon.js` / `07-c-dmc.js` (건물 윤곽과 녹지 `03f-dmc-map.js`, 오픈스트리트맵) |
 | 명소 정문과 표지석 | `src/js/07-d-front.js` |
 | 상표 패러디 간판 | `src/js/05d-brands.js`, `03-scene.js`의 `SHP` |
 | 지하철 입구 기둥 | `src/js/05-signs.js`의 `subPole` |
