@@ -6,7 +6,7 @@ let envT=0,envR=null,pm2=null;const envS=new T.Scene();if(HQ){const m=new T.Mesh
 function envUp(){if(!HQ||clockT<envT)return;envT=clockT+6;envS.f.material.color.copy(c1).multiplyScalar(.28);const n=pm2.fromScene(envS,0,1,2000);scene.environment=n.texture;if(envR)envR.dispose();envR=n}
 const headL=HQ?new T.SpotLight(0xffeccb,0,70,.5,.75,1.3):null;if(headL)scene.add(headL,headL.target);
 const up0=e=>clamp(e*1.6,0,1)*(1-rainT*.8); // 햇빛 받은 땅이 되비추는 빛
-function light(){const a=(tod-6)/12*PI,e=sin(a);night=clamp((.2-e)/.34,0,1);const d=clamp((e-.05)/.35,0,1),n=clamp((-e+.02)/.22,0,1);
+function light(){const a=(tod-6)/12*PI,e=sin(a);night=clamp((.2-e)/.34,0,1);txNight.value=night;const d=clamp((e-.05)/.35,0,1),n=clamp((-e+.02)/.22,0,1);
   c0.copy(SK_S[0]).lerp(SK_D[0],d).lerp(SK_N[0],n);c1.copy(SK_S[1]).lerp(SK_D[1],d).lerp(SK_N[1],n);
   skyU.a.value.copy(c0);skyU.b.value.copy(c1);skyU.s.value=n*1.2;skyU.t.value=clockT*.004;if(rainT>.02){const g=cl(0x5d6673).multiplyScalar(lerp(.75,.1,n));c0.lerp(g,rainT*.8);c1.lerp(g,rainT*.8);skyU.a.value.copy(c0);skyU.b.value.copy(c1);skyU.s.value*=1-rainT}scene.fog.color.copy(c1);scene.fog.far=lerp(FAR,FAR*.6,rainT);
   hemi.color.copy(c0).lerp(cl(0xfff6ea),.74);{const g=up0(e);hemi.groundColor.set(0x6b5a50).multiplyScalar(1+g*.55);hemi.groundColor.r*=1+g*.12;hemi.groundColor.b*=1-g*.1}hemi.intensity=HQ?lerp(.8,.85,n):lerp(.85,.95,n);if(SW.on)hemi.color.set(0xfff8ee);const up=e>-.03;sun.color.copy(up?cl(0xffa15e).lerp(cl(0xfff3df),d):cl(0x8fa6ff));sun.intensity=up?lerp(.6,HQ?1.9:1.5,clamp(e*2.6+.12,0,1)):.45;if(SW.on){sun.color.set(0xfff6ea);sun.intensity=.9}

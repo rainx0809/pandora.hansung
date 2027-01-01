@@ -20,7 +20,7 @@ const R={
  db11:{wh:'mustang',flip:1,len:4.74,paint:/^Body_Color$/,tyre:/^Tire/,glass:/^Glass$/,lens:/Lights_Glass/,red:/Tail|Brake_Lights|Rear_Lights/,white:/Beams|Day_Lights|Reverse/,chrome:/Chrome|Alumin|Rim_White|Disc/,skip:/Badge|Sticker|Engine|Hose|Stitch|Letter|License/},
  c8:{flip:1,len:4.63,paint:/^Body_Color$/,tyre:/^Tire/,glass:/Windshield/,dark:/Dark_Engine/,red:/Taill|Brake_Lights/,white:/Headlights|Day_Lights|Reverse|^Lights$/,chrome:/Chrome$|Mirror|Alumin|Disc|^material$/,skip:/Badge|Engine_(Decals|Cover)|Pipes|Buttons|supergt|License/},
  mustang:{flip:1,len:4.79,paint:/^CarPaint2$/,tyre:/^material$|^Gum/,node:/Gum/,glass:/WindowGlass/,red:/Material\.00[37]/,chrome:/Chrome|Silver|Weels/,skip:/logo/},
- e30:{len:4.35,paint:/PAINT$/,tyre:/TIRE$/,rim:/RIM$|Disc/,lens:/LENS$/,skip:/EMBLEM|Caliper/,pal:1},
+ e30:{len:4.35,paint:/PAINT$/,tyre:/TIRE$/,rim:/RIM$|Disc/,glass:/PaletteMaterial002/,lens:/LENS$/,skip:/EMBLEM|Caliper/,pal:1},
  cayman:{out:'p911',len:4.52,paint:/^paint$/,tyre:/^rubber$/,glass:/^window$/,lens:/^(glass|lights|coat)$/,chrome:/silver/,skip:/license|logo/},
  altroz:{flip:1,len:3.99,paint:/^Paint$/,tyre:/Tyre|Tire|Rubber/,glass:/^Glass$|^Dark glass$/,lens:/cover$|lamp clear/,red:/Tail lamp red|Third/,white:/bulb|Projector|Running/,chrome:/[Cc]hrome|Silver|Mirror glass|reflector/,skip:/Letter|sensor/},
  // ── 한국차. set: 이름 → [재질, 색]을 바로 정한다. cut: 무늬 색을 보고 면마다 재질을 나눈다. sub: 사진 무늬를 살리려 면을 이만큼(m) 잘게 쪼갠다. wf: 바퀴가 없는 모델에 끼울 바퀴

@@ -81,3 +81,14 @@ CC BY-SA 4.0인 `p911`과 `venue`는 바꾼 모형도 같은 조건(CC BY-SA 4.0
 | `toyota_corolla_2014` | 1.29 | 2023 Armored Wave <https://sketchfab.com/armoredwave> |
 | `volvo_ex30_2024` | 4.32 | 2023 Mehdi Lagzouli <https://sketchfab.com/LagzDesign> |
 | `volvo_v60_polestar_2013` | 2.77 | 2023 myedsu <https://sketchfab.com/myedsu> |
+
+## 버스
+
+`buses.js`에 든 시내버스 모형이다. Sketchfab에 올라온 작품을 [Objaverse](https://huggingface.co/datasets/allenai/objaverse)에서 받아 면을 줄이고, 바퀴와 문을 나누고, 원래 도색과 회사 글씨를 지우고 서울 버스 색을 입힐 수 있게 바꾸었다(`tools/cars/bus.mjs`). 실내는 게임에서 새로 만든다.
+
+| 이름 | 작품 | 만든 사람 | 이용 조건 |
+|---|---|---|---|
+| `b_city` | [Public Bus Transportation Vehicle City Transit](https://sketchfab.com/3d-models/4ef3179268ee4de8bf12e9f4905bbde9) | skeban | CC BY 4.0 |
+| `b_cb` | [City Bus](https://sketchfab.com/3d-models/dd99ebfc07e54d4fa674fd07b4bbef92) | polylabs1 | CC BY 4.0 |
+| `q16` | [Bus](https://sketchfab.com/3d-models/9237e918de35460baf2568e3e3467b5f) | m4cgregor | CC BY 4.0 |
+| `q18` | [Bus](https://sketchfab.com/3d-models/cc159e95590b49999c6e08793eb0a76a) | businessyuen | CC BY 4.0 |

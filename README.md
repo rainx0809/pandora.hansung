@@ -6,7 +6,7 @@
 
 ## 실행
 
-`index.html`을 브라우저에서 엽니다. Three.js와 글꼴을 CDN에서 받으므로 인터넷 연결이 필요합니다. 사람 모델은 옆에 있는 `people.js`, 차 모델은 `cars.js`에서 읽습니다.
+`index.html`을 브라우저에서 엽니다. Three.js와 글꼴을 CDN에서 받으므로 인터넷 연결이 필요합니다. 사람 모델은 옆에 있는 `people.js`, 차 모델은 `cars.js`, 버스 모델은 `buses.js`에서 읽습니다.
 
 ## 고치기
 
@@ -80,6 +80,7 @@ node build.mjs
 | 주유소 짓기, 기름 넣기와 폭발 | `src/js/07-f-gas.js`, `src/js/14b-gas.js` |
 | 추가 승용차, 작업차, 버스 | `src/js/07b2-morecars.js` |
 | 사람 모델 (`people.js`) | 입히고 움직이기 `src/js/09-people.js`, 만들기 `tools/people` (Microsoft Rocketbox, MIT. `tools/people/LICENSE-Rocketbox.md`) |
+| 시내버스 모델 (`buses.js`) | 입히기, 실내, 접이문 `src/js/07b4-buses.js`, 만들기 `tools/cars/bus.mjs` |
 | 차 모델 (`cars.js`) | 입히기 `src/js/07b3-realcars.js`, 만들기 `tools/cars` (실제 차 모형. 만든 사람과 이용 조건은 `tools/cars/CREDITS.md`) |
 | 걷고 달리는 발 (디딘 발을 바닥에 고정) | `src/js/09a-gait.js` |
 | 풀과 들꽃 (물가, 숲 바닥, 잔디 등 자리에 맞춰 심기) | `src/js/07a-ecotope.js` |
