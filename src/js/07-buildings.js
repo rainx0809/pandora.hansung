@@ -41,8 +41,7 @@ const PLZ=[];{const ox=Math.round((SQX+150)/2)*2,oz=Math.round((SQZ+385)/2)*2,X0
  // 지하철 출입구
  put(ox-177,oz-350,0,()=>{B.flat.box(0,0,-3.4,3.6,1.1,.2,0xcfd3d4);for(const s of[-1.75,1.75]){B.flat.box(s,0,0,.15,1.1,7,0xcfd3d4);for(const z of[-3.3,3.3])B.flat.box(s,0,z,.16,3.1,.16,0x4b5156);addCol(s,0,.2,7,1.2)}B.flat.flat(0,.03,0,3.4,6.8,0x1b1c1f);for(let i=0;i<7;i++)B.flat.box(0,.03,3-i*.85,3.3,.05,.3,0x6d7073);B.flat.box(0,3.1,0,4.3,.18,8,0x39424a);const Q=XF;B.neon.box(2.6,2.2,3.6,.14,.8,.8,0xf08a2c);addCol(0,-3.4,3.6,.3,1.2);plates.push([Q.x,Q.y+3.95,Q.z+3.9,0,'광화문역',1])})}
 // 남산 탑
-base(TWX,TWZ,0,()=>later2.push([XF,'namsan']),62);
-reserve(TWX,TWZ,22,22);
+for(let x=-50;x<=50;x+=GC/2)for(let z=-50;z<=50;z+=GC/2){const q=gi(TWX+x,TWZ+z);if(hypot(x,z)<50&&!GK[q]&&!occ[q])occ[q]=3}
 // 잠실 초고층, 여의도 금빛 빌딩, 의사당, 경기장
 const DN={conv:'GS52 편의점',cafe:'스타박스',food:'할매국밥',wear:'유신사 스탠다드',pc:'렉없는 PC방',song:'코인노래방',uni:'언더우드관',lib:'중앙도서관',stu:'학생회관',air:'김포공항 청사',sta:'서울역 대합실'};
 const DC={conv:'#1477c9',cafe:'#0f5a3f',food:'#a8321f',wear:'#26304a',pc:'#4a2fa0',song:'#c22f7a'};

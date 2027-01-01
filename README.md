@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="판도라: 한성시" width="420">
+
 # 판도라: 한성시
 
 서울 지리를 축약한 가상의 도시를 배경으로 한 3D 오픈월드 범죄 액션 게임입니다. 브라우저에서 바로 실행됩니다.
@@ -71,6 +73,10 @@ node build.mjs
 | 대학 과잠 | `src/js/09b-varsity.js` |
 | 큰 지도 | `src/js/16e-map.js` |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
+| 로고와 아이콘 (`logo.svg`, `word.svg`, `icon.svg`을 만든다) | `tools/logo.py` |
+| 첫 화면 표지 칸 그림 (게임 장면을 만화풍으로 바꾼 것) | `src/art/` |
+| 남산과 남산서울타워, 산길, 케이블카 | `src/js/07-c-namsan.js` |
+| 용산역 | `src/js/07-c-yongsan.js` |
 | 화면 구성과 스타일 | `src/page-top.html` |
 
 `src/js`의 파일은 번호 순서대로 이어져 하나의 스크립트가 됩니다. 파일을 따로 실행할 수는 없습니다.

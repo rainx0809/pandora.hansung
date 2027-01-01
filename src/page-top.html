@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0b0d12">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#0b0d12"><link rel="icon" href="@ICON@"><link rel="apple-touch-icon" href="icon-180.png">
 <script>
 // 휴대폰은 늘 가로 화면: 게임을 안쪽 창에 띄우고, 세로로 들고 있으면 그 창을 통째로 눕힌다 (안쪽 창 주소에는 ?wide가 붙는다)
 if(matchMedia('(pointer:coarse)').matches&&!/[?&]wide\b/.test(location.search)&&/^(https?|file):/.test(location.protocol)){
@@ -40,7 +40,7 @@ body.film .lb{height:var(--bar)}
 <style>
 /* 메뉴: 메인과 일시정지가 함께 쓴다 */
 #load{position:fixed;inset:0;z-index:21;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--ink);color:var(--dim)}
-#load b{font:400 clamp(56px,11vw,120px)/1 var(--ttl);color:#fff}
+#load img{width:min(46vw,66vh,520px)}
 #load i{width:180px;height:3px;border-radius:2px;background:linear-gradient(90deg,#0000,var(--amber),#0000) 0/60% 100% no-repeat #ffffff1f;animation:sweep 1.2s infinite linear}
 @keyframes sweep{from{background-position:-150% 0}to{background-position:250% 0}}
 #menu{--px:clamp(20px,5vw,72px);position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:minmax(300px,390px) minmax(0,640px);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(20px,4vw,64px);padding:clamp(18px,6vh,60px) var(--px) clamp(12px,2.6vh,26px)}
@@ -98,12 +98,61 @@ body.film .lb{height:var(--bar)}
 }
 @media(max-height:480px){#menu{padding-top:16px;padding-bottom:10px}#ml{flex-direction:row;align-items:flex-end;justify-content:flex-start!important;gap:44px}#ml h1{align-self:flex-start;font-size:84px}#menu.pause h1{font-size:40px;min-width:200px}#mnav{min-width:250px}#mnav button{padding:5px 16px}#mnav b{font-size:19px}#mfoot{margin-top:6px}.p-map canvas{height:calc(100vh - 205px);min-height:120px}#menu.title{background:linear-gradient(90deg,#0b0d12e6,#0b0d1299 55%,#0b0d1200)}}
 @media(max-width:600px){#menu.title{background:linear-gradient(0deg,#0b0d12f2 8%,#0b0d12b3 38%,#0b0d1200 62%),linear-gradient(#0b0d1299,#0b0d1200 30%)}#mpb dl{grid-template-columns:128px 1fr}.row .ch i{padding:5px 10px}.row,.ch{padding:8px 10px}#mnav button{padding:11px 16px}}
+/* ── 메뉴 겉모습: 첫 화면은 포스터, 일시정지는 위쪽 탭 ── */
+#ml h1,#mtag{pointer-events:none}#mtag:empty,#mwho:empty,#mloc:empty{display:none}
+#menu.title{background:linear-gradient(90deg,#000000e8,#0000008c 30%,#0000 58%),linear-gradient(0deg,#000000d9,#0000 34%)}
+#menu.title::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(28deg,#ff2f7d59,#ff7a2a1f 26%,#0000 48%,#2a3cff2b)}
+/* 표지: 여러 칸으로 나뉜 그림 한가운데 로고. 잠시 뒤 칸이 흩어지며 실제 도시가 보인다 */
+#mlogo{display:none;position:absolute;left:var(--px);top:clamp(14px,4.5vh,44px);width:min(20vw,34vh);pointer-events:none;filter:drop-shadow(0 8px 22px #000a);transition:left .7s cubic-bezier(.3,.8,.2,1),top .7s cubic-bezier(.3,.8,.2,1),width .7s cubic-bezier(.3,.8,.2,1)}#menu.title #mlogo{display:block}#menu.title h1{display:none}
+#mart{display:none;position:absolute;inset:0 0 0 27%;z-index:-1;overflow:hidden}#menu.title #mart{display:block}
+#mart div{position:absolute;overflow:hidden;transform:translate(var(--f));transition:transform .8s cubic-bezier(.6,0,.3,1)}#mart img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:mpan 16s ease-in-out infinite alternate}#mart div:nth-child(even) img{animation-direction:alternate-reverse}
+@keyframes mpan{from{transform:scale(1.02)}to{transform:scale(1.11) translate(-1.2%,1%)}}
+#menu.cover #mart div{transform:none}#menu.cover #mart{background:#12081f}
+#menu.title.cover:not(.open){background:linear-gradient(90deg,#12081f 27%,#12081f00 27%)}#menu.title.cover::before{display:none}#menu.cover.open{background:#12081ff2}#menu.cover.open #mart{opacity:.22}
+#menu.title.cover:not(.open) #mlogo{left:calc(63.3% - min(14vw,25vh));top:calc(48% - min(15.7vw,28vh));width:min(28vw,50vh)}#menu.title #mnav{margin-top:auto;max-width:calc(27vw - var(--px) + 6px)}#menu.cover #mfoot span:not(:empty){background:#12081fd9;padding:3px 10px;border-radius:2px;color:#e6e8ee}#menu.cover #mloc{display:none}
+#menu.title:not(.cover) #mtag{display:none}#mtag{margin:0 0 auto 2px;font:700 clamp(15px,1.5vw,19px)/1.4 var(--ui);color:#fff;text-shadow:0 1px 6px #000}
+#menu #mnav button{border-radius:2px}
+#menu.title #mnav button{padding:7px 16px;transition:none}#menu.title #mnav b{font:400 clamp(23px,3.7vh,33px)/1.25 var(--ttl);text-shadow:0 2px 5px #000a}
+#menu #mnav button::before{border-radius:2px;background:#fff;transform:none;transition:none}
+#menu #mnav button:focus{color:#0b0b0d;transform:none}#menu #mnav button:focus small{color:#3a3c42}#menu.title #mnav button:focus b{text-shadow:none}
+#menu.title #mnav button[aria-expanded=true]:not(:focus)::before{opacity:.2}
+#menu.title.open{background:linear-gradient(90deg,#000000f0,#000000d1 78%,#0006)}
+#mloc{position:absolute;right:var(--px);bottom:clamp(44px,9vh,84px);text-align:right;font:400 clamp(24px,3vw,42px)/1.1 var(--ttl);text-shadow:0 2px 0 #000,0 0 18px #000a;pointer-events:none;transition:opacity .5s}#mloc small{display:block;font:700 clamp(13px,1.1vw,16px)/1.5 var(--ui);color:#ffc93c}#menu.open #mloc,#menu.pause #mloc{display:none}
+.row,.ch,.slot,.slot button,.slot img,.yn button,#mback,#mpb canvas{border-radius:3px}
+.ch:focus,.row:focus{background:#fff;color:#0b0b0d}.ch:focus small,.row:focus small,.ch:focus .no,.ch:focus em{color:#3a3c42}.row:focus .sw{background:#0004}.row[aria-checked=true]:focus .sw{background:#d98a00}.row:focus .ch{background:#0002}.row:focus .ch i{color:#3a3c42}.row:focus .ch i.on{color:var(--ink)}
+#menu.pause{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(#000000d6,#0a0c12d9);padding-top:clamp(12px,3.6vh,40px);justify-items:center}
+#menu.pause>*{width:100%;max-width:1180px}
+#menu.pause #ml{display:grid;grid-template-columns:1fr auto;gap:clamp(6px,1.6vh,16px) 20px;align-items:end}
+#menu.pause h1{font-size:clamp(28px,3.9vw,52px);min-width:0;line-height:1}#menu.pause h1 small{display:none}
+#mword{display:block;height:1.9em;margin:-.25em 0 -.1em}#menu.pause #mtt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#mwho{text-align:right;font-size:clamp(13px,1.2vw,16px);line-height:1.35;color:#d5d9e2;font-variant-numeric:tabular-nums}#mwho b{display:block;color:#fff;font-size:1.15em}#mwho em{font-style:normal;color:#8fe08f;font-weight:700}
+#menu.pause #mnav{grid-column:1/-1;display:flex;gap:3px;margin:0;min-width:0;overflow-x:auto;scrollbar-width:none}
+#menu.pause #mnav button{flex:1 0 auto;min-height:44px;padding:8px 14px;text-align:center;background:#000c;border-top:4px solid #5b606c;color:#e6e8ee;z-index:0;transition:none}#menu.pause #mnav b{font-size:clamp(15px,1.35vw,19px);white-space:nowrap}
+#menu.pause #mnav button:focus{border-color:#ffc93c}#menu.pause #mnav button[aria-expanded=true]{background:#fff;color:#0b0b0d;border-color:#ffc93c}#menu.pause #mnav button::before{display:none}#menu.pause #mnav button:focus{background:#d9dce4;color:#0b0b0d}#menu.pause #mnav button:focus[aria-expanded=true]{background:#fff}
+#menu.pause #mp{margin-top:3px;background:#000a;padding:clamp(8px,1.6vh,16px) clamp(10px,1.2vw,18px);animation:none}#menu.pause #mp header{display:none}#menu.pause #mfoot{margin-top:10px}
+#mhelp kbd{margin:0 5px 0 12px}
+.st{display:grid;grid-template-columns:1fr auto;gap:3px 16px;padding:9px 14px;font-size:17px}.st b{font-weight:700}.st span{font-variant-numeric:tabular-nums}.st i{grid-column:1/-1;height:9px;background:linear-gradient(90deg,#fff var(--p),#ffffff2e 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),#0000 calc(20% - 3px) 20%);mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 3px),#0000 calc(20% - 3px) 20%)}.pct{font:400 clamp(40px,6vw,70px)/1 var(--ttl);padding:4px 14px 8px}.pct small{display:block;font:700 15px/1.5 var(--ui);color:#ffc93c}
+.p-rec #mpb{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.p-rec .pct{grid-column:1/-1}
+#menu.pause .p-map canvas{height:calc(100vh - 400px)}
+@media(max-width:860px),(max-height:480px){#menu.pause.open #ml{display:grid}#menu.pause .p-map canvas{height:56vh}}
+@media(max-height:480px){#menu.pause{padding:8px 16px}#menu.pause #ml{gap:5px 16px;align-items:center}#menu.pause h1{font-size:25px}#mwho{display:flex;gap:12px}#mwho b{font-size:1em}#menu.pause #mnav b{font-size:15px}#menu.pause #mnav button{padding:5px 12px;border-top-width:3px}#menu.pause #mfoot{display:none}#menu.pause .p-map canvas{height:calc(100vh - 165px);min-height:130px}
+ #menu.title #ml{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end!important;width:calc(27vw - 24px);min-width:200px}#menu.title.open #ml{display:none}#menu.title:not(.cover) #mlogo,#menu.title.open #mlogo{left:auto;right:16px;top:12px;width:34vh}#mtag{display:none}#menu.title{--px:14px}#menu.title #mnav{min-width:0;max-width:none;margin:auto 0 0;overflow-y:auto}#menu.title #mnav small{font-size:12px}#menu.title #mnav b{font-size:21px}#menu.title #mnav button{padding:5px 14px;min-height:42px}#mloc{font-size:20px;bottom:34px}#menu.title{background:linear-gradient(90deg,#000000e6,#0000008c 62%,#0000)}}
 </style>
-<div id="load"><b>판도라</b><i></i>한성시를 불러오는 중</div>
+<div id="load"><img src="@LOGO@" alt="PANDORA Hansung City"><i></i>한성시를 불러오는 중</div>
 <section id="menu" hidden>
-  <div id="ml"><h1><span id="mtt"></span><small id="msub"></small></h1><nav id="mnav" aria-label="메뉴"></nav></div>
+  <div id="mart" aria-hidden="true">
+    <div style="left:0.00%;top:0.00%;width:30.87%;height:35.00%;clip-path:polygon(0.0% 0.0%,96.4% 0.0%,100.0% 91.4%,0.0% 100.0%);--f:-110%,-60%"><img src="@ART:heli@" alt=""></div>
+    <div style="left:0.00%;top:34.00%;width:32.20%;height:36.00%;clip-path:polygon(0.0% 8.3%,96.1% 0.0%,100.0% 100.0%,0.0% 91.7%);--f:-130%,0"><img src="@ART:girl@" alt=""></div>
+    <div style="left:0.00%;top:69.00%;width:33.25%;height:31.00%;clip-path:polygon(0.0% 0.0%,97.1% 9.7%,100.0% 100.0%,0.0% 100.0%);--f:-110%,70%"><img src="@ART:lamb@" alt=""></div>
+    <div style="left:31.25%;top:0.00%;width:37.50%;height:49.00%;clip-path:polygon(0.0% 0.0%,100.0% 0.0%,96.1% 100.0%,4.4% 95.9%);--f:0,-120%"><img src="@ART:duo@" alt=""></div>
+    <div style="left:33.42%;top:62.00%;width:33.41%;height:38.00%;clip-path:polygon(0.0% 0.0%,100.0% 5.3%,96.8% 100.0%,4.0% 100.0%);--f:0,120%"><img src="@ART:gun@" alt=""></div>
+    <div style="left:69.26%;top:0.00%;width:30.74%;height:37.00%;clip-path:polygon(3.2% 0.0%,100.0% 0.0%,100.0% 100.0%,0.0% 89.2%);--f:110%,-60%"><img src="@ART:bike@" alt=""></div>
+    <div style="left:68.15%;top:35.00%;width:31.85%;height:35.00%;clip-path:polygon(3.3% 0.0%,100.0% 11.4%,100.0% 88.6%,0.0% 100.0%);--f:130%,0"><img src="@ART:boss@" alt=""></div>
+    <div style="left:67.25%;top:68.00%;width:32.75%;height:32.00%;clip-path:polygon(2.6% 12.5%,100.0% 0.0%,100.0% 100.0%,0.0% 100.0%);--f:110%,70%"><img src="@ART:boat@" alt=""></div>
+  </div>
+  <div id="mloc" aria-hidden="true"></div>
+  <div id="ml"><img id="mlogo" src="@LOGO@" alt="PANDORA Hansung City"><h1><img id="mword" src="@WORD@" alt=""><span id="mtt"></span><small id="msub"></small></h1><p id="mtag"></p><div id="mwho"></div><nav id="mnav" aria-label="메뉴"></nav></div>
   <div id="mp" hidden><header><button id="mback">뒤로</button><h2 id="mph"></h2></header><div id="mpb"></div></div>
-  <div id="mfoot"><span id="minfo"></span><span id="ver"></span><span id="mhelp"><kbd>↑↓</kbd>고르기 &nbsp; <kbd>Enter</kbd>결정 &nbsp; <kbd>Esc</kbd>뒤로</span></div>
+  <div id="mfoot"><span id="minfo"></span><span id="ver"></span><span id="mhelp"></span></div>
 </section>
 
 <style>

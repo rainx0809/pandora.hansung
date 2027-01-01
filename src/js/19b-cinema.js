@@ -26,7 +26,7 @@ function openSky(r,h,l,w=0){let b=0,bv=-1;for(let i=0;i<20;i++){const a=P.h+PI+i
 function crane(r0,h0,r1,h1,d,o={}){let a,k;return{d,in(){[a,k]=openSky(max(r0,r1),max(h0,h1),2,o.spin??.25)},f(t){const e=eo(t),r=lerp(r0,r1,e)*k,h=lerp(h0,h1,e)*k,b=a+(o.spin??.25)*(t-.5);camTo([P.x+sin(b)*r,P.gy+2+h,P.z+cos(b)*r],[P.x,P.gy+1.4,P.z],lerp(o.f0??44,o.f1??36,e))},...o}}
 // 임무를 여는 장면
 function intro(m,k,cb){if(!opt.cin||introS.has(k))return cb();introS.add(k);const rn=nearRoad(P.x,P.z).e.nm||'한성시',hh=String(floor(tod)).padStart(2,'0'),mm2=String(floor(tod%1*6)*10).padStart(2,'0');boom();
-  const Q=[];if(!k){const[a,b]=LL(126.9935,37.5125);Q.push({d:4.2,fi:1.6,f(t){camTo([a-70+t*60,34+t*10,b],[TWX+30,58,TWZ],38)},in(){card('한성시','비밀은 비를 타고','강도현, 배달 경력 3년. 남은 빚 2억 원')}})}
+  const Q=[];if(!k){const[a,b]=LL(126.9935,37.5125);Q.push({d:4.2,fi:1.6,f(t){camTo([a-70+t*60,34+t*10,b],[TWX+30,96,TWZ],38)},in(){card('한성시','비밀은 비를 타고','강도현, 배달 경력 3년. 남은 빚 2억 원')}})}
   Q.push(crane(62,54,20,10,3.4,{in2:1,fi:k?.7:0}));const c0=Q[Q.length-1],i0=c0.in;c0.in=()=>{i0();card(m.act,m.n,`${rn} · ${hh}:${mm2}`)};
   play(Q,cb)}
 // 임무를 닫는 장면: 느려진 세상을 한 바퀴 돌며 마무리
@@ -49,7 +49,7 @@ const headOf=a=>[a.x,foot(a.x,a.z)+1.6,a.z];
 function shot(w,t){const s=stg;if(!s||!opt.cin)return;s.n++;s.t=0;s.who=w;const S=away(w,t)?null:s.a.get(w),n=s.n;
   if(!S){const c=P.car;if(s.air&&c){const a=n*2.1;s.f=t=>{const b=a+t*.05;camTo([c.x+sin(b)*13,c.y+1+(n%3)*2,c.z+cos(b)*13],[c.x,c.y+1.5,c.z],44)};s.df=0;return}
     // 화면 밖 목소리: 도시 전경
-    const L=[[TWX,46,TWZ,120,.4],[TWR[1],90,TWR[2],190,2.2],[SQX,14,SQZ,105,.2]][n%3],y0=hgt(L[0],L[2]);let a=L[4],av=-1;for(let i=0;i<24;i++){const b=L[4]+i*.262,p=[L[0]+sin(b)*L[3],y0+L[1]*.75,L[2]+cos(b)*L[3]],v=abs(p[0])>MX-10||abs(p[2])>MZ-10||solid(...[p[0],p[2],p[1]])?0:sight(p,[lerp(p[0],L[0],.7),lerp(p[1],y0+L[1],.7),lerp(p[2],L[2],.7)],null,false);if(v>av){av=v;a=b}if(v>=1)break}s.f=t=>{const b=a+t*.01;camTo([L[0]+sin(b)*L[3],hgt(L[0],L[2])+L[1]*.75,L[2]+cos(b)*L[3]],[L[0],hgt(L[0],L[2])+L[1],L[2]],42)};s.df=0;s.key=null;chT=0;if(w=='강도현'||s.a.size<2||FAR_W.includes(w))return;}
+    const L=[[TWX,96,TWZ,210,.4],[TWR[1],90,TWR[2],190,2.2],[SQX,14,SQZ,105,.2]][n%3],y0=hgt(L[0],L[2]);let a=L[4],av=-1;for(let i=0;i<24;i++){const b=L[4]+i*.262,p=[L[0]+sin(b)*L[3],y0+L[1]*.75,L[2]+cos(b)*L[3]],v=abs(p[0])>MX-10||abs(p[2])>MZ-10||solid(...[p[0],p[2],p[1]])?0:sight(p,[lerp(p[0],L[0],.7),lerp(p[1],y0+L[1],.7),lerp(p[2],L[2],.7)],null,false);if(v>av){av=v;a=b}if(v>=1)break}s.f=t=>{const b=a+t*.01;camTo([L[0]+sin(b)*L[3],hgt(L[0],L[2])+L[1]*.75,L[2]+cos(b)*L[3]],[L[0],hgt(L[0],L[2])+L[1],L[2]],42)};s.df=0;s.key=null;chT=0;if(w=='강도현'||s.a.size<2||FAR_W.includes(w))return;}
   const A=S||s.a.get('강도현');if(!A)return;const O=[...s.a.values()].filter(q=>q!==A),L=O.find(q=>q.w==s.prev)||O[0],hd=headOf(A),base=L?atan2(L.x-A.x,L.z-A.z):A.h;s.prev=w;if(S&&L)A.h=base;
   const at2=(p,a,r,y)=>[p.x+sin(a)*r,foot(p.x,p.z)+y,p.z+cos(a)*r],C=[];
   for(const q of n%2?[1,-1]:[-1,1]){const cl={k:'c',p:at2(A,base+q*.52,1.35,1.62),l:hd,f:34,z:-3},ov=L&&{k:'o',p:at2(L,base+q*.42,.95,1.72),l:hd,f:36,z:-2},lo={k:'l',p:at2(A,base+q*.75,2.3,.75),l:[hd[0],hd[1]-.12,hd[2]],f:38,z:-3},wd={k:'w',p:at2(A,base+q*1.25,L?4.6:4,1.9),l:L?[(A.x+L.x)/2,hd[1]-.35,(A.z+L.z)/2]:[hd[0],hd[1]-.35,hd[2]],f:42,z:-4};

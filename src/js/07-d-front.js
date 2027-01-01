@@ -62,6 +62,7 @@ const FST={},side=(p,t,c,x=0,y=0,z=0,m='flat')=>B[m].prism(p,t,c,0,x,y,z,PI/2);`
 강서구청 광장|g|0|GANGSEO-GU OFFICE|강서구청
 노원구청|g|0|NOWON-GU OFFICE
 서울풍물시장|h|a|SEOUL FOLK FLEA MARKET
+남산서울타워|r|0|N SEOUL TOWER
 롯데월드타워|p|0|LOTTE WORLD TOWER`.split('\n').forEach(l=>{const a=l.split('|');FST[a[0]]=a.slice(1)});
 // 돌에 새긴 글자: 아래쪽 밝은 결, 위쪽 그늘, 가운데 먹이나 금박
 const carve=(t,e,c,hi='#ffffff66')=>(g,W,H)=>{const y=e?H*.42:H*.52,p=min(H*(e?.62:.8),W/([...t].reduce((a,q)=>a+(q==' '?.35:/[A-Z0-9]/.test(q)?.64:1),0)||1)*1.04),f=`${p}px 'Song Myung','Nanum Myeongjo','Noto Serif KR','Black Han Sans',serif`,L=(q,f,y,s)=>{g.font=f;g.lineJoin='round';g.fillStyle=g.strokeStyle=hi;g.lineWidth=p*.05;g.fillText(q,W/2+s,y+s*1.4,W*.95);g.fillStyle=g.strokeStyle=c;g.lineWidth=p*.045;g.strokeText(q,W/2,y,W*.95);g.fillText(q,W/2,y,W*.95)};L(t,f,y,2.5);if(e)L(e,`700 ${H*.15}px 'Noto Sans KR',sans-serif`,H*.86,1)};

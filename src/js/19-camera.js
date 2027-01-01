@@ -1,5 +1,5 @@
 /* ───────── 카메라 ───────── */
-let fov0=62;function camera(dt){if(window.game.camFix)return window.game.camFix();if(!started){const t=clockT*.035;const[a,b]=LL(126.9935,37.5125);cam.position.set(a+sin(t)*90,78+sin(t*.7)*6,b);cam.lookAt(TWX+sin(t)*60,40,TWZ);sky.position.copy(cam.position);return}
+let fov0=62;function camera(dt){if(window.game.camFix)return window.game.camFix();if(!started){const t=clockT*.035;const[a,b]=LL(126.9935,37.5125);cam.position.set(a+sin(t)*90,78+sin(t*.7)*6,b);cam.lookAt(TWX+sin(t)*60,92,TWZ);sky.position.copy(cam.position);return}
   if(shotM)return shotCam();if(cinCam(dt))return;lookT+=dt;const c=P.car;if(c&&lookT>1){const b=c.vf<-2?c.h:c.h;cy+=ang(b-cy)*(1-exp(-(1.2+abs(c.vf)*(opt.easy?.17:.12))*dt));cp=lerp(cp,.24,1-exp(-1.5*dt))}
   const big1=c&&(c.t=='bus'||c.rot),D1=c?(c.rot?17:big1?13:6.8+abs(c.vf)*.07):P.fly?6.5:4.4,Hh=P.fly?P.y+.35:c?(big1?3.2:1.5):1.62+P.y,sx=c?0:-.55*cos(cy),sz=c?0:.55*sin(cy);
   const tx=P.x+sx,tz=P.z+sz,ty=P.gy+Hh,cpv=cos(cp),dx=-sin(cy)*cpv,dy=sin(cp),dz=-cos(cy)*cpv;let d=SW.on?swCam(tx,ty,tz,dx,dy,dz,D1):D1;if(!SW.on)for(let s=.6;s<=D1;s+=.35)if(solid(tx+dx*s,tz+dz*s,ty+dy*s)){d=max(c?3.2:.7,s-.4);break}

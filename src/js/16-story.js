@@ -17,7 +17,7 @@ const L_GANG=[{s:0x3a2a55,p:0x141416,h:0x0b0a0a,tie:2,big:1},{s:0x7a2b2b,p:0x1c1
 
 /* ═════ 장소 ═════ */
 const Q=(a,b,t,s=1)=>rd(a,b,t,s);
-const PL={start:Q('ssa','nhn',.3),pick:Q('snn','gnm',.5),chg:Q('jgk','euc',.4),office:Q('eu3','cmr',.5),river:Q('ynr','wss',.5,-1),hq:Q('srk','ydp',.5,-1),tow:Q('ahn','sch',.4),ac1:Q('hdi','hjg',.4),ac2:Q('gdk','mpn',.5),jay:Q('hdi','yhi',.45),pub:Q('gnm','yks',.5),port:Q('hjg','prt',.86),song:Q('prt','sdo',.9,-1),cult:Q('gjj','clt',.88),fence:Q('ttk','sgs',.5),yong:Q('smk','nsp',.5),tw:Q('jsd','jsl',.55),north:Q('jsn','gby',.4),land:Q('srg','sms',.5),nam:Q('ntl','nst',.9),out:Q('hgs','djs',.6)};
+const PL={start:Q('ssa','nhn',.3),pick:Q('snn','gnm',.5),chg:Q('jgk','euc',.4),office:Q('eu3','cmr',.5),river:Q('ynr','wss',.5,-1),hq:Q('srk','ydp',.5,-1),tow:Q('ahn','sch',.4),ac1:Q('hdi','hjg',.4),ac2:Q('gdk','mpn',.5),jay:Q('hdi','yhi',.45),pub:Q('gnm','yks',.5),port:Q('hjg','prt',.86),song:Q('prt','sdo',.9,-1),cult:Q('gjj','clt',.88),fence:Q('ttk','sgs',.5),yong:Q('smk','nsp',.5),tw:Q('jsd','jsl',.55),north:Q('jsn','gby',.4),land:Q('srg','sms',.5),nam:Q('nst','nto',.96),out:Q('hgs','djs',.6)};
 const TWR=LMK.find(l=>l[0]=='롯데월드타워'),NM={v:'운동회 승합차'};
 
 /* ═════ 이야기: 임무 이름, 대사, 보상을 여기서 바꿉니다 ═════
