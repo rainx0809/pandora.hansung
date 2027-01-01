@@ -66,6 +66,7 @@ node build.mjs
 | 지하철 노선 자료(역 이름, 순서, 위치) | `src/js/04b-subway-data.js` |
 | 교통과 경찰 | `src/js/10-traffic-police.js` |
 | 버스 노선, 정류장에서 타고 내리는 사람 | `src/js/10b-bus.js` |
+| 버스 정류장 쉼터, 표지 기둥, 도착 전광판, 길가 정류장 자리 | `src/js/05e-busstop.js`, `src/js/07-d-busstop.js`, 가운데 차로는 `07-city.js` |
 | 전동킥보드, 불법주차, 꼬리물기, 무단횡단 | `src/js/08c-kick.js` |
 | 경복궁과 광화문 | `src/js/07-c-gyeongbok.js` (광화문 건물은 `05c-korean.js`의 `gwanghwa`) |
 | 홍대 / 신촌 / 상암 방송국 | `src/js/07-c-hongdae.js` / `07-c-sinchon.js` / `07-c-dmc.js` |
