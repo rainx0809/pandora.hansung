@@ -50,6 +50,19 @@ Sketchfab에 올라온 작품을 [Objaverse](https://huggingface.co/datasets/all
 | `e30` | [BMW M3 E30](https://sketchfab.com/3d-models/ac3c7013434e403e8faff87948caf422) | Martin Trafas | CC BY 4.0 |
 | `p911` | [Porsche 911 Carrera 4S](https://sketchfab.com/3d-models/d01b254483794de3819786d93e0e1ebf) | Karol Miklas | CC BY-SA 4.0 |
 | `altroz` | [Tata Altroz](https://github.com/anjalafghan/tata-altroz-3d) | anjalafghan | CC BY 4.0 |
+| `tayc` | [2020 Porsche Taycan](https://sketchfab.com/3d-models/875072396ef541e3b106152e6dea6978) | martin002 | CC BY 4.0 |
+| `etgt` | [Audi e-Tron GT - made with Blender](https://sketchfab.com/3d-models/a48a8c4ac4474c47b8ddf5bba754db40) | gbarzu | CC BY 4.0 |
+| `cyb2` | [Tesla Cybertruck](https://sketchfab.com/3d-models/1ab0c3f248fa47019c4311abce9731a0) | salphytheunemployed | CC BY 4.0 |
+| `defc` | [2021 Land Rover Defender 110](https://sketchfab.com/3d-models/26f042fcf1594890a529bfb41f0fae0d) | David_Holiday | CC BY 4.0 |
+| `bro2` | [Ford Bronco 2 door](https://sketchfab.com/3d-models/45ebbd6b325d41ecb3b8c46f31694597) | Vedunov.s | CC BY 4.0 |
+| `zpro` | [Nissan Z Proto](https://sketchfab.com/3d-models/db9a5f7ae9d84a0fb01cac96afe3e69c) | Lexyc16 | CC BY 4.0 |
+| `gtbs` | [Mercedes-AMG GT Black Series 2021](https://sketchfab.com/3d-models/20db8f28297044ecb864c2e9e9dc19ad) | GY4N | CC BY 4.0 |
+| `counta` | [2021 Lamborghini Countach LPI 800-4](https://sketchfab.com/3d-models/d76b94884432422b966d1a7f8815afb5) | Lexyc16 | CC BY 4.0 |
+| `fort` | [2020 Toyota Fortuner Legender](https://sketchfab.com/3d-models/3d9701bc2610466198f2cea996bd0fdc) | David_Holiday | CC BY 4.0 |
+| `fron` | [2022 Nissan Frontier](https://sketchfab.com/3d-models/feb34e903db74fc684705ed6fefcd231) | David_Holiday | CC BY 4.0 |
+| `kami` | [Skoda Kamiq GT 2020](https://sketchfab.com/3d-models/c45d77b41a814ab98a361a6f3fa855fb) | RADMATTER12 | CC BY 4.0 |
+| `pass` | [2020 Volkswagen Passat](https://sketchfab.com/3d-models/b6c08f2339b14f0b873cd36a96165da2) | 890244234 | CC BY 4.0 |
+| `hondae` | [FREE // Honda E (Detailed Interior) 2021](https://sketchfab.com/3d-models/814cf3f8cfd64594b1c4f96e873c3cef) | Xlay3D | CC BY 4.0 |
 
 CC BY-SA 4.0인 `p911`과 `venue`는 바꾼 모형도 같은 조건(CC BY-SA 4.0)을 따른다.
 

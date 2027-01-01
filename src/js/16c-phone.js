@@ -60,7 +60,7 @@ function go2(app,arg,back){if(!fon)return;if(!back&&fon.app&&app!='home')fon.st.
 function backFon(){if(!fon)return;if(fon.app=='home')return closeFon();const p=fon.st.pop();p&&p[0]!='live'?go2(p[0],p[1],1):go2('home')}
 function draw2(foc){const b=$('fonb');b.textContent='';b.scrollTop=0;b.className='a-'+fon.app;mapV=fon.app=='map'?mapV:mapV&&{...mapV,g:null};$('fonscr').style.backgroundImage=fon.app=='home'?`url(${S.wp&&photos.find(p=>p.id==S.wp)?.src||WALL})`:'none';$('fonh').hidden=fon.app=='home'||fon.app=='live';$('font').textContent=APP[fon.app]&&APP[fon.app].t?(typeof APP[fon.app].t=='function'?APP[fon.app].t(fon.arg):APP[fon.app].t):'';(APP[fon.app].f||APP[fon.app])(b,fon.arg);if(foc&&!touch){const e=b.querySelector('[data-f]')||b.querySelector('button');if(e)e.focus({preventScroll:true})}}
 const near2=l=>l.map(s=>[s,hypot(s.x-P.x,s.z-P.z)]).sort((a,b)=>a[1]-b[1])[0][0];
-const dst=(x,z)=>{const d=hypot(x-P.x,z-P.z);return d<950?Math.round(d/10)*10+'m':(d/1000).toFixed(1)+'km'};
+const dst=(x,z)=>mTxt(hypot(x-P.x,z-P.z));
 const free1=w=>mis?w+'은 임무가 끝난 뒤에 됩니다':wanted?'경찰부터 따돌리세요':'';
 function setWay(x,z,n){way=Object.assign([x,z],{n,u:mis?1:0});routeT=0;news(`${n}, 길 안내를 시작한다`);sfx.coin()}
 const spots2=()=>{const f=i=>near2(SHOPS.filter(s=>s.i==i)),a=[],m=MIS[S.mi];if(m)a.push([`다음 이야기: ${m.n}`,...m.at.p]);const q=[['포장마차',f('식')],['정비소',f('차')],['주유소',f('유')],['아지트',f('집')]];for(const[n,s]of q)a.push([n,s.x,s.z]);const l=nearLot();if(l)a.push(['가까운 주차장',l.x,l.z]);for(const k of S.pk||[])a.push([`세워 둔 ${SPEC[k.t].n}`,k.x,k.z]);return a};
