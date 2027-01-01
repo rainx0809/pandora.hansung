@@ -44,7 +44,9 @@ function showMenu(title){const m=$('menu');m.hidden=false;m.className=title?'tit
   if(!title){openPan('map',false);$('mma').focus({preventScroll:true});return}openPan('',false);$('mnav').firstChild.focus({preventScroll:true})}
 function pause(v){if(cutQ||cine||mg||!$('cr').hidden)return;if(v&&started&&!paused)save();paused=v;$('touch').hidden=!touch||v;if(v){if(document.pointerLockElement)document.exitPointerLock();showMenu(false);engineSnd();music();score()}else{$('menu').hidden=true;last=performance.now();lock()}}
 function playCh(i){if(!started)return begin(load(),i);$('menu').hidden=true;pause(false);if(P.car)leave(true);unfly();[P.x,P.z]=MIS[i].at.p;P.gy=hgt(P.x,P.z);if(i>3)S.gun=1;startM(i)}
-for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(!started)audio()},{once:true});
+// 브라우저는 누르기 전까지 소리를 막는다. 휴대폰은 손을 뗄 때 풀린다
+for(const n of['pointerdown','pointerup','click','keydown'])addEventListener(n,()=>{if(!started&&!(ac&&ac.state=='running'))audio()},true);
+setInterval(bgm,120);
 $('ver').textContent='버전 '+VER;
 $('mini').onclick=()=>{if(started&&!paused&&!SW.on){pause(true);openPan('map')}};
 $('mback').onclick=()=>openPan('');

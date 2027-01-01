@@ -85,6 +85,11 @@ node build.mjs
 
 `src/js`의 파일은 번호 순서대로 이어져 하나의 스크립트가 됩니다. 파일을 따로 실행할 수는 없습니다.
 
+## 음악
+
+- 메뉴: [Thug Street](https://opengameart.org/content/thug-street), KarateStudios (CC0 1.0). 반복되게 자르고 저음을 다듬었다
+- 인트로: 50 Over The Speed Limit, HoliznaCC0 (CC0 1.0), [OpenGameArt](https://opengameart.org)의 Retro Wave 모음에서
+
 ## 데이터 출처
 
 - 지하철역 좌표: [nemorize](https://gist.github.com/nemorize/ac5f39ff62b6bf82dc496d10c69b2b46) (CC0 1.0)
