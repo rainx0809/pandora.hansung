@@ -37,7 +37,7 @@ function snuGate(X,Z,gy,{box,cyl,beam}){const F=(a,b)=>[X+a,Z+b],Rd=(p,n)=>E.fin
   for(let s=17;s<34;s+=3.4){const[x,z]=off(e1,s,-i1*(e1.hw+.7));setP(x,hgt(x,z),z,0);addCol(0,0,.3,.3,1);XF=null;later(x,z,0,hgt(x,z)+.15,()=>{cyl(.13,.14,.95,0,0,0,0x34393f);cyl(.145,.145,.07,0,.7,0,0xe8e8e4)})}
   // ── 정문 앞 길바닥 ── 두 줄 횡단보도, 노란 사다리꼴 중앙선, 흰 빗금
   {const[x,z]=off(e1,12,0);later(x,z,0,0,()=>{XF=null;chunk(x,z);for(let o=-e1.hw+.5;o<e1.hw-.4;o+=1.2){mk(e1,9.2,11.3,o,o+.62,wht);mk(e1,11.9,14,o+.3,o+.92,wht)}mk(e1,15.3,15.7,i1*.5,i1*(e1.hw-.3),wht);for(const o of[-.62,.5])mk(e1,1,8.4,o,o+.14,yel,.17);for(let s=1.6;s<8;s+=1.5)mk(e1,s,s+.18,-.55,.55,yel,.17);for(let s=17;s<30;s+=6)for(const o of[2,5]){mk(e1,s,s+1.5,i1*o-.07,i1*o+.07,wht);mk(e1,s+1.5,s+1.8,i1*o-.3,i1*o+.3,wht)}})}
-  {const s0=e0.L-46,[x,z]=off(e0,s0+22,0);later(x,z,0,0,()=>{XF=null;chunk(x,z);for(const o of[-.62,.5])mk(e0,s0+18,e0.L-1,o,o+.14,yel,.17);for(let s=s0+18;s<e0.L-1;s+=1.7)mk(e0,s,s+.18,-.55,.55,yel,.17);for(let k=0;k<16;k++){const s=s0+k*1.5,w=lerp(.1,1.6,k/16);mk(e0,s,s+.22,-i0*(e0.hw-.35-w),-i0*(e0.hw-.35),wht);mk(e0,s,s+1.5,-i0*(e0.hw-.35-w),-i0*(e0.hw-.5-w),wht)}})
+  {const s0=e0.L-46,[x,z]=off(e0,s0+22,0);later(x,z,0,0,()=>{XF=null;chunk(x,z);for(const o of[-.62,.5])mk(e0,s0+18,e0.L-9,o,o+.14,yel,.17);for(let s=s0+18;s<e0.L-9;s+=1.7)mk(e0,s,s+.18,-.55,.55,yel,.17);for(let k=0;k<16;k++){const s=s0+k*1.5,w=lerp(.1,1.6,k/16);mk(e0,s,s+.22,-i0*(e0.hw-.35-w),-i0*(e0.hw-.35),wht);mk(e0,s,s+1.5,-i0*(e0.hw-.35-w),-i0*(e0.hw-.5-w),wht)}})
    for(let k=0;k<7;k++)on(e0,s0+12+k*1.9,-i0*(e0.hw-.45),()=>{cyl(.07,.1,.85,0,0,0,0xd4572a,'flat',8);cyl(.08,.08,.1,0,.6,0,0xf2f0ea,'flat',8)})}
   // ── 서쪽 길가 ── 버스 정류장과 매표소, 청록 담장 집
   {const o=-i1*(e1.hw+e1.sw+1.6),dr=i1>0?PI/2:-PI/2;
