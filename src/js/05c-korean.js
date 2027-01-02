@@ -20,6 +20,9 @@ const KPL=['崇禮門','興仁之門','光化門','勤政殿','仁政殿','中�
  MAT.gw=M({vertexColors:true,map:tex(rc,1),...(HQ?{normalMap:nrm(rc,1.6),normalScale:NS(1),roughness:.85,envMapIntensity:.4}:{})});
  const sc=cv(512,512,g=>{g.fillStyle='#6f695d';g.fillRect(0,0,512,512);let y=0,j=0;while(y<512){const h=j%4==3?56:min(512-y,[66,58,74][j%3]);let x=-hs2(j,7)*70,i=0;while(x<512){const w=70+hs2(i+j*9,3)*70,v=150+hs2(i,j+5)*52|0;for(const o of[0,512]){g.fillStyle=`rgb(${v+6},${v},${v-13})`;g.fillRect(x+2-(o&&x<0?-512:0),y+2,w-4,h-4)}g.fillStyle='#ffffff1c';g.fillRect(x+3,y+3,w-6,5);g.fillStyle='#0000001c';g.fillRect(x+3,y+h-9,w-6,6);x+=w;i++}y+=h;j++}for(let i=0;i<5000;i++){g.fillStyle=i%2?'#ffffff12':'#00000014';g.fillRect(Math.random()*512,Math.random()*512,3,3)}for(let i=0;i<26;i++){g.fillStyle='#2f2b2210';g.fillRect(Math.random()*512,0,8+Math.random()*24,512)}});
  MAT.gr=M({vertexColors:true,map:tex(sc,1),...(HQ?{normalMap:nrm(sc,1.4),normalScale:NS(.8),roughness:.9}:{})});}
+ // 창 없는 민벽돌 (한 장에 16켜)
+ {const bt=cv(256,256,g=>{g.fillStyle='#8d8d8c';g.fillRect(0,0,256,256);for(let y=0;y<16;y++)for(let x=-1;x<8;x++){const v=196+hs2(x&7,y+3)*59|0;g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(x*32+(y%2)*16+1,y*16+1,30,14);if(x<0){g.fillRect(256+x*32+(y%2)*16+1,y*16+1,30,14)}}});
+  MAT.bk=M({vertexColors:true,map:tex(bt,1),...(HQ?{normalMap:nrm(bt,1),normalScale:NS(.5),roughness:.92}:{})})}
 const kUV=i=>{const u=i%4/4,v=1-floor(i/4)/4,e=.004;return[[u+e,v-.25+e],[u+.25-e,v-.25+e],[u+.25-e,v-e],[u+e,v-e]]};
 const kPl=n=>{const i=KPL.indexOf(n);let q=i<2?[i*128,512,128,256]:i<11?[256+((i-2)%3)*256,512+floor((i-2)/3)*128,256,128]:i<13?[0,768+((i-11)%2)*128,256,128]:[256+(i-13)*256,896,256,128];const[x,y,w,h]=q.map(v=>v/1024);return[[x,1-y-h],[x+w,1-y-h],[x+w,1-y],[x,1-y]]};
 const plaque=(n,y,z,h=1.5,x=0)=>{const v=KPL.indexOf(n)<2,w=v?h/2:h*2;B.flat.box(x,y-.08,z-.08,w+.2,h+.16,.12,0x3a1a12);B.kr.wall(x,y,z+.01,w,h,0,0xffffff,kPl(n))};
