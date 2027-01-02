@@ -8,7 +8,7 @@ function gait(b,sp,dt){const g=b.g.position,h=b.g.rotation.y,S=sin(h),C=cos(h),G
   const r=clamp((v-2)/3.2,0,1),w=ss(.1,.9,v),SL=min(.9,.27+.22*v),af=lerp(.45,.33,r),du=lerp(.63,.3,clamp((v-1.5)/5.5,0,1)),tilt=lerp(.02,.17,r),A=.86*sin(tilt),L1=b.fL?.3834:.41,L2=b.fL?.392:.355,nr=hypot(g.x-cam.position.x,g.z-cam.position.z)<(touch?10:22),lift=lerp(.07,.26,r)*w;
   if(v>.03)G.p=fr1(G.p+du*v/SL*dt);const gy=(x,z)=>nr?clamp(foot(g.x+x*C+z*S,g.z-x*S+z*C,g.y+.3)-g.y,-.32,.32):0,q=[];let lim=9;
   for(let i=0;i<2;i++){const F=G.f[i],sd=i?-1:1,ph=fr1(G.p+i*.5),ox=sd*lerp(.085,.05,r),cz=A*w+.12,tx=ox+G.ux*SL*af,tz=cz+G.uz*SL*af;let x,z,y,p;
-    if(ph<du){const u=ph/du,ex=tx-G.ux*SL*u,ez=tz-G.uz*SL*u;if(!F.on){F.on=1;F.wx=g.x+ex*C+ez*S;F.wz=g.z-ex*S+ez*C;F.y=gy(ex,ez)+g.y}
+    if(ph<du){const u=ph/du,ex=tx-G.ux*SL*u,ez=tz-G.uz*SL*u;if(!F.on){F.on=1;if(b===P.b&&v>.7&&started)stepS(v);F.wx=g.x+ex*C+ez*S;F.wz=g.z-ex*S+ez*C;F.y=gy(ex,ez)+g.y}
       if(wl){const a=F.wx-g.x,c=F.wz-g.z;x=a*C-c*S;z=a*S+c*C;if(hypot(x-ex,z-ez)>.42){x=ex;z=ez;F.on=0}}else{x=ex;z=ez;F.wx=g.x+x*C+z*S;F.wz=g.z-x*S+z*C}
       y=clamp(F.y-g.y,-.34,.34);p=ss(.55,1,u)*lerp(.6,1.12,r)*w-(1-ss(0,.14,u))*.16*(1-r)*w;F.x=x;F.z=z;F.l=y;F.p=p}
     else{F.on=0;const u=(ph-du)/(1-du),e=u*u*(3-2*u);if(F.x===undefined){F.x=ox;F.z=.12;F.l=0;F.p=0}x=lerp(F.x,tx,e);z=lerp(F.z,tz,e);y=lerp(F.l,gy(tx,tz),e)+lift*sin(PI*u**.75);p=F.p*(1-ss(0,.55,u))+lerp(0,.5,r)*w*sin(PI*min(1,u*1.5))-.16*(1-r)*w*ss(.6,1,u)}

@@ -11,7 +11,7 @@ function hornHit(c){const S=sin(c.h),Q=cos(c.h);for(const p of peds)if(p.role=='
  // 앞을 막은 차는 출발을 서두르거나 옆 차로로 비켜 준다
  for(const o of cars){if(o===c||o.role!='traffic'||o.drv!='npc')continue;const x=o.x-c.x,z=o.z-c.z,f=x*S+z*Q,l=abs(x*Q-z*S);if(near(o)<16)o.stuck=max(o.stuck,6);if(f>2&&f<30&&l<2.6&&!(o.yl>clockT)){o.yl=clockT+6;const a=o.ai;if(a&&a.l!=null&&a.e.n>1&&!BL[o.t]&&Math.random()<.75){const m=a.e.bz?1:0,n=a.l>m?a.l-1:a.l+1;if(n<a.e.n&&n>=m)a.wl=n}if(Math.random()<.5)say3(o,pick(HSAY))}}}
 function hornStep(dt){const c=P.car,can=c&&!c.rot&&c.hp>0&&!paused&&!cutQ&&!cine&&!mg,dn=!!K.KeyH&&can;if(dn&&!hrnK){hrnT=.2;hrnR=0;if(c.t=='kick')bell()}hrnK=dn;hrnT=max(0,hrnT-dt);const on=can&&(dn||hrnT>0);if(on&&(hrnR-=dt)<=0){hrnR=.9;hornHit(c)}
- if(!ac)return;if(!hrn){if(!on)return;const g=ac.createGain(),f=ac.createBiquadFilter(),a=ac.createOscillator(),b=ac.createOscillator();g.gain.value=0;f.type='lowpass';f.frequency.value=2600;a.connect(f);b.connect(f);f.connect(g);g.connect(mast);a.start();b.start();hrn={g,a,b}}
+ if(!ac)return;if(!hrn){if(!on)return;const g=ac.createGain(),f=ac.createBiquadFilter(),a=ac.createOscillator(),b=ac.createOscillator();g.gain.value=0;f.type='lowpass';f.frequency.value=2600;a.connect(f);b.connect(f);f.connect(g);g.connect(fxB);a.start();b.start();hrn={g,a,b}}
  const t=ac.currentTime;if(on&&c.t!='kick'&&!mute){const[p,q,w,v]=HRN[hrnOf(c)];if(hrn.w!=w)hrn.a.type=hrn.b.type=hrn.w=w;hrn.a.frequency.setTargetAtTime(p,t,.004);hrn.b.frequency.setTargetAtTime(q,t,.004);hrn.g.gain.cancelScheduledValues(t);hrn.g.gain.setTargetAtTime(v,t,.008);/* 화면이 멈추면 저절로 그친다 */hrn.g.gain.setTargetAtTime(0,t+.25,.03)}else hrn.g.gain.setTargetAtTime(0,t,.025)}
 // 전조등
 const LMN=['자동','끔','하향등','상향등'];let lamp=0,dzT=0;

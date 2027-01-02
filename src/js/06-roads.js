@@ -1,6 +1,7 @@
 /* ───────── 도로 그리기 ───────── */
 XF=null;const wuv=(p,k)=>p.map(q=>[q[0]/k,q[2]/k]);
 function strip(e,s0,s1,o0,o1,dy,mat,hex,k=8,step=3){const n=max(1,Math.ceil((s1-s0)/step)),c=col(hex);let pr=null;for(let i=0;i<=n;i++){const s=lerp(s0,s1,i/n),p=at(e,s),y=roadY(e,s)+dy,a=[p.x-p.tz*o0,y,p.z+p.tx*o0],b=[p.x-p.tz*o1,y,p.z+p.tx*o1];if(pr){const v=[pr[0],pr[1],b,a];chunk(a[0],a[2]);B[mat].poly(v,[0,1,0],c,wuv(v,k))}pr=[a,b]}}
+const XWK=[]; // 횡단보도 끝의 보행 신호등: x, z, 신호 묶음
 const SGH=9.8; // 차량 신호등 기둥 높이
 const lamps=[],TR=[[],[],[],[],[]],plates=[],signs=[],POLE=[];
 const tree=(x,z,s=1,k=0,c=1)=>{TR[k].push([x,z,s*rr(.85,1.2)]);if(c){const q=XF;XF={x,y:hgt(x,z),z,s:0,c:1};addCol(0,0,.5,.5,3);XF=q}};
@@ -32,7 +33,7 @@ for(const e of E){const w=e.hw,a=e.j0,b=e.L-e.j1,big=w>=9;
     const u=SGH-7,head=x=>{B.flat.box(x,5.62+u,.05,3.9,1.02,.34,0x15171a);B.flat.box(x,6.62+u,.05,.12,.3,.12,0x6d7377);['R','Y','L','G'].forEach((l,i)=>{const X=x-1.41+i*.94;B.flat.box(X,6.5+u,.36,.8,.07,.34,0x15171a);const k=B['sg'+g+l];if(l=='L'){k.poly([[X-.33,6.13+u,.24],[X-.02,5.86+u,.24],[X-.02,6.4+u,.24]],[0,0,1],col(0xffffff));k.wall(X+.14,6.05+u,.24,.34,.17,0,0xffffff)}else{const v=[];for(let q=0;q<14;q++)v.push([X+cos(q/14*6.2832)*.37,6.13+u+sin(q/14*6.2832)*.37,.24]);k.poly(v,[0,0,1],col(0xffffff))}})};
     head(-L+1.2);if(e.n>2)head(-L*.42);
     // 보행 신호등: 횡단보도 양쪽에서 건너편을 마주 본다
-    const X0=XF;for(const q of[1,-1]){const[a,b]=off(e,S(2.6),q*(w+1));setP(a,roadY(e,S(2.6))+.18,b,atan2(p.tz*q,-p.tx*q));B.flat.box(0,0,0,.15,4,.15,0x6d7377);B.flat.box(0,3.2,.1,.5,.98,.26,0x15171a);const m=(k,y,s)=>{k.wall(0,y,.24,.13,.2,0,0xffffff);k.wall(0,y+.21,.24,.1,.09,0,0xffffff);k.wall(s?.07:0,y-.1,.24,.06,.11,0,0xffffff);if(s)k.wall(-.07,y-.1,.24,.06,.11,0,0xffffff)};m(B['sg'+g+'S'],3.82,0);m(B['sg'+g+'W'],3.38,1)}XF=null}
+    const X0=XF;for(const q of[1,-1]){const[a,b]=off(e,S(2.6),q*(w+1));XWK.push([a,b,g]);setP(a,roadY(e,S(2.6))+.18,b,atan2(p.tz*q,-p.tx*q));B.flat.box(0,0,0,.15,4,.15,0x6d7377);B.flat.box(0,3.2,.1,.5,.98,.26,0x15171a);const m=(k,y,s)=>{k.wall(0,y,.24,.13,.2,0,0xffffff);k.wall(0,y+.21,.24,.1,.09,0,0xffffff);k.wall(s?.07:0,y-.1,.24,.06,.11,0,0xffffff);if(s)k.wall(-.07,y-.1,.24,.06,.11,0,0xffffff)};m(B['sg'+g+'S'],3.82,0);m(B['sg'+g+'W'],3.38,1)}XF=null}
   if(e.un)jamsu(e);else if(e.br)bridge(e);
   for(const[u,v]of e.sp){strip(e,max(0,u),v,-w-4,w+4,-1.1,'flat',0x8d887e);for(const q of[-1,1])for(let s=u;s<v;s+=4){const p=off(e,s,q*(w+3.9)),r=off(e,min(v,s+4),q*(w+3.9)),m=off(e,min(v,s+2),q*(w+3.9));if(inAs(m[0],m[1],e,2)||GK[gi(m[0]+0,m[1])]==2)continue;setP(m[0],roadY(e,min(v,s+2)),m[1],atan2(r[0]-p[0],r[1]-p[1]));colUp=e.hj?1:0;B.flat.box(0,.2,0,.3,.9,4.1,0xd8d3c7);B.flat.box(0,1.1,0,.4,.12,4.1,0x6f7a80);addCol(0,0,.4,4.2,1.3);colUp=0;XF=null}}
   // 가로등, 가로수, 전봇대

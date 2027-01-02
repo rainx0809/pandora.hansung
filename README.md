@@ -141,6 +141,7 @@ node build.mjs
 | 롯데월드, 매직아일랜드, 석촌호수, 남대문경찰서 | `src/js/07-c-lotte.js`, 움직이는 놀이기구 `07-g-lotte.js` |
 | 주차장 | `src/js/07-e-parking.js`, `src/js/07-g-parking.js` |
 | 북촌한옥마을 | `src/js/07-c-bukchon.js`, `src/js/03e-bukchon-map.js` |
+| 효과음과 주변 소리: 발소리, 비, 천둥, 물, 바람, 새, 귀뚜라미, 시동, 횡단보도 알림 | `src/js/17d-effects.js`, 녹음은 `sfx.js`(`tools/sfx/pack.py`가 만든다) |
 | 지하철 음악 | `src/js/17b-subway-music.js` |
 | 저장 | `src/js/15-save.js` |
 | 버전 번호 | `src/js/01-core.js`의 `VER` |
@@ -193,6 +194,14 @@ node build.mjs
 
 - 메뉴: [Thug Street](https://opengameart.org/content/thug-street), KarateStudios (CC0 1.0). 반복되게 자르고 저음을 다듬었다
 - 인트로: 50 Over The Speed Limit, HoliznaCC0 (CC0 1.0), [OpenGameArt](https://opengameart.org)의 Retro Wave 모음에서
+
+## 효과음
+
+모두 CC0 1.0. [free-sfx-library](https://github.com/Robj1925/free-sfx-library)에 모인 것에서 골라 `sfx.js`에 담았다.
+
+- 발소리, 착지, 주먹: [Kenney](https://kenney.nl) Impact Sounds. 동전: Kenney RPG Audio
+- 도로, 비, 물, 천둥, 차 문, 물 튀는 소리, 쇠와 유리 깨지는 소리: 100 CC0 SFX #2, 40 CC0 water/splash/slime SFX, 75 CC0 breaking/falling/hit SFX
+- 엔진, 경적, 시동, 새, 귀뚜라미, 바람, 횡단보도 알림은 코드로 합성한다
 
 ## 데이터 출처
 
