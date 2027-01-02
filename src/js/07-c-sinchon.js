@@ -70,8 +70,6 @@ sh(-613,-600,121,135,14,{c:0xcbbfa6,st:'p',c2:0xb5a98f});
   for(const[x0,x1,rows]of[[-742,-662,[[190,1],[204,0],[216,-1]]],[-644,-604,[[190,1],[203,0],[215,-1]]],[-612,-592,[[186,1],[198,0]]]])for(const[z,f]of rows)for(let x=x0;x<x1-8;){const w=8.5+hs2(x,z)*4.5,d=10+hs2(z,x)*1.2,F=2+floor(hs2(x+3,z)*(f?5.5:3.5)),k=n++;sh(x,x+w,z,z+d,F,{c:CC[floor(hs2(x,z+9)*8)],st:'bwbc'[k%4],g:0x5f8f7c},f&&k%2?NM[k%NM.length]:'',x+w/2,f>0?z-4:z+d+4);x+=w+1.2}
   for(const[a,b,c,d]of[[-752,-658,180,234],[-648,-588,180,232],[-752,-706,138,170],[-632,-584,132,168]])K.yard([[a,c],[b,c],[b,d],[a,d]],0x6b6a66,'walk',.06,3);
   for(let x=-748;x<-588;x+=1.5)for(let z=182;z<230;z+=1.5){const k=gi(x,z);if(!GK[k]&&!occ[k])occ[k]=3}}
- // 굴다리: 연세로 위 철교에 붙은 이름
- {const e=E.find(e=>e.nm=='연세로');let b=null,d=1e9;for(let s=0;s<e.L;s+=2){const p=at(e,s);GYE.q.forEach((q,i)=>{const k=hypot(q[0]-p.x,q[1]-p.z);if(k<d){d=k;b=i*GYE.ds}})}const p=at(GYE,b),y=r.Y(b),h=atan2(-p.tz,p.tx);for(const s of[0,PI])BIG.push([p.x+sin(h+s)*4.2,y-1.3,p.z+cos(h+s)*4.2,h+s,s?'젊음의 거리 신촌':'연세대학교 앞','#ffffff',13])}
  // 세브란스병원: 20층 본관, 암병원, 제중관과 어린이병원
  mark('신촌 세브란스병원',126.9456,37.5607,72,40,()=>{const G=0xe6e8e6,W=0xc9ccc8,Q=XF;SP.sev={p:xw(0,16)};B.walk.flat(0,.14,14,71,12,0xc4bfb2,[[0,0],[18,0],[18,3],[0,3]]);
   later(Q.x,Q.z,0,Q.y,()=>{// 본관: 살짝 휜 병동과 유리 로비
