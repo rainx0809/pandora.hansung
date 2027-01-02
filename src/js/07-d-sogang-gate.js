@@ -110,6 +110,5 @@ function sogangGate([ax,az]){const box=(...a)=>B.flat.box(...a),cyl=(r1,r2,h,x,y
     for(let i=0;i<(touch?8:18);i++){const s=i%2?1:-1,x=s*(3.9+hs2(i,2)*1.9),z=-6.4+hs2(i,4)*8.2,r=.7+hs2(i,6)*.6;F.geo(SPH,x,.5+r*.5,z,[0x34612e,0x42753a,0x2d5729,0x4f8444][i%4],r,r*.85,r)}for(let i=0;i<5;i++)F.geo(SPH,-4+i*2,1,-5.8,[0x3a6a33,0x2f5c2b][i%2],1.2,1,1)});
   setP(ax,y1,az,ry);addCol(0,0,5.6,3.2,1.7);XF=null;
   for(const[u,v,k]of[[-10.6,-4,1.25],[-15.5,-18.5,1.35],[-14.5,-22,1.3],[11.9,-5.4,1.2],[13.4,-8.5,1.25],[14,-20,1.35],[-4.6,-36.5,1.5],[3,-37.5,1.6],[-1.2,-39,1.5]]){const[x,z]=W(u,v);if(!onR(u,v,1.2)&&!GK[gi(x,z)]&&occ[gi(x,z)]!=1)tree(x,z,k,0,1)}
-  for(const[u,v,a,b,n]of[[-11.6,10,3,2,6],[-8,16,1,3,4],[0,-15,7,4,6],[-1.2,-22.4,4,.6,4]]){const[x,z]=W(u,v);CROWD.push({x,z,s:S,c:K,a,b,n:touch?ceil2(n/2):n})}
+  for(const[u,v,a,b,n]of[[-11.6,10,3,2,6],[-8,16,1,3,4],[0,-15,7,4,6],[-1.2,-22.4,4,.6,4]]){const[x,z]=W(u,v);CROWD.push({x,z,s:S,c:K,a,b,n:touch?Math.ceil(n/2):n})}
 }
-const ceil2=v=>Math.ceil(v);

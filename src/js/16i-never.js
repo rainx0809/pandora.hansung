@@ -43,7 +43,7 @@ function nvHome(m){m.append(mel('b','nl','NEVER'),mel('p','nc','절대 못 찾�
  const n=NEWS.filter(n=>n[0]<=prog()).slice(-3).reverse().map(n=>fb('nw',n[1],()=>go2('news')));nvSec(m,'뉴스 구독',...n,mel('p','nt','댓글 창은 평화를 위해 닫았습니다'))}
 function nvFind(m,q){const s=nvN(q);nvBar(m,q);let hit=0;const t0=(.01+hs2(q.length,s.charCodeAt(0)||1)*.4).toFixed(2);
  const c=nvCalc(q);if(c!=null){hit++;nvSec(m,'계산기',mel('b','nx',isFinite(c)?String(+c.toFixed(6)):'0으로는 못 나눕니다'),mel('p','nt','암산하셨어도 됐습니다'))}
- if(/날씨|기온|우산|비오|비와/.test(s)){hit++;nvSec(m,'한성시 날씨',mel('b','nx',rainT>.4?'비':'맑음'),mel('p','',rainT>.4?'우산을 안 가져온 분들이 많아 비가 옵니다.':'우산을 가져오신 분들 덕분에 맑습니다.'),mel('p','nt',`체감: ${tod>19||tod<6?'이불 밖은 위험':'출근하기 아까운 날씨'}`))}
+ if(/날씨|기온|우산|비오|비와/.test(s)){hit++;nvSec(m,'한성시 날씨',mel('b','nx',wxName()),mel('p','',rainT>.4?'우산을 안 가져온 분들이 많아 비가 옵니다.':'우산을 가져오신 분들 덕분에 맑습니다.'),mel('p','nt',`체감: ${tod>19||tod<6?'이불 밖은 위험':'출근하기 아까운 날씨'}`))}
  if(/몇시|시간|시계/.test(s)){hit++;nvSec(m,'지금 시각',mel('b','nx',hhmm()),mel('p','nt','이자 내기 좋은 시간입니다'))}
  if(/^(never|네버)$/.test(s)){hit++;nvSec(m,'NEVER',mel('p','','NEVER에서 NEVER를 찾으셨습니다. 여기입니다. 이미 와 계십니다.'))}
  for(const p of NVP)if(p[0]<=prog()&&s.length>0&&(nvN(p[2])==s||s.length>1&&p[1].split(' ').some(w=>w==s||w.length>1&&s.includes(nvN(w))))){hit++;const h=mel('div','np'),d=mel('div');d.append(mel('b','',p[2]),mel('small','',p[3]));h.append(face(p[2]),d);const t=mel('dl');for(const[k,v]of p[5])t.append(mel('dt','',k),mel('dd','',nvV(v)));nvSec(m,'인물 정보',h,mel('p','',nvV(p[4])),t);break}

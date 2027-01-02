@@ -136,6 +136,8 @@ const MIS=[
 
 /* ═════ 진행 장치 ═════ */
 let mis=null,job=null,use=null,cutQ=null,crew=[],rain=0,rainT=0,shotT=0;
+// 날씨: c 구름, f 안개, s 눈 (0에서 1). gloom은 햇빛이 가려진 정도
+const wxC={c:0,f:0,s:0};let gloom=0;
 const target=()=>{if(way&&way.u)return way;if(mis)return mis.tg||way;if(job)return job.p;if(ev)return ev.tg;if(way)return way;const m=MIS[S.mi];return m?m.at.p:null};
 const markG=new T.CylinderGeometry(2.6,2.6,3.2,28,1,true),markM=new T.MeshBasicMaterial({color:0xe23a2e,transparent:true,opacity:.42,side:T.DoubleSide,depthWrite:false,fog:false}),mark=new T.Mesh(markG,markM);
 const arrow=new T.Mesh(new T.ConeGeometry(1,1.8,4),new T.MeshBasicMaterial({color:0xffc257,fog:false}));arrow.rotation.x=PI;scene.add(mark,arrow);
@@ -194,7 +196,7 @@ const clrCrew=()=>{for(const p of crew)if(peds.includes(p))rmPed(p);crew=[]};
 let ph=null;function copHeli(dt){if(wanted>=5&&!indoor()){if(!ph){ph=new T.Group();const[a,l]=carGeo('heli',0x1f4fc4);ph.add(new T.Mesh(a,MAT.paint),new T.Mesh(l,MAT.neon));ph.r=new T.Mesh(rotG,MAT.flat);ph.r.position.y=3.05;ph.add(ph.r);const c=new T.Mesh(new T.ConeGeometry(7,40,20,1,true),new T.MeshBasicMaterial({color:0xfff2c8,transparent:true,opacity:.13,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}));c.position.y=-20;ph.add(c);ph.position.set(P.x+80,P.gy+60,P.z);scene.add(ph);if(HQ)fixT(ph)}ph.visible=true;const a=clockT*.35,x=P.x+cos(a)*9,z=P.z+sin(a)*9,k=1-exp(-1.6*dt);ph.position.x=lerp(ph.position.x,x,k);ph.position.z=lerp(ph.position.z,z,k);ph.position.y=lerp(ph.position.y,P.gy+38,k);ph.rotation.y=P.h;ph.r.rotation.y+=dt*24}else if(ph)ph.visible=false}
 
 /* 임무 시작, 실패, 재도전 */
-function startM(k,ck){const m=MIS[k];job=null;way=null;ride=0;sayQ=[];sayT=0;clearM();mis={m,k,s:-1,cars:[],peds:[],tg:null,ck:null};unfly();S.mi=k;heat=wanted=0;P.hp=100;if(P.down)P.down=0;if(!ck){if(P.car&&abs(P.car.vf)<40)leave(true);if(m.tod!=null)tod=m.tod}rain=m.rain||0;for(const w of m.crew||[])addCrew(w);
+function startM(k,ck){const m=MIS[k];job=null;way=null;ride=0;sayQ=[];sayT=0;clearM();mis={m,k,s:-1,cars:[],peds:[],tg:null,ck:null};unfly();S.mi=k;heat=wanted=0;P.hp=100;if(P.down)P.down=0;if(!ck){if(P.car&&abs(P.car.vf)<40)leave(true);if(m.tod!=null)tod=m.tod}if(!ck)wxC.c=wxC.f=wxC.s=0;rain=m.rain||0;for(const w of m.crew||[])addCrew(w);
   if(ck){if(P.car)leave(true);[P.x,P.z]=ck.p;P.gy=hgt(P.x,P.z);P.h=cy=ck.h;for(const w of ck.crew)addCrew(w);if(ck.car){const r=nearRoad(P.x,P.z,e=>!e.br),q=spot(r.e,r.s,r.r>=0?1:-1),c=mkCar(ck.car.t,...(ck.car.t=='heli'?LOC.pad:q.c),q.h,ck.car.c);c.mine=true;c.role='mission';mis.car=c;mis.cars.push(c);enter(c)}mis.s=ck.s-1;scan();return nextS()}
   scan();const q=mis;if(!opt.cin)big(m.n,m.act);intro(m,k,()=>mis===q&&nextS())}
 function clearM(){clrCrew();rain=0;if(!mis)return;for(const p of mis.peds)if(peds.includes(p))rmPed(p);for(const b of mis.box||[])scene.remove(b.m);for(const c of mis.cars)if(c!==P.car){c.role='left';c.drv=null;c.ai=null;c.nav=null}mis=null}
