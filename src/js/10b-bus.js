@@ -3,7 +3,7 @@
    중앙버스전용차로를 달리는 파랑·초록·빨강 버스. 정류장에서 뒷문으로 내리고, 줄 선 사람들이 앞문으로 한 명씩 카드를 찍고 탄다.
    BRT: 번호, 행선지, 차 색(간선 파랑, 지선 초록, 광역 빨강). BSAY: 말풍선 */
 const BRT=[['271','홍대입구역',0x2a5fb0],['604','신촌',0x2a5fb0,'ebus'],['472','강남역',0x2a5fb0,'sbus'],['143','종로2가',0x2a5fb0],['7016','광화문',0x4a9a3f],['5714','이대입구',0x4a9a3f,'ebus'],['3412','잠실역',0x4a9a3f,'sbus'],['9401','서울역',0xc9352b,'dbus'],['M7106','광화문',0xc9352b,'dbus']],
- BRTX={mbus:[['마포09','홍대입구'],['관악02','한성대'],['종로11','삼청동']],tbus:[['관광','한성투어'],['전세','단풍놀이'],['통근','판도라전자']],gbus:[['6001','김포공항'],['6702','김포공항']]};
+ BRTX={mbus:[['마포09','홍대입구'],['성북02','한성대정문'],['종로11','삼청동']],tbus:[['관광','한성투어'],['전세','단풍놀이'],['통근','판도라전자']],gbus:[['6001','김포공항'],['6702','김포공항']]};
 const BSAY={in:['삑— 승차입니다','삑— 환승입니다','삑— 잔액이 부족합니다','감사합니다'],out:['삑— 하차입니다','아저씨 내려요!','휴, 살았다'],wait:['곧 도착이라더니…','전광판은 3분째 1분 전','앉아서 가고 싶다','이번엔 타야 하는데','버스 온다! 카드 꺼내'],bus:['다음 차 타세요, 만차예요','뒤로 좀 들어가 주세요','꽉 잡으세요, 출발합니다','내리실 분 벨 눌러 주세요']};
 const BLED=new Map(),ledM=(a,b)=>{const k=a+b;if(!BLED.has(k))BLED.set(k,new T.MeshBasicMaterial({map:tex(cv(256,64,g=>{g.fillStyle='#0d0f12';g.fillRect(0,0,256,64);g.textBaseline='middle';g.fillStyle='#ffb52e';g.font="700 44px 'Noto Sans KR','Noto Sans CJK KR',sans-serif";g.textAlign='left';g.fillText(a,8,35,b?112:240);if(b){g.fillStyle='#eaf2ff';g.font="700 30px 'Noto Sans KR','Noto Sans CJK KR',sans-serif";g.textAlign='right';g.fillText(b,250,35,124)}}))}));return BLED.get(k)};
 const ledF=new T.PlaneGeometry(1.7,.4),ledS=new T.PlaneGeometry(1.3,.32),drG=new T.BoxGeometry(.05,1.95,1),drM=new T.MeshBasicMaterial({color:0xe9d9b0}),drE=new T.BoxGeometry(.06,1.95,.5);

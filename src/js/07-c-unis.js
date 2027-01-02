@@ -42,6 +42,8 @@
     for(const[a,b,r]of[[-175,120,1.3],[-130,30,1.2],[-22,-56,0],[-40,-62,0],[10,120,-1.9],[-20,190,-1.8],[-120,290,PI],[-215,190,1.2]])at(a,b,r,()=>{for(const q of[-1.3,1.3]){box(q,.4,0,2,.1,.6,0x6d4a30);box(q,.75,-.28,2,.4,.07,0x6d4a30);for(const s of[-.8,.8])box(q+s,0,0,.1,.42,.5,0x3c4245)}});XF=null;
     {const[x,z]=LAKE.W(-90,-62);CROWD.push({x,z,s:1,c:0,a:12,b:3,n:touch?4:9})}{const[x,z]=LAKE.W(40,30);CROWD.push({x,z,s:0,c:1,a:5,b:5,n:touch?3:7})}
     const[x,z]=LAKE.W(-80,-64);LMK.push(['건국대 일감호',x,z]);const[u,v]=LAKE.W(3,0);LMK.push(['건국대 홍예교',u,v])}}};
+ // 한성대 정문은 동쪽 삼선교로16길 끝에 있다. 북쪽 쪽문으로는 삼선교로14길에서 들어간다
+ UNID.hsu.g=[61,-17.5,1,0];UNID.hsu.r.push([3,[[-66,-157],[-62,-190],[-45,-225],[-36,-262]]]);
  const PIT={grass:0x3b5c2c,line:0xc9ccc4};
  for(const id in UC){const C=UC[id],D=UNID[id],Sc=D.s,X=D.X,Z=D.Z,gx=m=>X+m*Sc,gz=m=>Z+m*Sc,ux=x=>(x-X)/Sc,uz=z=>(z-Z)/Sc,W=(a,b)=>[gx(a),gz(b)],inP=HU.inP,FH=Sc<.3?2.1:Sc<.4?2.35:2.6,K=campKit({Sc,gx,gz,ux,uz,W,inP},{FH,sc:C.sc}),{A4,mkP,strip,bld,sign,edges}=K,bb=P=>{const[a,b,c,d]=A4(P);return[a,b,c,d]},H=(x,z)=>hgt(x,z);
   const inC=(a,b)=>D.c.some(c=>inP(c,a,b)),sdP=(P,a,b)=>{let m=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[x,y]=P[j],dx=P[i][0]-x,dy=P[i][1]-y,t=clamp(((a-x)*dx+(b-y)*dy)/(dx*dx+dy*dy||1),0,1);m=min(m,hypot(a-x-dx*t,b-y-dy*t))}return m};
