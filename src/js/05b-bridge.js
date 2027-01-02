@@ -59,7 +59,7 @@ function bridge(e){const w=e.hw,W=w+2.6,K0=e.el&&!BRG[e.nm]?{hn:e.rp?1.6:2.6,c:0
 /* ───────── 잠수교 ─────────
    반포대교 바로 아래, 물에 닿을 듯 낮은 다리. 얇은 상판을 짧은 교각이 촘촘히 받치고, 가운데는 낙타봉처럼 솟는다 */
 const JAM=E.find(e=>e.un),jamAt=(x,z)=>{let m=1e9;for(const q of JAM.q)m=min(m,hypot(q[0]-x,q[1]-z));return m-JAM.hw-JAM.sw};
-function jamsu(e){const W=e.hw+e.sw+.35,L=e.L,Y=s=>roadY(e,clamp(s,0,L)),wet=s=>{const p=at(e,s);return terr(p.x,p.z)<WL+1};
+function jamsu(e){const W=e.hw+e.sw+.35,L=e.L,Y=s=>roadY(e,clamp(s,0,L)),wet=s=>{const p=at(e,s);return abs(s-UPS.us)>45&& terr(p.x,p.z)<WL+1};
   const P=(s,o,y)=>{const p=off(e,clamp(s,0,L),o);return[p[0],y,p[1]]},face=(v,n,c,m='flat')=>{chunk(v[0][0],v[0][2]);B[m].poly(v,n,col(c))};
   let w0=L,w1=0;for(let s=0;s<L;s+=2)if(wet(s)){w0=min(w0,s);w1=max(w1,s)}w0-=8;w1+=8;
   for(let s=w0;s<w1;s+=4){const t=min(w1,s+4),a=Y(s),b=Y(t),p=at(e,(s+t)/2),I=W-1.3;

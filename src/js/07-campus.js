@@ -31,6 +31,7 @@
    if(st=='M'){box(0,hb-.3,.2,L+.6,.7,.8,0x6f5f55);if(HI)for(let i=0;i<=m3*2;i++)box(-L/2+i*L/m3/2,hb,.05,.08,h-hb,.14,0x7d6a5f)}
    if(front&&'wcfkbO'.includes(st)&&L>8){for(let i=0;i<3;i++)box(0,-1,1.4+i*.5,min(L-1,9)-i*0,1.3-i*.16+.02,.55,0xb9b3a6)}};
   let bi=0;const SPB=[];for(const[s0,fl,no,nm,f]of BD){const st=s0[0],cu=s0[1]==':'?parseInt(s0.slice(2),16):0,id=bi++;let P=[],cx=0,cz=0,A=0;for(let i=0;i<f.length;i+=2)P.push([UX(f[i]),UZ(f[i+1])]);
+   /* 올림픽대로나 램프에 걸치는 건물은 짓지 않는다 */if(P.some((p,i)=>{const q=P[(i+1)%P.length];return[0,.25,.5,.75].some(t=>{const x=lerp(p[0],q[0],t),z=lerp(p[1],q[1],t),r=nearRoad(x,z,e=>e.xp||e.rp);return r.d<r.e.hw+r.e.sw+1})}))continue;
    P.forEach((a,i)=>{const b=P[(i+1)%P.length],c=a[0]*b[1]-b[0]*a[1];A+=c;cx+=(a[0]+b[0])*c;cz+=(a[1]+b[1])*c});cx/=3*A;cz/=3*A;if(A<0)P.reverse();P=P.map(p=>[p[0]-cx,p[1]-cz]);
    const S=P.map((a,i)=>{const b=P[(i+1)%P.length],dx=b[0]-a[0],dz=b[1]-a[1],L=hypot(dx,dz);return{a,b,L,nx:dz/L,nz:-dx/L,mx:(a[0]+b[0])/2,mz:(a[1]+b[1])/2}}).filter(s=>s.L>.4);
    for(const s of S)s.ry=atan2(s.nx,s.nz);const big=S.reduce((a,b)=>a.L>b.L?a:b);

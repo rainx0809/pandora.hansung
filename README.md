@@ -104,7 +104,7 @@ node build.mjs
 | 남영동: 지상 1호선과 남영역, 연두색 철교, 남영삼거리, 민주화운동기념관(옛 대공분실, 5층 실내) | `src/js/07-c-0namyeong.js`, `src/js/07-c-namyeong.js`, `src/js/16d2-memorial.js` |
 | 가좌역: 지상 철길과 승강장, 4번 출구 광장 | `src/js/07-c-i-gajwa.js` (자리 `05a-gajwa.js`) |
 | 홍대입구역 앞 양화로: AK, LC타워, 홍익인간 오피스텔, 동교동 골목, 경의선숲길과 책거리 | `src/js/07-c-hongdae2.js` (홍대 거리는 `07-c-hongdae.js`) |
-| 올림픽대로: 중앙분리대, 가로등, 안내판, 노들로 합류부 | `src/js/07-c-olympicdaero.js` (선형과 나들목 `03i-olympicdaero-map.js`, 다리 밑으로 지나는 높이 `04-geography.js`) |
+| 올림픽대로: 중앙분리대, 가로등, 안내판, 노들로 합류부, 반포 지하차도, 예고판·거리표·전광판·단속 카메라 같은 길가 표지 | `src/js/07-c-olympicdaero.js` (선형과 나들목 `03i-olympicdaero-map.js`, 다리 밑으로 지나는 높이 `04-geography.js`) |
 | 한강철교와 전철 | `src/js/05b3-railbridge.js` |
 | 잠실종합운동장: 올림픽주경기장, 야구장, 체육관, 수영장, 진입로 | `src/js/07-c-jamsil.js` (건물 윤곽 `03h-jamsil-map.js`, 드나드는 '운동장길'은 `04-geography.js`의 도로망) |
 | 연세대 앞 굴다리, 모두의 거리(연세로) | `src/js/07-c-sinchon2.js` |
