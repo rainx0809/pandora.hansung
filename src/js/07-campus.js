@@ -65,7 +65,7 @@
     const t=new T.CanvasTexture(cv);t.encoding=landT.encoding;t.anisotropy=landT.anisotropy;const p=[],uv=[],ix=[],i0=floor((x0-6+MX)/TC),i1=Math.ceil((x1+6+MX)/TC),j0=floor((z0-1+MZ)/TC),j1=min(TH-1,Math.ceil((z1+MZ)/TC)),N=i1-i0+1;
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=i*TC-MX,z=j*TC-MZ;p.push(x,TY[i+j*TW]+.07,z);uv.push((UIX(x)/4-CO)/CW,1-(UIZ(z)/4-CO)/CH)}for(let j=0;j<j1-j0;j++)for(let i=0;i<i1-i0;i++){const q=i+j*N,x=(i+i0+.5)*TC-MX,z=(j+j0+.5)*TC-MZ;let on=0;for(const a of[-4,0,4])for(const b of[-4,0,4])if(gw(x+a,z+b)!=6)on=1;if(on)ix.push(q,q+N,q+1,q+1,q+N,q+N+1)}
     const s=new T.BufferGeometry();s.setAttribute('position',new T.Float32BufferAttribute(p,3));s.setAttribute('uv',new T.Float32BufferAttribute(uv,2));s.setIndex(ix);s.computeVertexNormals();const m=M({map:t,roughness:.95,alphaTest:.5,polygonOffset:true,polygonOffsetFactor:-.5,polygonOffsetUnits:-3});m.onBeforeCompile=h=>{h.uniforms.dtl={value:landT};h.fragmentShader='uniform sampler2D dtl;\n'+h.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>\ndiffuseColor.rgb*=.55+.55*texture2D(dtl,vUv*vec2(${(CW*.225).toFixed(1)},${(CH*.225).toFixed(1)})).g;`)};const o=new T.Mesh(s,m);o.receiveShadow=true;scene.add(o)};
-  return{gb,gw,gd,at0,mark,pin,SPB,lay,W0}};
+  GRW.push({gw,x0,x1,z0,z1});return{gb,gw,gd,at0,mark,pin,SPB,lay,W0}};
 
  // ── 연세대학교 신촌캠퍼스 ──
  // 공식 안내도의 건물 외곽선(YSB), 바닥(YSG), 나무(YST)를 제자리에 세운다. 돌로 지은 옛 건물과 이름난 건물은 아래에서 따로 짓는다

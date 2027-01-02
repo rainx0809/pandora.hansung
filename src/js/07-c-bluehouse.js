@@ -5,7 +5,7 @@
  const put=(X,Y,w,d,ry,fn,o={})=>{const x=CWX(X),z=CWZ(Y),y=(o.y??hgt(x,z));level(x,z,w,d,ry,y);claim(x,z,w,d,ry);later(x,z,ry,y+.02,fn);return[x,z,y]};
  // 마당과 길. 땅 모양을 따라 놓인다
  const pave=(P,w,c,m='walk')=>{const q=P.map(([X,Y])=>[CWX(X),CWZ(Y)]),[R,L]=spline(q,2.5),D=R.map((p,i)=>{const a=R[max(0,i-1)],b=R[min(R.length-1,i+1)],l=hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/l,(b[0]-a[0])/l]});R.forEach((p,i)=>{for(let o=-w/2;o<=w/2;o+=1.5)occ[gi(p[0]+D[i][0]*o,p[1]+D[i][1]*o)]=3});
-  const mx=R[R.length>>1];later(mx[0],mx[1],0,0,()=>{const k=col(c),n=touch?2:4,f=(i,j)=>{const o=(j/n-.5)*w,x=R[i][0]+D[i][0]*o,z=R[i][1]+D[i][1]*o;return[x-XF.x,hgt(x,z)+.2,z-XF.z]};for(let i=0;i<R.length-1;i++)for(let j=0;j<n;j++){const v=[f(i,j),f(i,j+1),f(i+1,j+1),f(i+1,j)];B[m].poly(v,[0,1,0],k,v.map(t=>[(t[0]+mx[0])/4,(t[2]+mx[1])/4]))}})};
+  if(asph(c))rdw(R.map(p=>[...p,w/2]),'청와대');const mx=R[R.length>>1];later(mx[0],mx[1],0,0,()=>{const k=col(c),n=touch?2:4,f=(i,j)=>{const o=(j/n-.5)*w,x=R[i][0]+D[i][0]*o,z=R[i][1]+D[i][1]*o;return[x-XF.x,hgt(x,z)+.2,z-XF.z]};for(let i=0;i<R.length-1;i++)for(let j=0;j<n;j++){const v=[f(i,j),f(i,j+1),f(i+1,j+1),f(i+1,j)];B[m].poly(v,[0,1,0],k,v.map(t=>[(t[0]+mx[0])/4,(t[2]+mx[1])/4]))}})};
  const AS=0x6d7074,SN=0xcfc6b0;
  // 기단 위 전각: 벽, 처마, 청기와 팔작지붕
  const hall=(w,d,t,h,r,c,o={})=>{B.gr.box(0,-4,0,w+2.6,4+t,d+2.6,ST,0,3.2);B.flat.box(0,t-.12,0,w+2.9,.14,d+2.9,SD);bayK(t,w,d,h,{f:o.f??2,b:o.b??4,s:o.s??4,nx:o.nx||max(3,Math.round(w/2.4)|1),nz:o.nz||3,c:o.c||BR,br:o.br??.7});const e=t+h+(o.br===0?.1:.84);roofK(e,w+(o.e||3.6),d+(o.e||3.6),r,c,{gab:1,yw:o.yw,lo:o.lo,sm:o.sm});addCol(0,0,w+1,d+1,e+r);return e};

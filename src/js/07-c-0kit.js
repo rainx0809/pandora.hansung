@@ -1,13 +1,13 @@
 /* ───────── 캠퍼스 짓는 틀 ─────────  (07-buildings.js의 블록이 이어진다)
    한국외대(07-c-hufs.js)와 대학교 12곳(07-c-unis.js)이 같이 쓴다. U: {Sc 배율, gx gz 실제 미터 → 게임 자리, ux uz 거꾸로, W, inP}
    FH 층 높이, sc 건물 이름판 색 */
-function campKit({Sc,gx,gz,ux,uz,W,inP},{FH=2.6,sc='#0e2c4c'}={}){
+function campKit({Sc,gx,gz,ux,uz,W,inP},{FH=2.6,sc='#0e2c4c',nm}={}){
  const A4=P=>[min(...P.map(p=>p[0])),max(...P.map(p=>p[0])),min(...P.map(p=>p[1])),max(...P.map(p=>p[1]))];
  const mkP=(P,v)=>{const[a,b,c,d]=A4(P);for(let x=gx(a);x<=gx(b);x++)for(let z=gz(c);z<=gz(d);z++)if(inP(P,ux(x),uz(z))){const k=gi(x,z);if(!GK[k]&&(v==1||occ[k]!=1))occ[k]=v}};
  const mkA=P=>{const[a,b,c,d]=A4(P);for(let x=gx(a);x<=gx(b);x++)for(let z=gz(c);z<=gz(d);z++)if(inP(P,ux(x),uz(z))){const k=gi(x,z);if(!GK[k]&&!occ[k])occ[k]=4}};
  const strip=(P,w,c,m='flat',lift=.1)=>{const q=[];for(let i=0;i<P.length-1;i++){const[a,b]=P[i],[e,f]=P[i+1],n=max(1,Math.round(hypot(e-a,f-b)*Sc/2));for(let k=0;k<n+(i==P.length-2?1:0);k++)q.push([lerp(a,e,k/n),lerp(b,f,k/n)])}
    const T1=q.map((p,i)=>{const a=q[max(0,i-1)],b=q[min(q.length-1,i+1)],l=hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]}),pt=(i,o)=>{const x=gx(q[i][0]-T1[i][1]*o),z=gz(q[i][1]+T1[i][0]*o);return[x,terr(x,z)+lift,z]},N=w>3?2:1;
-   for(let i0=0;i0<q.length-1;i0+=14)later(...W(...q[i0]),0,0,()=>{XF=null;chunk(...W(...q[i0]));for(let i=i0;i<min(q.length-1,i0+14);i++){if(GK[gi(...W(...q[i]))]&&GK[gi(...W(...q[i+1]))])continue;for(let k=0;k<N;k++){const a=-w+2*w*k/N,b=-w+2*w*(k+1)/N;B[m].poly([pt(i,a),pt(i,b),pt(i+1,b),pt(i+1,a)],[0,1,0],col(c),[[a/6,i*.5],[b/6,i*.5],[b/6,i*.5+.5],[a/6,i*.5+.5]])}}});
+   if(asph(c)&&m=='flat'&&w*Sc>1)rdw(q.map(p=>[...W(...p),w*Sc]),nm||sc);for(let i0=0;i0<q.length-1;i0+=14)later(...W(...q[i0]),0,0,()=>{XF=null;chunk(...W(...q[i0]));for(let i=i0;i<min(q.length-1,i0+14);i++){if(GK[gi(...W(...q[i]))]&&GK[gi(...W(...q[i+1]))])continue;for(let k=0;k<N;k++){const a=-w+2*w*k/N,b=-w+2*w*(k+1)/N;B[m].poly([pt(i,a),pt(i,b),pt(i+1,b),pt(i+1,a)],[0,1,0],col(c),[[a/6,i*.5],[b/6,i*.5],[b/6,i*.5+.5],[a/6,i*.5+.5]])}}});
    for(const[a,b]of q)for(let o=-w;o<=w;o+=2){const k=gi(gx(a+o*.8),gz(b+o*.8));if(!GK[k]&&occ[k]!=1)occ[k]=3}},
   yard=(P,c,m='walk',lift=.07,s=4)=>{const[a0,a1,b0,b1]=A4(P),cx=gx((a0+a1)/2),cz=gz((b0+b1)/2);later(cx,cz,0,0,()=>{XF=null;chunk(cx,cz);for(let a=a0;a<a1;a+=s)for(let b=b0;b<b1;b+=s)if(inP(P,a+s/2,b+s/2)&&!GK[gi(gx(a+s/2),gz(b+s/2))]){const p=(u,v)=>[gx(u),terr(gx(u),gz(v))+lift,gz(v)];B[m].poly([p(a,b),p(a,b+s),p(a+s,b+s),p(a+s,b)],[0,1,0],col(typeof c=='function'?c(a,b):c),[[a/7,b/7],[a/7,(b+s)/7],[(a+s)/7,(b+s)/7],[(a+s)/7,b/7]])}});mkP(P,m=='flat'?4:3)};
  const edges=(P,fn)=>{let A=0;P.forEach((p,i)=>{const q=P[(i+1)%P.length];A+=p[0]*q[1]-q[0]*p[1]});P.forEach((p,i)=>{const q=P[(i+1)%P.length],l=hypot(q[0]-p[0],q[1]-p[1]);if(l<.2)return;const nx=(q[1]-p[1])/l*Math.sign(A),nz=-(q[0]-p[0])/l*Math.sign(A);fn((p[0]+q[0])/2,(p[1]+q[1])/2,atan2(nx,nz),l*Sc,i)})};
