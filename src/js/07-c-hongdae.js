@@ -25,7 +25,9 @@
  for(const v of[24,48,112])for(let i=0;i<9;i++)F(131+i,v,RN,()=>B.flat.flat(0,.27,0,.5,3,0xece6d8));
  // ── 이름난 건물: 실제 자리 ──
  const big=(n,u,v,w,d,h,fu,fv,c,m)=>{const ry=fac(fu,fv);put(u,v,w+1,d+1,fu,fv);const[x,z]=P(u,v);claim(x,z,w,d,ry);later(x,z,ry,HY+.1,()=>grand(w,d,h));if(n)BIG.push([x+(d/2+.3)*sin(ry),HY+min(h-3,15),z+(d/2+.3)*cos(ry),ry,n,c||'#ffffff',m||w*.8]);return[x,z]};
- big('와이즈파쿠',36,27,15,13,44,0,-1,'#ff5a8a');big('엘쥐팰리스',76,26,17,12,58,0,-1,'#ffffff');big('머큐리 앰배서더',113,26.5,18,13,62,0,-1,'#ffd36a');big('H-CUBE',149,27,13,13,40,0,-1,'#59c8ff');
+ // 양화로 어귀의 AK와 LC타워 자리는 비워 둔다 (07-c-hongdae2.js에서 짓는다)
+ put(23,37,24,34,0,-1);put(40.2,32,11.4,24,0,-1);
+ big('와이즈파쿠',61,27,11,13,44,0,-1,'#ff5a8a');big('엘쥐팰리스',76,26,17,12,58,0,-1,'#ffffff');big('머큐리 앰배서더',113,26.5,18,13,62,0,-1,'#ffd36a');big('H-CUBE',149,27,13,13,40,0,-1,'#59c8ff');
  big('서교 프루지오',123.4,85,26,9,55,1,0,'#8affc0',18);
  // 라이즈 호텔: 청동빛 세로 살
  {const[x,z]=P(165,27);put(165,27,16,15,0,-1);claim(x,z,15,14,RN+PI);later(x,z,RN+PI,HY,()=>{B.glassB.box(0,0,0,15,9,13.5,0x9fb0b8,0,12);B.conc.box(0,9,0,15,52,13,0x5d4a42,0,12);for(let i=0;i<7;i++)B.flat.box(-7.2+i*2.4,9,6.7,.45,52,.5,0x3a2f2b);B.flat.box(0,61,0,16,1.4,14,0x3a2f2b);B.neon.box(0,9,7,15,.2,.1,0xffc46a);B.flat.box(0,62.4,-2,8,3,6,0x8d9296);addCol(0,0,15,13.5,60)});BIG.push([x+7.1*sin(RN+PI),HY+56,z+7.1*cos(RN+PI),RN+PI,'RICE 라이스 호텔','#ffc46a',13]);LMK.push(['라이스 호텔',x,z])}
@@ -52,12 +54,12 @@
  // ── 길을 따라 늘어선 가게 ──
  let hn=0,dk=0;const DK=['wear','cafe','song','food','pc','conv'],C4=[0xff4a7a,0x59c8ff,0xffc257,0x7dff9a];
  // 지하철 출입구 자리를 먼저 비운다
- const EX=[['9',86.5,23.5,1,0],['8',52.6,23.5,-1,0]];for(const[,u,v]of EX)put(u,v,4.6,8,0,1,3);
+ const EX=[['9',86.5,23.5,1,0],['8',53,23.5,-1,0]];for(const[,u,v]of EX)put(u,v,4.6,8,0,1,3);
  const line=(p,h0,sd,o)=>{let hold=0;for(let i=1;i<p.length;i++){const[a,b]=p[i-1],[c,d]=p[i],l=hypot(c-a,d-b),du=(c-a)/l,dv=(d-b)/l,nu=-dv*sd,nv=du*sd;let t=hold;while(t<l-3){let ok=0;for(const w of o.w){for(const q of o.d){const m=t+w/2,u=a+du*m+nu*(h0+q/2),v=b+dv*m+nv*(h0+q/2);if(m>l+2)continue;if(!can(u,v,w-.3,q-.3,-nu,-nv))continue;put(u,v,w,q,-nu,-nv);const h=3*Math.round(R1(o.h[0],o.h[1])),ry=fac(-nu,-nv),[x,z]=P(u,v);claim(x,z,w,q,ry);
     let dr=null;if(o.door&&w>7.5&&(hn%2==0||dk==0)&&dk<12){dr=DK[dk++%6];setP(x,HY+.12,z,ry);door(dr,0,q/2+1.2);nameP(DN[dr],4.42,q/2+.4,DC[dr]);XF=null}
     const k=hn++,ne=R1(),rf=R1(),R=o.k=='R';later(x,z,ry,HY+.12,()=>{shop(w-.2,q,h,{k:1});if(dr)doorway(q);const f=q/2;if(ne<(R?.7:.35))for(const e of[-1,1])B.neon.box(e*(w/2-.2),3.7,f+.3,.07,h-4,.07,C4[k%4]);if(rf<.35&&w>7){const Y=XF.y;XF.y+=h+.2;for(let i=0;i<3;i++)parasol(-w/3+i*w/3,f-2,C4[(i+k)%3]);XF.y=Y;bulbs(-w/2+.4,h+2.6,f-.4,w/2-.4,h+2.6,f-.4,9,[0xffe2a0,...C4],.5)}});
     t+=w+.25;ok=1;break}if(ok)break}if(!ok)t+=1}hold=max(0,t-l)}};
- line([[24,0],[203,0]],19.8,1,{w:[12,10,8],d:[13,11,9],h:[7,13]});
+ line([[46,0],[203,0]],19.8,1,{w:[12,10,8],d:[13,11,9],h:[7,13]});
  const OR=['걷고싶은거리','주차장골목','홍익로','와우산로','클럽거리','잔다리로','역앞길','와우산로23길','양화로16길','양화로18길','와우산로27길','홍익로5길','와우산로29길','와우산로29가길','홍익로2길'];
  for(const n of OR){const s=HST.find(s=>s.n==n),k=s.k,o=k=='R'?{w:[10,8.5,7,5.6],d:[10.5,9,7.5,6],h:[3,6],door:1,k}:k=='A'?{w:[11,9,7.5,6],d:[11,9,7,5.5],h:[3,7],door:n=='홍익로',k}:{w:[9,7.5,6,5],d:[10,8,6.5,5],h:[2,5],door:n=='클럽거리',k};for(const q of[1,-1])line(s.p,s.h+(k=='A'?2.3:.6),q,o)}
  // 남은 안마당: 나무와 화단
@@ -77,20 +79,6 @@
  onF(W,44,-3,PI/2,()=>{box(0,.1,0,2.4,2.5,1.4,0xe9e2e6);B.neon.box(0,2.2,.73,2.2,.4,.06,0xff7ac0);box(0,.2,.72,1.1,1.9,.04,0x8a5fc0);addCol(0,0,2.4,1.4,2.6);door('photo',0,1.5)});
  for(let i=0;i<8;i++)for(const s of[-1,1])if(abs(28+i*12-51)>7)tree(...P(135+s*6.2,28+i*12),.8,1,0);
  {const c=(s,d,a,b,n)=>{const[u,v,r]=on(s,d),[x,z]=P(u,v);CROWD.push({x,z,s:sin(r),c:cos(r),a:b,b:a,n})};c(W,26,20,3.6,18);c(W,72,20,3.6,18);c(K,22,16,3.4,14);c(K,62,16,3,8);c(CB,24,20,1.5,9);c(ST('홍익로'),50,40,6.4,12);const[x,z]=P(133,121);CROWD.push({x,z,s:sin(RN),c:cos(RN),a:16,b:2,n:6})}
- // AK: 역 옆 모퉁이. 다섯 층 쇼핑몰 위로 사무동과 호텔동
- {const r=nearRoad(HC[0]+58,HC[1]+20,e=>!e.br),p=at(r.e,r.s),ry=atan2(p.x-HC[0]-58,p.z-HC[1]-20)+0,ox=-sin(ry),oz=-cos(ry),x=p.x+ox*32,z=p.z+oz*32,Y=roadY(r.e,r.s);level(x,z,50,34,ry,Y);claim(x,z,46,28,ry);
-  later(x,z,ry,Y,()=>{const G=0xdfe3e4,K=0x2c3034;B.flat.box(0,-6,0,48,6.15,32,0x9d978b);B.glassB.box(0,0,0,45,23,26,0xb4c4cc,0,12);for(let i=0;i<=15;i++)B.flat.box(-22.5+i*3,5,13.1,.35,18,.6,G);for(let f=1;f<=5;f++)B.flat.box(0,f*4.6-.3,0,45.8,.55,27,G);B.flat.box(0,4.6,14.5,46,.4,4,K);for(let i=0;i<8;i++)B.lit.wall(-19.6+i*5.6,.2,13.06,5,4,0,0xffffff,lUV(1));B.neon.box(0,4.5,16.4,44,.08,.1,0xffffff);
-   // 두 동: 높이가 다른 사무동과 호텔동
-   for(const[a,w,h,c,m]of[[-9.5,24,74,0xa9bccb,'glassB'],[13.5,17,62,0xcfcac0,'conc']]){B[m].box(a,23,-2,w,h-23,19,c,0,12);const n=Math.round(w/2.4);for(let i=0;i<=n;i++)B.flat.box(a-w/2+i*w/n,23,7.7,.28,h-22,.55,G);for(let y=27;y<h;y+=m=='conc'?3:12)B.flat.box(a,y,-2,w+.4,.3,19.5,G);B.flat.box(a,h,-2,w+.8,1.6,19.8,G);B.flat.box(a,h+1.6,-3,w*.6,3,9,0x8d9296);addCol(a,-2,w,19,h)}
-   B.media.wall(14,8,13.75,13,11,0,0x20ff40,[[0,0],[1.6,0],[1.6,1.4],[0,1.4]]);for(let i=0;i<4;i++)B.flat.geo(SPH,-18+i*9,23.9,11,LWR.gn[i%3],1.2,1,1);
-   B.glow.flat(0,.25,18,50,12,0xfff0cf);addCol(0,0,45.5,26.5,23)});
-  setP(x,Y,z,ry);const S=(t,a,y,d,w,c,q=0)=>{const[m,n]=xw(a,d);BIG.push([m,Y+y,n,ry+q,t,c,w])};S('AK플라쟈',-10,20,13.9,20,'#ff4a5a');S('AK& 홍대',-9.5,71,7.95,20,'#ffffff');S('홀리데이 아웃',13.5,58.6,7.95,14,'#7dff9a');S('AK플라쟈',4,20,-13.4,18,'#ff4a5a',PI);nameP('경의선 · 공항철도 홍대입구역',5.5,16.6,'#0f7a9a');door('wear',-6,15.4);XF=null;LMK.push(['AK플라쟈 홍대',x,z]);
-  // 경의선 책거리: AK 뒤로 이어지는 옛 철길 공원
-  const bx=x+ox*30+cos(ry)*46,bz=z+oz*30-sin(ry)*46;{level(bx,bz,118,13,ry,Y-.4);const L=112;setP(bx,Y-.4,bz,ry);const o=XF;B.walk.flat(0,.13,0,L,12,0xb59a80,[[0,0],[28,0],[28,3],[0,3]]);for(const s of[-1,1]){B.flat.box(0,.12,s*.72,L,.12,.1,0x6f6a66);for(let i=0;i<L/5;i++)dt(-L/2+i*5,.1,0,.3,.1,2.2,0x5a4636)}
-    const clr=()=>{const[a,b]=xw(0,0),x=a-HC[0],z=b-HC[1],q=gk(x*TX+z*TZ,x*NX+z*NZ);return q<0||g[q]!=1&&g[q]!=2};for(let i=0;i<6;i++)sub(-44+i*18,-3.6,0,()=>{if(!clr())return;const c=[0xc2503a,0x3a7a8a,0xd0a040,0x4a7a4a,0x8a4a7a,0x3a4a7a][i];box(0,.1,0,7,3,3.4,c);for(const q of[-1,1])box(q*3.3,.1,1.75,.3,3,.1,0xe4ded0);B.lit.wall(0,.5,1.73,5.4,2,0,0xffffff,lUV(0));box(0,3.1,0,7.3,.2,3.8,0x3a3f43);addCol(0,0,7,3.4,3)});
-    for(let i=0;i<4;i++)sub(-35+i*24,3.8,.2,()=>{if(!clr())return;for(let k=0;k<4;k++)box(k*.08,.1+k*.42,0,2.2-k*.2,.4,1.5,[0xd8432f,0xe9dcc0,0x2f6f9a,0xe0a53a][(k+i)%4],k*.18);addCol(0,0,2.2,1.6,1.8)});for(let i=0;i<8;i++)bench(-48+i*13,5.2,PI);nameP('경의선 책거리',3.6,-1.4,'#3a6a4a');XF=null;for(let i=0;i<14;i++){const u=-52+i*8;tree(bx+cos(ry)*u+sin(ry)*(i%2?5.4:-5.6),bz-sin(ry)*u+cos(ry)*(i%2?5.4:-5.6),.9,i%2?1:0,0)}CROWD.push({x:bx,z:bz,s:sin(ry),c:cos(ry),a:46,b:3,n:12});free(bx,bz,L,13,ry,1);LMK.push(['경의선 책거리',bx,bz])}}
- // 연남동 경의선숲길: 길 건너 북서쪽
- {const a=[HC[0]-30,HC[1]-34],b=[HC[0]-96,HC[1]-178],ry=atan2(b[0]-a[0],b[1]-a[1]),L=hypot(b[0]-a[0],b[1]-a[1]),n=8,l=L/n;for(let i=0;i<n;i++){const t=(i+.5)/n,x=lerp(a[0],b[0],t),z=lerp(a[1],b[1],t);if(!free(x,z,16,l-1,ry))continue;free(x,z,17,l+.6,ry,1);const y=hgt(x,z);level(x,z,16,l+1,ry,y);setP(x,y,z,ry);B.flat.box(0,-3,0,17,3.1,l+.2,0x9d978b);B.flat.flat(0,.14,0,16.4,l+.2,0x6f9a4a);B.walk.flat(3.4,.17,0,3.4,l+.2,0xc4b39a,[[0,0],[1,0],[1,l/4],[0,l/4]]);B.paint.flat(-2.4,.17,0,1.8,l+.2,0x4f8a94);for(const s of[-1,1])dt(-2.4+s*1.05,.1,0,.3,.22,l+.2,0x8f887b);bench(6,l*.2,-PI/2);for(let k=0;k<3;k++)B.flat.box(-6+k*.9,.16,-l*.2+k*1.7,1.3,.04,1.3,[0xd8432f,0x3a7fc0,0xe0c23a][k]);XF=null;for(const s of[-1,1])for(const q of[-.3,.25])tree(x+cos(ry)*s*7+sin(ry)*l*q,z-sin(ry)*s*7+cos(ry)*l*q,1.05,s>0?1:0);if(i%2)CROWD.push({x,z,s:sin(ry),c:cos(ry),a:6,b:l*.8,n:7});if(i==3)LMK.push(['연남동 경의선숲길',x,z])}}
  LMK.push(['홍대 걷고 싶은 거리',...P(69,46.5)]);
  // 남은 자리는 다른 건물이 들어서지 않게 막는다
  for(let u=U0;u<U1;u+=1)for(let v=V0;v<V1;v+=1){const q=gk(u,v);if(g[q]==9)continue;const k=gi(...P(u,v));if(!occ[k])occ[k]=3}}

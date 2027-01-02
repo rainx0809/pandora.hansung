@@ -103,6 +103,7 @@ node build.mjs
 | 서울고속버스터미널과 센트럴시티: 승차 홈, 박차장, 대합실, 세워 둔 고속버스 | `src/js/07-c-express.js`, `src/js/10c-coach.js` |
 | 남영동: 지상 1호선과 남영역, 연두색 철교, 남영삼거리, 민주화운동기념관(옛 대공분실, 5층 실내) | `src/js/07-c-0namyeong.js`, `src/js/07-c-namyeong.js`, `src/js/16d2-memorial.js` |
 | 가좌역: 지상 철길과 승강장, 4번 출구 광장 | `src/js/07-c-i-gajwa.js` (자리 `05a-gajwa.js`) |
+| 홍대입구역 앞 양화로: AK, LC타워, 홍익인간 오피스텔, 동교동 골목, 경의선숲길과 책거리 | `src/js/07-c-hongdae2.js` (홍대 거리는 `07-c-hongdae.js`) |
 | 연세대 앞 굴다리, 모두의 거리(연세로) | `src/js/07-c-sinchon2.js` |
 | 연세대 정문: 빗금 돌마당, 벽기둥 넷, 이름돌, 소나무 | `src/js/07-c-yonsei-gate.js` |
 | 이화여대: 언덕 지형, ECC 골짜기와 큰 계단, 본관, 대강당, 정문 | `src/js/03h-ewha.js`, `src/js/07-c-a-ewha.js` |
@@ -226,6 +227,7 @@ node build.mjs
 - 코엑스 블록의 건물 윤곽과 층수: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 대학교 14곳의 건물 윤곽, 길, 운동장, 일감호: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 당산철교 선형과 당산역 승강장 배치: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
+- 홍대입구역 앞 양화로 건물의 차례와 층수: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 63빌딩 평면과 높이: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 한국외대 건물 윤곽과 층수, 길, 운동장, 이문동 골목: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 한강과 하천 물길: [southkorea/seoul-maps](https://github.com/southkorea/seoul-maps) (Apache 2.0)의 행정구역 경계에서 추출해 단순화
