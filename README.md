@@ -103,6 +103,7 @@ node build.mjs
 | 휴대폰 가로 화면(안쪽 창)과 버튼 배치 | `src/page-top.html` |
 | 운전 도움 (`driveIn`), 오토바이에서 날아가는 세기 (`EJECT`) | `src/js/11-player.js` |
 | 지명, 도로, 강, 산 | `src/js/04-geography.js` |
+| 실제 길을 골라 도로망에 잇는 도구 | `tools/roads/plan.py` (도로 자료 © OpenStreetMap contributors, ODbL) |
 | 건물, 특별한 장소 | `src/js/07-buildings.js` |
 | 차체와 바퀴 모델, 재질, 그래픽 품질 | `src/js/07b-models.js` |
 | 탈것 성능과 물리 | `src/js/08-vehicles.js` |
