@@ -138,7 +138,6 @@ const LOC={};{const rel=(a,x,z)=>[a[0]+x,a[1]+z];
  {const[,x,z,,,ry,y]=FRT[FRT.length-1],s=sin(ry),c=cos(ry),l=LMK[LMK.length-1];T63={x:x+X63*c,z:z-X63*s,s,c,y:y+F63+.02};l[1]=T63.x;l[2]=T63.z}
 
  // 대학교들
- mark('이화여대 ECC',126.95051,37.56073,44,34,()=>{for(const s of[-1,1]){B.glass.box(s*13,0,-1,17,9,30,0x9fc4cf,0,9);for(let k=0;k<15;k++)box(s*4.3,0,-15+k*2,.3,9,.3,0xd9dee0);box(s*13,9,-1,17.6,.8,30.6,0xb9b2a6);B.flat.flat(s*13,9.85,-1,16.6,29.6,0x5f8f3f);addCol(s*13,-1,17,30,10)}B.walk.flat(0,.15,0,9,33,0xcfcac0);for(let k=0;k<9;k++)box(0,k*.95,-6-k*1,8.8,.95,11-k*.9,0xc4bdb0);for(let k=0;k<5;k++)B.neon.box(0,.16,3+k*2.6,.3,.05,1.2,0xffe2b0);addCol(0,-12,8.8,8,9);const X=XF;setP(X.x+13*X.c+14.4*X.s,X.y,X.z-13*X.s+14.4*X.c,atan2(X.s,X.c));nameP('이화여자대학교',5,.2);XF=X});
  mark('고려대학교',127.0317,37.5880,52,30,()=>{const c=0x9b968a,l=0xb7b1a3,k=0x6f6b62;// 본관: 화강암 고딕, 가운데 탑과 양쪽으로 뻗은 날개
  B.conc.box(0,0,-1,44,11.5,11,c,0,0);B.flat.prism([[-6,11.5],[0,16.5],[6,11.5]],44,0x4d565d,.6,0,0,-1);for(let i=0;i<14;i++){const x=-20.5+i*3.15;if(abs(x)<6)continue;for(const y of[1.4,5,8.4]){box(x,y-.25,4.6,1.7,.22,.3,l);B.neon.noF=1;pane(x,y,4.66,1.2,y>8?1.9:2.5,0,0x2b3840);B.neon.noF=0;dt(x,y,4.7,.09,y>8?1.9:2.5,.1,l);dt(x,y+1.3,4.7,1.2,.09,.1,l)}box(x+1.57,0,4.75,.55,10.6,.7,c);box(x+1.57,10.6,4.75,.75,.35,.9,l)}
  for(const y of[4.2,7.7,11.3])box(0,y,4.6,44.3,.28,.4,l);for(let i=0;i<22;i++)box(-21+i*2,11.6,4.6,1.05,.9,.5,c);

@@ -5,7 +5,6 @@
 const FST={},side=(p,t,c,x=0,y=0,z=0,m='flat')=>B[m].prism(p,t,c,0,x,y,z,PI/2);`국회의사당|g|s|NATIONAL ASSEMBLY
 63빌딩|p|0|63 BUILDING
 고려대학교|r|s|KOREA UNIVERSITY 1905
-이화여대 ECC|g|s|EWHA WOMANS UNIVERSITY|이화여자대학교
 동대문디자인플라자|g|0|DONGDAEMUN DESIGN PLAZA
 명동성당|r|s|MYEONGDONG CATHEDRAL|천주교 서울대교구 주교좌 명동대성당
 독립문|r|0|INDEPENDENCE GATE

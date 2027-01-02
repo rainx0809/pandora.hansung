@@ -104,6 +104,8 @@ node build.mjs
 | 남영동: 지상 1호선과 남영역, 연두색 철교, 남영삼거리, 민주화운동기념관(옛 대공분실, 5층 실내) | `src/js/07-c-0namyeong.js`, `src/js/07-c-namyeong.js`, `src/js/16d2-memorial.js` |
 | 가좌역: 지상 철길과 승강장, 4번 출구 광장 | `src/js/07-c-i-gajwa.js` (자리 `05a-gajwa.js`) |
 | 연세대 앞 굴다리, 모두의 거리(연세로) | `src/js/07-c-sinchon2.js` |
+| 연세대 정문: 빗금 돌마당, 벽기둥 넷, 이름돌, 소나무 | `src/js/07-c-yonsei-gate.js` |
+| 이화여대: 언덕 지형, ECC 골짜기와 큰 계단, 본관, 대강당, 정문 | `src/js/03h-ewha.js`, `src/js/07-c-a-ewha.js` |
 | 창천교회: 본당, 색유리 창, 첨탑 | `src/js/07-c-sinchon3.js` |
 | 신촌기차역: 철길 위 영화관 건물과 역사, 광장, 일방통행 로터리, 옛 역사 | `src/js/07-c-sinchon.js` |
 | 쿠팡 송파 물류센터 (회전 램프, 층별 트럭 통로, 배송 캠프) | `src/js/07-c-coupang.js` |
@@ -137,7 +139,7 @@ node build.mjs
 | 경희대, 서강대, 한양대, 국립중앙박물관, 국회 건물 | `src/js/07-campus2.js` |
 | 명지대 인문캠퍼스와 둘레 골목, 아파트 | `src/js/07-c-myongji.js` |
 | 코엑스, 스타필드 코엑스몰, 별마당도서관, 무역센터 블록 | `src/js/07-c-coex.js`, 2층 바닥은 `src/js/04-geography.js`의 `twAt` |
-| 역 이름에 들어간 대학교 13곳(건국·광운·서울교대·동국·성신·한성·숙명·총신·숭실·중앙·세종·동덕·시립) | `src/js/07-c-unis.js`, 자료 `src/js/03e-uni-map.js`, 공용 틀 `src/js/07-c-0kit.js`, 변환 `tools/uni/convert.py` |
+| 역 이름에 들어간 대학교 14곳(이화·건국·광운·서울교대·동국·성신·한성·숙명·총신·숭실·중앙·세종·동덕·시립) | `src/js/07-c-unis.js`, 자료 `src/js/03e-uni-map.js`, 공용 틀 `src/js/07-c-0kit.js`, 변환 `tools/uni/convert.py` |
 | 현대자동차·기아 양재 본사와 로비 전시차 | `src/js/07-c-hyundai.js`, 전시차 `07-g-parking.js`의 `hqStep` |
 | 국립4·19민주묘지 | `src/js/07-c-419.js` |
 | 일감호와 와우도, 홍예교 | `src/js/07-c-0lake.js` |
@@ -222,7 +224,7 @@ node build.mjs
 - 국립4·19민주묘지의 경계, 연못, 길: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 현대자동차그룹 본사의 자리, 윤곽, 높이: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 코엑스 블록의 건물 윤곽과 층수: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
-- 대학교 13곳의 건물 윤곽, 길, 운동장, 일감호: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
+- 대학교 14곳의 건물 윤곽, 길, 운동장, 일감호: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 당산철교 선형과 당산역 승강장 배치: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 63빌딩 평면과 높이: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0
 - 한국외대 건물 윤곽과 층수, 길, 운동장, 이문동 골목: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0

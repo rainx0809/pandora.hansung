@@ -72,12 +72,41 @@ sh(-613,-600,121,135,14,{c:0xcbbfa6,st:'p',c2:0xb5a98f});
   for(let x=-748;x<-588;x+=1.5)for(let z=182;z<230;z+=1.5){const k=gi(x,z);if(!GK[k]&&!occ[k])occ[k]=3}}
  // 세브란스병원: 20층 본관, 암병원, 제중관과 어린이병원
  mark('신촌 세브란스병원',126.9456,37.5607,72,40,()=>{const G=0xe6e8e6,W=0xc9ccc8,Q=XF;SP.sev={p:xw(0,16)};B.walk.flat(0,.14,14,71,12,0xc4bfb2,[[0,0],[18,0],[18,3],[0,3]]);
-  later(Q.x,Q.z,0,Q.y,()=>{// 본관: 살짝 휜 병동과 유리 로비
-   const n=9;for(let i=0;i<n;i++){const a=(i/(n-1)-.5),x=-13+a*38,z=-6+a*a*14,ry=-a*.62;B.conc.box(x,9,z,4.9,58,15,W,ry,12);for(let f=0;f<18;f++)B.flat.box(x,11.6+f*3.1,z,5,.42,15.4,G,ry);B.flat.box(x,67,z,5,1.5,15.6,G,ry)}addCol(-13,-3.5,40,18,68);B.flat.box(-13,68,-5,20,5,8,W);B.flat.geo(CYL,-13,73.3,-5,0x5f666a,6,.4,6);for(const[a,b]of[[4,1],[1,4]])B.neon.box(-13,73.6,-5,a,.06,b,0xffffff);
-   B.glassB.box(-12,0,3,44,9,18,0xb0c6cc,0,12);B.flat.box(-12,9,3,45,.9,19,G);for(let i=0;i<=14;i++)B.flat.box(-34+i*3.14,0,12.2,.3,9,.4,G);addCol(-12,3,44.5,18.5,10);B.flat.box(-12,4.6,15,16,.4,6,0x8d9296);for(const s of[-1,1])B.flat.box(-12+s*7,.1,17.4,.5,4.6,.5,W);
-   // 암병원: 유리 상자와 붉은 띠
-   B.glassB.box(23,0,-4,24,47,20,0xa4bcc8,0,12);for(let f=1;f<=11;f++)B.flat.box(23,f*4.2,-4,24.5,.4,20.5,G);B.flat.box(12.4,0,-4,3,50,21,0x9a4a44);B.flat.box(23,47,-4,25,1.4,21,G);addCol(22.5,-4,25,20.5,48);
+  later(Q.x,Q.z,0,Q.y,()=>{const WH=0xc3c8c8,LG=0xaab1b2,
+    // 벽 한 장: p에서 q로, 바깥은 진행 방향의 오른쪽. v0와 v1은 아래 높이, t0와 t1은 위 높이
+    wl=(m,p,q,v0,t0,c,o=0,v1=v0,t1=t0,su=7,sv=7)=>{const dx=q[0]-p[0],dz=q[1]-p[1],l=hypot(dx,dz),n=[-dz/l,0,dx/l],a=[p[0]+n[0]*o,p[1]+n[2]*o],b=[q[0]+n[0]*o,q[1]+n[2]*o];B[m].poly([[a[0],v0,a[1]],[b[0],v1,b[1]],[b[0],t1,b[1]],[a[0],t0,a[1]]],n,col(c),[[0,v0/sv],[l/su,v1/sv],[l/su,t1/sv],[0,t0/sv]])},
+    mx=(p,q,t)=>[lerp(p[0],q[0],t),lerp(p[1],q[1],t)];
+   // ── 연세암병원 ── 왼쪽은 반듯한 유리면, 오른쪽은 둥글게 휘어 돌아가는 유리면. 밝은 돌 테두리가 왼쪽과 위를 감싼다 (사용자가 준 사진)
+   const A=[-34,-5],Bq=[-21,8],C=[5,-4],N=9,CV=[];for(let i=0;i<=N;i++){const t=i/N,u=1-t,M=[-4,13];CV.push([u*u*Bq[0]+2*u*t*M[0]+t*t*C[0],u*u*Bq[1]+2*u*t*M[1]+t*t*C[1]])}
+   const top=t=>67-9*t*t,F0=23,F1=54,nf=10,fh=(F1-F0)/nf,bk=[C,[3,-15],[-31,-15],A];
+   // 뒤쪽 면
+   for(let i=0;i<3;i++)wl('conc',bk[i],bk[i+1],16,[58,60,66][i],WH,0,16,[60,66,66][i]);
+   // 반듯한 면의 돌 테두리와 유리
+   const p1=mx(A,Bq,.24);wl('flat',A,p1,16,66,WH);wl('flat',p1,Bq,F1,66,WH,0,F1,67);wl('glassB',p1,Bq,F0,F1,0x86a9bb,-.5);wl('flat',p1,Bq,20.4,F0,LG,-.7);
+   CV.slice(1).forEach((q,i)=>{const p=CV[i],a=i/N,b=(i+1)/N;wl('flat',p,q,F1,top(a),WH,0,F1,top(b));wl('glassB',p,q,F0,F1,0x86a9bb,-.5);wl('flat',p,q,20.4,F0,0x7e878a,-1.4)});
+   // 층마다 흰 띠와 세로 살, 군데군데 밝은 유리
+   const faces=[[p1,Bq],...CV.slice(1).map((q,i)=>[CV[i],q])];faces.forEach(([p,q],k)=>{for(let f=0;f<=nf;f++){const y=F0+f*fh;wl('flat',p,q,y-.35,min(F1,y+.5),f%nf?0x9fb0b7:WH,-.1);if(f<nf)for(let v=0;v<(k?1:3);v++){const a=k?0:v/3,b=k?1:(v+1)/3,h=hs2(k*3+v,f);if(h>.72)wl('flat',mx(p,q,a+.04),mx(p,q,b-.04),y+.6,y+fh-.5,h>.9?0x7f9fae:0x5f8294,-.3)}}
+     for(let v=0;v<(k?2:5);v++){const c=mx(p,q,v/(k?2:5));B.flat.box(c[0],F0,c[1],.16,F1-F0,.16,0x9fb0b6)}});
+   // 지붕과 돌 이음매
+   B.flat.poly([A,...[...CV].map(c=>c),[3,-15],[-31,-15]].map(c=>[c[0],57.5,c[1]]),[0,1,0],col(0x8f9695));for(const y of[20,26,32,38,44,50,56,62])wl('flat',A,p1,y,y+.09,0x9aa2a3,.03);for(let f=0;f<2;f++)wl('flat',p1,Bq,58+f*4,58.09+f*4,0x9aa2a3,.03);
+   B.flat.box(-20,57.5,-8,14,5,8,0xb4babb);
+   // 낮은 층 왼쪽: 모난 유리 상자 둘
+   const D=[[-36,-3],[-22,12],[-7,12.4]];for(let i=0;i<2;i++){wl('flat',D[i],D[i+1],0,17,WH);wl('glassB',mx(D[i],D[i+1],.08),mx(D[i],D[i+1],.94),8.6,15.4,0x9fc0cc,.06);wl('glassB',mx(D[i],D[i+1],.08),mx(D[i],D[i+1],.94),.4,6.6,0x7f9aa6,.06);for(let v=0;v<=8;v++){const c=mx(D[i],D[i+1],.08+v*.1075);B.flat.box(c[0],.4,c[1],.2,15,.2,0xc9d0d1)}}
+   wl('conc',[-36,-16],D[0],0,17,WH);wl('conc',[-7,-16],[-36,-16],0,17,WH);B.flat.poly([D[0],D[1],D[2],[-7,-16],[-36,-16]].map(c=>[c[0],17,c[1]]),[0,1,0],col(0x8c938f));
+   // 낮은 층 오른쪽: 살을 촘촘히 세운 옅은 돌 면과 비스듬히 잘린 유리 상자
+   wl('flat',[-7,12.4],[19,12.4],0,16,0xaeb0a6);for(let i=0;i<(touch?16:34);i++)B.flat.box(-6.6+i*(touch?1.6:.76),5.4,12.5,.16,10.4,.3,0xc6c8bd);for(const y of[5.4,8.9,12.4,15.7])B.flat.box(6,y,12.6,26,.3,.4,0xd4d6cd);wl('glassB',[-7,12.4],[19,12.4],8,15.4,0x9db4b8,.02);
+   B.flat.poly([[19,0,12.4],[22,0,13.2],[25,17,13.2],[19,17,12.4]],[0,0,1],col(0x70777a));B.glassB.poly([[22,0,13.2],[37,0,11],[37,17,11],[25,17,13.2]],[.14,0,.99],col(0x8fb6c4),[[0,0],[2.1,0],[2.1,2.4],[.4,2.4]]);for(let y=2.8;y<17;y+=2.8)B.flat.poly([[22+y*.176,y,13.3],[37,y,11.1],[37,y+.35,11.1],[22+y*.176,y+.35,13.3]],[.14,0,.99],col(0xd3dadb));
+   wl('glassB',[37,11],[37,-16],0,17,0x8fb6c4);wl('conc',[37,-16],[-7,-16],0,16.5,WH);B.flat.poly([[-7,16.6,12.4],[19,16.6,12.4],[25,16.6,13.2],[37,16.6,11],[37,16.6,-16],[-7,16.6,-16]],[0,1,0],col(0x8c938f));
+   // 옥상 정원
+   for(let i=0;i<(touch?12:30);i++){const x=-34+i*(touch?5.6:2.3)+hs2(i,2),z=(x<-22?lerp(-1,10,(x+34)/12):10.8)-1.6-hs2(i,5)*2;B.flat.geo(SPH,x,17.5,z,[0x35552b,0x47693a,0x567a42][i%3],1.3+hs2(i,7),.8+hs2(i,8)*.9,1.2)}for(const[p,q]of[[D[0],D[1]],[D[1],D[2]],[[-7,12.4],[19,12.4]],[[25,13.2],[37,11]]])wl('flat',p,q,17.6,17.75,0xc9d0d1,-.3);
+   addCol(.5,-2,73,28,17);addCol(-15,-5,36,19,66);
+   // ── 세브란스 본관 ── 뒤쪽에 선 스무 층 병동
+   B.conc.box(21,16,-10.5,30,48,11,W,0,12);for(let f=0;f<15;f++)B.flat.box(21,18.6+f*3.1,-10.5,30.3,.42,11.4,G);B.flat.box(21,64,-10.5,30.6,1.4,11.6,G);B.flat.box(21,65,-11,16,4,7,W);addCol(21,-10.5,30,11,66);
+   for(const s of[-1,1])B.flat.box(-12+s*7,.1,17.4,.5,4.6,.5,W);B.flat.box(-12,4.6,15,16,.4,6,0x8d9296);
    // 응급실 입구
    B.neon.box(6,4.2,12.6,9,1.3,.1,0xe02a2a);B.lit.wall(6,.2,12.25,8,3.6,0,0xffffff,lUV(1));for(const s of[0,1])sub(3+s*7,18.6,PI/2,()=>{B.paint.box(0,.4,0,2,2,5,0xf2f2ee);B.flat.box(0,1.3,-.2,2.04,.3,4.4,0xc9302a);B.flat.box(0,1.5,2.52,1.7,.7,.04,0x20282e);B.neon.box(0,2.4,1.6,1.4,.2,.3,0xff3a3a);for(const a of[-1,1])for(const b of[-1,1])dt(a*.9,0,b*1.6,.25,.7,.7,0x15171a);addCol(0,0,2,5,2.5)});B.glow.flat(-10,.25,16,60,12,0xeaf6ff)});
-  const h=0;BIG.push([Q.x-13,Q.y+64,Q.z+3.2,h,'세브란스병원','#bfe6ff',24]);BIG.push([Q.x+23,Q.y+44,Q.z+6.5,h,'연세암병원','#ffffff',14]);nameP('응급실',4.35,12.9,'#c9302a');for(let i=0;i<6;i++)tree(...xw(-32+i*9,17.6),.9,i%2);CROWD.push({x:Q.x-12,z:Q.z+15,s:0,c:1,a:16,b:2,n:8})},0);
+  BIG.push([Q.x+21,Q.y+61,Q.z-4.6,0,'세브란스병원','#bfe6ff',20]);
+  later(Q.x,Q.z,0,0,()=>{const r=-PI/4,n=[-.7071,.7071],tx=(g,t,x,y,s,c,w)=>{g.fillStyle=c;g.font=`800 ${s}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y,w)};label(12.4,2.9,Q.x-25.6+n[0]*.16,Q.y+61.6,Q.z+3.4+n[1]*.16,r,(g,w,h)=>{g.fillStyle='#c3c8c8';g.fillRect(0,0,w,h);g.strokeStyle='#33474f';g.lineWidth=h*.07;g.beginPath();g.arc(w*.12,h/2,h*.34,0,7);g.stroke();g.beginPath();g.arc(w*.12,h/2,h*.2,0,7);g.stroke();tx(g,'연세암병원',w*.61,h*.53,h*.72,'#33474f',w*.72)},1);
+   label(10.5,1.7,Q.x-13.6,Q.y+60.5,Q.z+10.35,-.03,(g,w,h)=>{g.fillStyle='#c3c8c8';g.fillRect(0,0,w,h);tx(g,'YONSEI CANCER CENTER',w/2,h*.54,h*.7,'#46585f',w*.97)},1)});
+  LMK.push(['연세암병원',Q.x-26,Q.z+14]);nameP('응급실',4.35,12.9,'#c9302a');for(let i=0;i<6;i++)tree(...xw(-32+i*9,17.6),.9,i%2);CROWD.push({x:Q.x-12,z:Q.z+15,s:0,c:1,a:16,b:2,n:8})},0);
 }
