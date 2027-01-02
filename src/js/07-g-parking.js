@@ -13,3 +13,14 @@ const takeCar=c=>{if(!c.kept)return;S.pk=(S.pk||[]).filter(k=>k!==c.kept);c.kept
 function hqStep(){if(!HQC.length)return;const d=hypot(HQC[0].x-P.x,HQC[0].z-P.z);if(d>190){for(const q of HQC){if(q.c&&q.c!==P.car&&cars.includes(q.c)&&near(q.c)>150)rmCar(q.c);q.c=null}return}
  if(d>120)return;const R=[/^(현대|제네시스)/,/^기아/],L=hqStep.L||(hqStep.L=R.map(r=>Object.keys(SPEC).filter(k=>r.test(SPEC[k].n)&&SPEC[k].L<5.1&&!SPEC[k].bike)));HQC.forEach((q,i)=>{if(q.c||touch&&i%2)return;const l=L[q.k],c=mkCar(l[(i*(q.k?1:1)+(q.k?0:0))%l.length],q.x,q.z,q.h);c.y=hgt(q.x,q.z);c.role='left';q.c=c})}
 const nearLot=()=>PKL.slice().sort((a,b)=>hypot(a.x-P.x,a.z-P.z)-hypot(b.x-P.x,b.z-P.z))[0];
+
+// 쿠팡 물류센터의 배송차: 자리는 CPC (07-c-coupang.js). 가까이 가면 몇 대씩 세운다
+let cpBox=null;
+function cpTruck(c){if(!cpBox){const tx=(w,h,f)=>new T.MeshLambertMaterial({map:tex(cv(w,h,g=>{g.fillStyle='#f4f5f5';g.fillRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';f(g,w,h)}))}),nm=(g,x,y,s)=>{g.font=`900 ${s}px ${FONT}`;g.textAlign='left';const a=g.measureText('쿠').width;g.fillStyle='#6b2a1c';g.fillText('쿠',x-a,y);g.fillStyle='#d8342a';g.fillText('팡',x,y);g.textAlign='center'},
+   side=tx(512,256,(g,w,h)=>{g.fillStyle='#2f9fd8';g.fillRect(0,h*.84,w,h*.16);nm(g,w*.5,h*.36,h*.42);g.fillStyle='#2b3a46';g.font=`800 ${h*.17}px ${FONT}`;g.fillText('로켓배송',w*.5,h*.69)}),back=tx(256,256,(g,w,h)=>{nm(g,w*.5,h*.34,h*.3);g.strokeStyle='#9aa2a6';g.lineWidth=5;g.strokeRect(8,8,w-16,h-16);g.beginPath();g.moveTo(w/2,8);g.lineTo(w/2,h-8);g.stroke()}),pl=new T.MeshLambertMaterial({color:0xf4f5f5});
+   cpBox=new T.Mesh(new T.BoxGeometry(1,1,1),[side,side,pl,pl,pl,back])}
+ const m=cpBox.clone(),s=c.s;m.scale.set(s.w+.06,1.95,s.L*.66);m.position.set(0,1.7,-s.L*.16);c.bd.add(m);return c}
+function cpStep(){if(!CPC.length)return;const d=hypot(CPC[0].x-P.x,CPC[0].z-P.z);if(d>230){for(const q of CPC)if(q.c){if(q.c!==P.car&&!q.c.kept&&cars.includes(q.c)&&near(q.c)>150)rmCar(q.c);q.c=null}return}
+ let on=0;for(const q of CPC){if(q.c&&!cars.includes(q.c))q.c=null;if(q.c)on++}const R=touch?55:95,M=touch?10:26;
+ const L=CPC.map(q=>[hypot(q.x-P.x,q.z-P.z,(q.y-P.gy)*2.5),q]).sort((a,b)=>a[0]-b[0]);for(const[e,q]of L.slice().reverse())if(q.c&&q.c!==P.car&&!q.c.mine&&e>R*1.25){rmCar(q.c);q.c=null;on--}
+ let n=0;for(const[e,q]of L){if(e>R||on>=M||n>2)break;if(q.c||q.u&&q.u>clockT||cars.some(c=>hypot(c.x-q.x,c.z-q.z)<3&&abs(c.y-q.y)<2))continue;const c=q[4]=='c'?mkCar(pick(PKC),q.x,q.z,q.h):mkCar('truck',q.x,q.z,q.h,q[4]=='k'?0xf4f4f2:pick([0x3c6fb4,0xf2f1ee,0x4a7f5a]));if(q[4]=='k'){cpTruck(c);c.cp=1}c.y=q.y;c.role='left';q.c=c;on++;n++}}
