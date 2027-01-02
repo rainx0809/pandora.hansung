@@ -7,9 +7,9 @@
 서울을 통째로 줄여 담은 3D 오픈월드 범죄 액션 게임<br>
 설치 없이 브라우저에서 바로, PC와 휴대폰 모두
 
-[![지금 플레이](https://img.shields.io/badge/지금_플레이-e0442e?style=for-the-badge&logoColor=white)](https://rainx0809.github.io/pandora.hansung/)
+[![지금 플레이](https://img.shields.io/badge/지금_플레이-e0442e?style=for-the-badge&logoColor=white)](https://rainxdev.github.io/pandora.hansung/)
 
-<a href="https://rainx0809.github.io/pandora.hansung/"><img src="docs/title.jpg" alt="판도라: 한성시 첫 화면" width="820"></a>
+<a href="https://rainxdev.github.io/pandora.hansung/"><img src="docs/title.jpg" alt="판도라: 한성시 첫 화면" width="820"></a>
 
 </div>
 
