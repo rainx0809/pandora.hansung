@@ -1,5 +1,5 @@
 /* ───────── 조작 ───────── */
-function key(k){if(cine){if(k=='Space'||k=='KeyE'||k=='Escape'||k=='Enter')if(!cine.live)skip();return}if(mg){if(k=='Space')mgPress();return}if(cutQ){if(k=='Space'||k=='KeyE')advCut();return}if(!started||paused&&k!='Escape'&&k!='KeyM')return;
+function key(k){if(cine){if(k=='Space'||k=='KeyE'||k=='Escape'||k=='Enter')if(!cine.live)skip();return}if(mg){if(k=='Space')mgPress();return}if(cutQ){if(k=='Space'||k=='KeyE')advCut();return}if(!started||paused&&k!='Escape'&&k!='KeyM')return;if(evq&&(k=='KeyY'||k=='KeyN')){evAns(k=='KeyY');return}
   if(shotM&&!paused){if(k=='KeyF')flip();else if(k=='Enter')snapQ=1;else if(k=='KeyP'||k=='Escape'){endShot();if(k=='KeyP')openFon('home');else lock()}return}if(k=='KeyP')return fon?closeFon():openFon();
   if(k=='Escape'||k=='KeyM')return pause(!paused);if(P.down>0||P.fly)return;
   if(k=='KeyE'){if(use)use.fn();else if(P.car)leave();else{const c=nearCar();if(c)enter(c)}}
@@ -21,3 +21,5 @@ if(touch){document.body.classList.add('touch');
   document.querySelectorAll('#touch [data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();if(k=='ShiftLeft'){joy.run=!joy.run;b.classList.toggle('m',joy.run);return}K[k]=true;key(k)});for(const q of['pointerup','pointercancel','pointerleave'])b.addEventListener(q,()=>{if(k!='ShiftLeft')K[k]=false})})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)save();if(document.hidden&&started&&!paused&&!cutQ&&!mg&&!cine)pause(true)});
 
+
+for(const[i,y]of[['evy',1],['evx',0]])$(i).addEventListener(touch?'pointerdown':'click',e=>{e.preventDefault();e.stopPropagation();evAns(y)});

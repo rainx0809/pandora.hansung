@@ -41,5 +41,13 @@ const EV={
 // 사고에 끼어 못 움직이면 풀어 준다. 가까이서 보일 때는 앞을 막은 차만 치운다
 function unjam(c,dt){if(!c.ai||c.hp<=0||abs(c.vf)>1.5||c.ai.done){c.jm=0;return}if((c.jm=(c.jm||0)+dt)<2)return;c.jm=0;for(const o of cars.filter(o=>o.role=='traffic'&&hypot(o.x-c.x,o.z-c.z)<9))placeTraffic(o,90,185);if(near(c)>45){const a=c.ai,s=clamp(a.s+a.d*9,2,a.e.L-2),[x,z,p]=off(a.e,s,a.d*laneO(a.e,a.l));a.s=s;Object.assign(c,{x,z,y:hgt(x,z),h:atan2(p.tx*a.d,p.tz*a.d),w:0,vx:p.tx*a.d*7,vz:p.tz*a.d*7})}}
 let evL='';function evGo(k){if(ev)return false;const e=EV[k]();if(!e)return false;e.k=k;ev=e;e.txt=e.n;e.tg=e.tg||[e.a.x,e.a.z];evL=k;news(e.say);sfx.bell();routeT=0;return true}
-function events(dt){evSweep();if(ev){if(mis||job||P.down>0||indoor())return evEnd(0);ev.t-=dt;if(ev.t<=0)return evEnd(0,'시간이 다 됐다');for(const c of ev.cars)unjam(c,dt);ev.f(ev);return}
+/* 제안: 사건은 먼저 물어보고 시작한다. 답을 기다리는 동안 상대 차는 천천히 움직이고, 12초 안에 답이 없으면 지나간 것으로 친다 */
+let evq=null;
+function evAsk(k){if(ev||evq)return false;const e=EV[k]();if(!e)return false;e.k=k;evq={e,k,t:12};for(const c of e.cars)if(c.ai){c.ai.w0=[c.ai.fast,c.ai.run,c.ai.push];c.ai.fast=5;c.ai.run=c.ai.push=0}if(k=='thief'){e.ped.st='walk';e.ped.role='walk'}
+  const o=$('evq');o.hidden=false;$('evn').textContent=e.n;$('evs').textContent=e.say;$('evp').textContent='보수 '+won(e.pay);for(const[i,q]of[['evy','Y'],['evx','N']])$(i).lastChild.textContent=touch?'':' '+q;sfx.bell();return true}
+function evAns(yes,quiet){const q=evq;if(!q)return;evq=null;$('evq').hidden=true;const e=q.e,far=e.a&&e.a.x!==undefined&&near(e.a)>220;
+  if(yes&&!far){for(const c of e.cars)if(c.ai&&c.ai.w0)[c.ai.fast,c.ai.run,c.ai.push]=c.ai.w0;if(q.k=='thief'){e.ped.role='thief';e.ped.cz=null;e.ped.st='flee';e.ped.t=60}ev=e;e.txt=e.n;e.tg=e.tg||[e.a.x,e.a.z];evL=q.k;routeT=0;sfx.tick();return}
+  evClean(e);for(const c of e.cars)if(c!==P.car&&cars.includes(c)){c.chase=0;if(near(c)>70)rmCar(c);else if(c.ai&&q.k!='fire'){c.ai.run=c.ai.push=0;c.ai.fast=0;c.role='traffic'}else{c.ai=null;c.drv=null;c.role='left'}}
+  evT=rr2(45,80);if(yes)news('그새 상황이 끝났다');else if(!quiet){sfx.tick();news('제안을 거절했다')}}
+function events(dt){evSweep();if(evq){if(!evFree())return evAns(0,1);evq.t-=dt;$('evt').style.transform=`scaleX(${max(0,evq.t/12).toFixed(3)})`;if(evq.t<=0)evAns(0,1);return}if(ev){if(mis||job||P.down>0||indoor())return evEnd(0);ev.t-=dt;if(ev.t<=0)return evEnd(0,'시간이 다 됐다');for(const c of ev.cars)unjam(c,dt);ev.f(ev);return}
   if(!evFree())return;evT-=dt;if(evT>0)return;evT=6;evPick()}
