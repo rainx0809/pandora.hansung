@@ -59,8 +59,4 @@
   // 머리 위 꼬마전구
   for(let t=48;t<tX-16;t+=12){const a=vY(t,-9.6),b=vY(t,9.6);if([a,b].some(p=>GK[gi(p[0],p[2])]==2||occ[gi(p[0],p[2])]==1))continue;for(const p of[a,b]){setP(p[0],p[1],p[2],0);B.flat.box(0,0,0,.14,6.2,.14,0x3a3f44);addCol(0,0,.2,.2,5);XF=null}const N=touch?8:16;for(let i=0;i<N;i++){const f=(i+.5)/N,y=6.1-1.1*(1-(2*f-1)**2);B.neon.geo(RK,lerp(a[0],b[0],f),lerp(a[1],b[1],f)+y,lerp(a[2],b[2],f),0xffe2a0,.13,.16,.13)}}
   for(const t of[50,80,105]){if(t>tX-8)continue;const p=at(y0,t),w=V2(t,t%20?-7.5:7.5);CROWD.push({x:w[0],z:w[1],s:p.tx,c:p.tz,a:2,b:10,n:touch?4:9})}}
- // ── 쌍둥이 첨탑 교회 (굴다리 동쪽) ──
- {let b=null;for(let s=sX+24;s<sX+70&&!b;s+=2)for(const o of[OS+8,OS+9]){let ok=1;for(let i=-7;i<=7;i+=1.5)for(let j=-6.6;j<=6.6;j+=1.5){const p=P(s+i,o+j,0),c=gi(p[0],p[2]);if(GK[c]||occ[c]==1)ok=0}if(ok){b=[s,o];break}}
-  if(b){const p=at(e,b[0]),w=off(e,...b),g=hgt(w[0],w[1]);for(let i=-7;i<=7;i++)for(let j=-6.6;j<=6.6;j++){const q=P(b[0]+i,b[1]+j,0);occ[gi(q[0],q[2])]=1}setP(w[0],g,w[1],atan2(p.tx,p.tz));const C=0x6a5a50;
-   B.bk.box(0,-1,0,12,11,13,0xa58a7c,0,1.76);B.flat.prism([[-6.4,10],[6.4,10],[0,16]],13.4,0x33383c);for(const[z,h,a]of[[-4.6,27,3.6],[4.6,19,3]]){B.bk.box(4.2,-1,z,a,h+1,a,0x9c8274,0,1.76);for(const k of[.45,.75])B.flat.box(4.2,h*k,z,a+.1,2.6,.9,0x23282c);B.flat.geo(new T.ConeGeometry(a*.72,h*.55,8),4.2,h*1.275,z,0x2c3a38);B.flat.box(4.2,h*1.54,z,.14,2,.14,0xd9c98a);B.flat.box(4.2,h*1.54+1.2,z,.14,.14,1,0xd9c98a)}addCol(0,0,12,13,16);XF=null;mapB.push([w[0],w[1],12,13,atan2(p.tx,p.tz)]);LMK.push(['창천교회',w[0],w[1]])}}
- window.SN2={sX,tX,P,V2}}
+ window.SN2={sX,tX,P,V2,OS}}

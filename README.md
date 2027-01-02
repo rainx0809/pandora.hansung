@@ -103,7 +103,8 @@ node build.mjs
 | 서울고속버스터미널과 센트럴시티: 승차 홈, 박차장, 대합실, 세워 둔 고속버스 | `src/js/07-c-express.js`, `src/js/10c-coach.js` |
 | 남영동: 지상 1호선과 남영역, 연두색 철교, 남영삼거리, 민주화운동기념관(옛 대공분실, 5층 실내) | `src/js/07-c-0namyeong.js`, `src/js/07-c-namyeong.js`, `src/js/16d2-memorial.js` |
 | 가좌역: 지상 철길과 승강장, 4번 출구 광장 | `src/js/07-c-i-gajwa.js` (자리 `05a-gajwa.js`) |
-| 연세대 앞 굴다리, 모두의 거리(연세로), 쌍둥이 첨탑 교회 | `src/js/07-c-sinchon2.js` |
+| 연세대 앞 굴다리, 모두의 거리(연세로) | `src/js/07-c-sinchon2.js` |
+| 창천교회: 본당, 색유리 창, 첨탑 | `src/js/07-c-sinchon3.js` |
 | 신촌기차역: 철길 위 영화관 건물과 역사, 광장, 일방통행 로터리, 옛 역사 | `src/js/07-c-sinchon.js` |
 | 쿠팡 송파 물류센터 (회전 램프, 층별 트럭 통로, 배송 캠프) | `src/js/07-c-coupang.js` |
 | 거리 사건 더 (손님, 산모, 음주운전, 뺑소니, 돈가방, 강아지, 길거리 공연 등 17가지) | `src/js/19d-events.js` |
