@@ -18,7 +18,7 @@ function drawFilm(dt){light();if(DTL)DTL.step();if(headL&&grade.key&&night>.1){c
 /* 이어지는 장면들: shots = [{d:초, f:(진행 0~1, 초)=>…, in:시작할 때}] , live면 세상이 느리게 계속 움직인다 */
 function play(shots,cb,o={}){cine={q:shots,i:-1,t:1e9,cb,live:o.live||0,card:o.card};film(1);$('skip').textContent=touch?'화면을 누르면 건너뜁니다':'Space 건너뛰기';$('skip').hidden=!!o.live;if(o.card)card(...o.card)}
 function card(a,b,c){const e=$('card');e.hidden=true;[...e.children].forEach((n,i)=>n.textContent=[a,b,c][i]||'');void e.offsetWidth;e.hidden=false}
-function skip(){const c=cine;if(!c)return;cine=null;film(cutQ);$('card').hidden=$('skip').hidden=true;$('fade').style.opacity=0;grade.df=0;grade.key=null;if(c.cb)c.cb();lookT=9}
+function skip(){const c=cine;if(!c)return;cine=null;film(cutQ);$('card').hidden=$('skip').hidden=$('chap').hidden=true;$('fade').style.opacity=0;grade.df=0;grade.key=null;if(c.cb)c.cb();lookT=9}
 function cineStep(dt){const c=cine;c.t+=dt;if(c.i<0||c.t>=c.q[c.i].d){c.i++;c.t=0;if(c.i>=c.q.length)return skip();if(c.q[c.i].in)c.q[c.i].in();chT=0}const s=c.q[c.i];if(c.live){sim(dt*c.live);rainStep(dt*c.live);ui(dt);if(cine!==c)return}else{ambient(dt);if(!P.car)pose(P.b,0,dt)}s.f(min(1,c.t/s.d),c.t);$('fade').style.opacity=clamp(max(s.fi?1-c.t/s.fi:0,s.fo?1-(s.d-c.t)/s.fo:0),0,1);drawFilm(dt)}
 const eo=t=>1-(1-t)**2.2;
 // 주인공 위의 하늘이 뚫린 방향을 찾는다
@@ -27,12 +27,10 @@ function crane(r0,h0,r1,h1,d,o={}){let a,k;return{d,in(){[a,k]=openSky(max(r0,r1
 // 임무를 여는 장면
 function intro(m,k,cb){if(!opt.cin||introS.has(k))return cb();introS.add(k);const rn=nearRoad(P.x,P.z).e.nm||'한성시',hh=String(floor(tod)).padStart(2,'0'),mm2=String(floor(tod%1*6)*10).padStart(2,'0');boom();
   const Q=[];if(!k){const[a,b]=LL(126.9935,37.5125);Q.push({d:4.2,fi:1.6,f(t){camTo([a-70+t*60,34+t*10,b],[TWX+30,96,TWZ],38)},in(){card('한성시','비밀은 비를 타고','강도현, 배달 경력 3년. 남은 빚 2억 원')}})}
-  Q.push(crane(62,54,20,10,3.4,{in2:1,fi:k?.7:0}));const c0=Q[Q.length-1],i0=c0.in;c0.in=()=>{i0();card(m.act,m.n,`${rn} · ${hh}:${mm2}`)};
+  Q.push(...chapIn(m,k));const c0=openCam(k),i0=c0.in;c0.fi=.6;Q.push(c0,heroShot());c0.in=()=>{i0();smp('who',.3);card(m.act,m.n,`${rn} · ${hh}:${mm2}`)};
   play(Q,cb)}
 // 임무를 닫는 장면: 느려진 세상을 한 바퀴 돌며 마무리
 function outro(){if(!opt.cin||P.down||P.fly||indoor())return;let a0;const c=P.car,R=c?c.rot?16:7.5:4.2;play([{d:2.7,in(){a0=(c?c.h:P.h)+.5;let b=-1;for(const q of[.5,-.5,1.3,-1.3,2.4,-2.4,PI]){const a=(c?c.h:P.h)+q,v=sight([P.x,P.gy+1.4,P.z],[P.x+sin(a)*R,P.gy+1.2,P.z+cos(a)*R],c);if(v>b+.05){b=v;a0=a}}},f(t){const a=a0+t*.35,l=[P.x,P.gy+(c?1:1.35),P.z];let p=[P.x+sin(a)*R,P.gy+(c?.9:1.1),P.z+cos(a)*R];const v=sight(l,p,c,false);if(v<1)p=p.map((q,i)=>lerp(l[i],q,max(.2,v-.1)));camTo(p,l,lerp(46,36,eo(t)),.03);grade.df=.6}}],null,{live:.3})}
-// 결말
-function finale(cb){if(!opt.cin)return cb();boom();play([crane(9,1.5,26,12,4,{f0:36,f1:44,spin:.6}),{...crane(30,26,90,92,4.5,{f0:44,f1:52,spin:.4}),fo:1.2}],()=>{$('fade').style.opacity=0;cb()})}
 
 /* 컷신: 배우를 세우고, 대사마다 카메라를 바꾼다 */
 const FAR_W=['뉴스 앵커','라디오','경찰 무전'];

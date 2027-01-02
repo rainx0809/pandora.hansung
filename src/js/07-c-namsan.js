@@ -14,9 +14,32 @@
  // 탑신: 위로 갈수록 살짝 가늘어지는 흰 콘크리트 원통. 세로 골과 가로 이음매, 계단실 창
  const sr0=y=>lerp(5.2,4.15,clamp((y-12)/78,0,1));R(12,78,5.2,4.15,W);pole(12,(c,s,a)=>{for(let k=0;k<6;k++){const y=13+k*12.6,r=sr0(y+6)+.06;B.flat.box(c*r,y,s*r,.22,12.6,.5,G1,a)}});for(let y=18;y<90;y+=6)ring(y,sr0(y)+.02,.06,0xb4b1a9,'flat');for(const a of[.26,1.83,3.4,4.97])for(let y=16;y<86;y+=6)B.flat.box(cos(a)*sr0(y),y,sin(a)*sr0(y),.3,2.6,.55,0x39454d,-a);
  // 전망대: 깔때기꼴 밑면, 세 겹 유리층, 흰 띠
+ // 전망층(가운데 유리층): 밖에서도 속이 비치고, 승강기로 올라와 걸어 다닐 수 있다
+ const nDeck=()=>{const F=102.34,H=3.46,a2=i=>i*PI/12,C=(h,r0,r1,y,c,m='flat')=>B[m].geo(new T.CylinderGeometry(r1,r0,h,N,1,true),0,y+h/2,0,c);NTW={x:TWX,z:TWZ,s:sin(RY),c:cos(RY),y:Y+F+.02,lab:[]};const LB=NTW.lab;
+  // 바깥 유리와 창살
+  C(.5,13.2,13.15,102.3,W2);C(.35,12.95,12.9,105.45,W2);B.glass.geo(new T.CylinderGeometry(12.9,13.15,2.7,N,1,true),0,104.1,0,0xb9d8e4);pole(48,(c,s,r)=>B.flat.box(c*13,102.3,s*13,.16,3.5,.12,0xdfe3e4,r));
+  // 마루: 부챗살 나무판, 창가를 도는 짙은 돌띠
+  const arc=(r0,r1,y,c0,c1,n,up)=>{for(let i=0;i<n;i++){const a=i/n*2*PI,b=(i+1)/n*2*PI,p=(r,t)=>[cos(t)*r,y,sin(t)*r],q=[p(r0,a),p(r1,a),p(r1,b),p(r0,b)];B.flat.poly(up?q:[q[3],q[2],q[1],q[0]],[0,up?1:-1,0],col(i&1?c0:c1))}};
+  arc(4.5,7.2,F,0xa77f54,0x9c754b,48,1);arc(7.2,10.6,F,0x9c754b,0xb08a5e,72,1);arc(10.6,12.95,F,0x4b5057,0x555a61,48,1);B.neon.geo(new T.TorusGeometry(10.6,.035,4,N).rotateX(PI/2),0,F+.015,0,0xffd79a);
+  // 천장: 흰 판과 겹겹의 둥근 조명
+  arc(4.5,12.95,F+H-.02,0xe6e3dc,0xdedad2,48,0);for(const[r,c]of[[6.2,0xffe9c8],[8.8,0xfff3dc],[11.4,0x8fdcff]])B.neon.geo(new T.TorusGeometry(r,.07,4,N).rotateX(PI/2),0,F+H-.08,0,c);
+  // 창턱과 손잡이
+  const J=(r0,h,r1,y,c)=>B.flat.geo(new T.CylinderGeometry(r1,r0,h,N,1,true).scale(-1,1,1),0,y+h/2,0,c);
+  pole(48,(c,s,r)=>{B.flat.box(c*12.75,F,s*12.75,.35,.62,1.72,0xe9e6df,r);B.flat.box(c*12.66,F+.62,s*12.66,.55,.07,1.74,0xa77f54,r)});for(const[r,y]of[[12.15,1.02]]){B.flat.geo(new T.TorusGeometry(r,.035,6,N).rotateX(PI/2),0,F+y,0,0xc9ced1);pole(24,(c,s)=>B.flat.box(c*r,F,s*r,.05,y,.05,0xc9ced1))}
+  // 가운데 승강기 심: 네 방향에 문, 사이에 서울 사진 벽
+  B.flat.geo(new T.CylinderGeometry(4.6,4.6,H,N,1,true),0,F+H/2,0,0xf0ede6);for(const y of[.06,H-.2])B.flat.geo(new T.CylinderGeometry(4.66,4.66,.14,N,1,true),0,F+y+.07,0,0x8a6a45);
+  for(let k=0;k<4;k++){const a=k*PI/2,bx=(u,y,o,w,h,d,c,m='flat')=>B[m].box(sin(a)*(4.5+o)+cos(a)*u,F+y,cos(a)*(4.5+o)-sin(a)*u,w,h,d,c,a);bx(0,0,.05,2.7,2.75,.3,0x77797c);for(const q of[-.56,.56])bx(q,.05,.2,1.08,2.45,.08,0xc3c8cb);bx(0,.05,.25,.03,2.45,.02,0x2b2f33);bx(0,2.52,.22,.8,.17,.03,0xffb02e,'neon');bx(1.62,1.05,.1,.16,.34,.1,0x2b2f33)}
+  const pn=new T.Vector3();pole(8,(c,s,r,i)=>{if(i%2==0)return;const ry=atan2(c,s);if(HQ||i<4){const[x,z]=xw(c*4.72,s*4.72);LB.push(()=>label(2.9,1.7,x,Y+F+1.9,z,RY+ry,(g,w,h)=>{const G=g.createLinearGradient(0,0,0,h);[['#17204a','#d66a4a'],['#5a8fc8','#f2e3c0'],['#0c1230','#3a3f78'],['#a7c4de','#f7efe0']][i>>1].forEach((q,k)=>G.addColorStop(k,q));g.fillStyle=G;g.fillRect(0,0,w,h);for(let l=0;l<3;l++){g.fillStyle=['#0006','#0008','#000b'][l];for(let x=0;x<w;x+=w/34){const q=h*(.12+l*.05+hs2(x+i*9,l)*.24);g.fillRect(x,h-q,w/34-1,q)}}g.fillStyle='#fff';g.beginPath();g.moveTo(w*.5,h*.16);g.lineTo(w*.512,h*.42);g.lineTo(w*.535,h*.48);g.lineTo(w*.512,h*.54);g.lineTo(w*.516,h*.8);g.lineTo(w*.484,h*.8);g.lineTo(w*.488,h*.54);g.lineTo(w*.465,h*.48);g.lineTo(w*.488,h*.42);g.fill()},1))}});
+  // 창마다 그 방향에 있는 도시와 거리 (실제 위도와 경도로 셈한다)
+  const D0=PI/180,la=37.5512*D0,lo=126.9882*D0;for(const[n,a,o]of[['도쿄',35.68,139.69],['베이징',39.90,116.40],['뉴욕',40.71,-74.01],['파리',48.86,2.35],['시드니',-33.87,151.21],['방콕',13.76,100.50],['부산',35.18,129.08],['제주',33.50,126.53],['로스앤젤레스',34.05,-118.24],['모스크바',55.76,37.62],['뉴델리',28.61,77.21],['호놀룰루',21.31,-157.86],['백두산',42.0,128.06],['타이베이',25.03,121.57]].slice(0,touch?8:14)){const b=a*D0,d=o*D0-lo,c=Math.acos(sin(la)*sin(b)+cos(la)*cos(b)*cos(d)),h=atan2(sin(d)*cos(b),cos(la)*sin(b)-sin(la)*cos(b)*cos(d)),x=sin(h),z=-cos(h),km=Math.round(c*6371).toLocaleString();LB.push(()=>label(1.7,.5,TWX+x*12.5,Y+F+1.42,TWZ+z*12.5,atan2(-x,-z),fillT('#14202c','#ffffff',`${n} ${km}km`),1))}
+  // 망원경, 의자, 기념품 가게
+  pole(12,(c,s,r,i)=>{if(i%3){const x=c*11.55,z=s*11.55;B.flat.box(x,F,z,.3,.08,.3,0x3a4046,r);B.flat.box(x,F,z,.09,1.12,.09,0x3a4046,r);B.paint.box(x,F+1.12,z,.62,.28,.34,0x1f5f8a,r);B.paint.box(c*11.2,F+1.17,s*11.2,.12,.14,.3,0xd9dcdd,r)}else{const q=r+.26,x=cos(q)*9.3,z=-sin(q)*9.3;B.flat.box(x,F,z,.5,.42,2.2,0x55595d,q);B.flat.box(x,F+.42,z,.62,.08,2.4,0xc08a55,q)}});
+  {const r=2.36,c=cos(r),s=-sin(r);B.flat.box(c*7.3,F,s*7.3,.8,1,3.6,0xf0ede6,r);B.flat.box(c*7.3,F+1,s*7.3,.95,.06,3.8,0x8a6a45,r);for(let i=0;i<(touch?8:22);i++){const u=-1.6+(i%11)*.32,v=i<11?-.2:.2;B.flat.box(c*(7.3+v)+sin(r)*u,F+1.06,s*(7.3+v)+cos(r)*u,.14,.16+hs2(i,4)*.22,.16,[0xd0453a,0xe8b03a,0x3f8fc0,0xd0688a,0x4fa35a][i%5],r)}}
+  // 창을 따라 도는 벽
+  {const X=XF;colUp=1;for(let i=0;i<16;i++){const a=i/16*2*PI,c=cos(a),s=sin(a);setP(...(q=>[q[0],Y+F,q[1]])(xw(c*12.75,s*12.75)),RY-a);addCol(0,0,.9,5.2,3.3);XF=X}for(let i=0;i<16;i++){const a=i/16*2*PI;setP(...(q=>[q[0],Y+F+4.7,q[1]])(xw(cos(a)*8.8,sin(a)*8.8)),RY-a);addCol(0,0,8.6,5.2,9);XF=X}{const r=2.36;setP(...(q=>[q[0],Y+F,q[1]])(xw(cos(r)*7.3,-sin(r)*7.3)),RY+r);addCol(0,0,1,3.8,1.1);XF=X}colUp=0}};
  const glz=(y,h,a,b,n)=>{R(y,h,a,b,GL,'paint');const k=touch?n/2:n;pole(k,(c,s,r)=>{const m=(a+b)/2+.06;B.flat.box(c*m,y,s*m,.16,h,.16,0xdfe3e4,r)});pole(k/2,(c,s,r,i)=>{if(i*7%5<3)B.lit.wall(c*(max(a,b)+.05),y+.3,s*(max(a,b)+.05),1.5,h-.6,r+PI/2,0xffe9c4,lUV(i%3))});ring(y+h*.5,(a+b)/2+.05,.05,0xdfe3e4,'flat')};
  R(87,2.2,4.3,5,G1);R(89.2,6.4,5,11.2,0xcfccc4);pole(24,(c,s,a)=>{const t=new T.BoxGeometry(.28,9,.34);t.rotateX(.77);t.rotateY(a+PI/2);B.flat.geo(t,c*8.3,92.3,s*8.3,0xaaa79f)});
- R(95.6,1.9,11.2,13,W2);glz(97.5,3.5,13,13.2,48);R(101,1.3,13.9,13.9,W2);ring(100.95,13.8,.1,0x7fe8ff);glz(102.3,3.5,13.2,12.9,48);R(105.8,1.3,13.5,13.3,W2);ring(105.75,13.4,.1,0x7fe8ff);glz(107.1,3.2,12.2,11.8,44);R(110.3,1.5,12.5,11.4,W2);ring(110.25,12.4,.1,0xffc46a);
+ R(95.6,1.9,11.2,13,W2);glz(97.5,3.5,13,13.2,48);R(101,1.3,13.9,13.9,W2);ring(100.95,13.8,.1,0x7fe8ff);nDeck();R(105.8,1.3,13.5,13.3,W2);ring(105.75,13.4,.1,0x7fe8ff);glz(107.1,3.2,12.2,11.8,44);R(110.3,1.5,12.5,11.4,W2);ring(110.25,12.4,.1,0xffc46a);
  // 송신실: 점점 좁아지는 원통과 접시 안테나가 달린 둥근 발판
  const plat=(y,r)=>{R(y,.5,r,r,W2);pole(Q*14,(c,s,a)=>B.flat.box(c*(r-.15),y+.5,s*(r-.15),.08,1.1,.08,0x6b7075,a));ring(y+1.6,r-.15,.05,0x6b7075,'flat')};
  R(111.8,3.6,8.8,8.6,W);pole(18,(c,s,a)=>B.flat.box(c*8.75,112.7,s*8.75,.2,1.5,1.5,0x39454d,a));plat(115.4,10.2);R(115.9,4.4,6.6,6.4,W);plat(120.3,8);R(120.8,4,4.8,4.6,G1);plat(124.8,6.2);R(125.3,3.6,3.7,3.3,W);R(128.9,.5,4.4,4.4,W2);

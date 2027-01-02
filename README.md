@@ -34,7 +34,7 @@
 - **인별그램**: 게임 속 휴대폰으로 피드와 스토리, 릴스를 넘겨 보고, 직접 찍은 사진을 올려 팔로워를 모읍니다
 - **NEVER 검색**: 게임 속 명소와 역, 자동차, 인물을 검색하고 바로 길 안내를 받습니다. 나머지 검색 결과는 책임지지 않습니다
 - **일거리**: 택시 손님과 배달 콜, 주유소와 가게, 지하철과 버스
-- **걸어 들어가는 곳**: 별마당도서관과 몰, 63빌딩 전망대, 김포공항 관제탑, 현대자동차·기아 본사 로비
+- **걸어 들어가는 곳**: 별마당도서관과 몰, 63빌딩 전망대, 남산서울타워 전망대, 김포공항 관제탑, 현대자동차·기아 본사 로비
 
 ## 한성시 둘러보기
 
@@ -167,7 +167,8 @@ node build.mjs
 | 대학 과잠(옷 모형과 그림, 학교별 색) | `src/js/09a-jacket.js`, `09b-varsity.js` |
 | 큰 지도 | `src/js/16e-map.js` |
 | 메인 메뉴, 일시정지, 설정 항목, 조작법 | `src/js/20b-menu.js` |
-| 시작할 때 나오는 인트로 | `src/js/20c-intro.js` |
+| 접속 오프닝, 새 게임 인트로, 이어하기 예고편 | `src/js/20c-intro.js` |
+| 막 제목, 임무를 여는 카메라, 명소 발견, 수배 연출, 결말 영상 | `src/js/19e-grand.js` |
 | 주유소 짓기, 기름 넣기와 폭발 | `src/js/07-f-gas.js`, `src/js/14b-gas.js` |
 | 추가 승용차, 작업차, 버스 | `src/js/07b2-morecars.js` |
 | 사람 모델 (`people.js`) | 입히고 움직이기 `src/js/09-people.js`, 만들기 `tools/people` (Microsoft Rocketbox, MIT. `tools/people/LICENSE-Rocketbox.md`) |
@@ -185,6 +186,7 @@ node build.mjs
 | 로고와 아이콘 (`logo.svg`, `word.svg`, `icon.svg`을 만든다) | `tools/logo.py`, 글자 윤곽은 `tools/logo-glyphs.json` (Alfa Slab One 글꼴, SIL OFL) |
 | 첫 화면 표지 칸 그림 (게임 장면을 만화풍으로 바꾼 것) | `src/art/` |
 | 남산과 남산서울타워, 산길, 케이블카 | `src/js/07-c-namsan.js` |
+| 남산서울타워 전망층 오르내리기 | `src/js/07-b4-ntower.js` |
 | 용산역 | `src/js/07-c-yongsan.js` |
 | 화면 구성과 스타일 | `src/page-top.html` |
 
@@ -193,7 +195,7 @@ node build.mjs
 ## 음악
 
 - 메뉴: [Thug Street](https://opengameart.org/content/thug-street), KarateStudios (CC0 1.0). 반복되게 자르고 저음을 다듬었다
-- 인트로: 50 Over The Speed Limit, HoliznaCC0 (CC0 1.0), [OpenGameArt](https://opengameart.org)의 Retro Wave 모음에서
+- 오프닝, 인트로, 결말: `music/epic.mp3`. 관현악은 free-sfx-library의 soundkit 'orchestral-ending', 타격음과 금관 소리는 sfx-kit의 영화 효과음 (모두 CC0 1.0). `tools/sfx/score.py`로 마디에 맞춰 편집했다
 
 ## 효과음
 

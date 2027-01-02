@@ -13,7 +13,7 @@ function ui(dt){fonStep(dt);navUi(dt);sayT-=dt;if(sayT<=0){const q=sayQ.shift();
   $('clock').textContent=String(floor(tod)).padStart(2,'0')+':'+String(floor(tod%1*6)*10).padStart(2,'0');[...$('heat').children].forEach((e,i)=>e.className=i<wanted?'on':'');$('heat').className=(wanted?'on ':'')+(seen>7?'cool':'');
   let h='';if(arrest>.08)h='붙잡히는 중! 도망쳐요';else if(use)h=(touch?'':'[E] ')+use.txt;else if(!c&&!P.fly&&nearCar())h=(touch?'':'[E] ')+nearCar().s.n+' 타기';$('hint').hidden=!h;if(touch){const b=$('actb'),t=h&&arrest<=.08?use?/들어가기/.test(use.txt)?'들어가기':/^버스 타기/.test(use.txt)?'타기':'행동':'타기':'행동',on=t!='행동'||!!use;if(b.textContent!=t)b.textContent=t;b.classList.toggle('go',on)}if($('hint').dataset.t!=h){$('hint').dataset.t=h;const k=h.startsWith('[E] ');$('hint').textContent=k?h.slice(4):h;if(k){const b=document.createElement('kbd');b.textContent='E';$('hint').prepend(b)}}}
 // 명소에 처음 가면 기록하고 구경값을 준다
-let lmAt=null;function lmSee(){const n=lmAt[0];if(mis||cutQ||cine||wanted||(S.lm||[]).includes(n))return;S.lm=[...(S.lm||[]),n];P.money+=50000;news(`명소 ${S.lm.length}/${LMK.length} ${n} (₩50,000)`);sfx.coin();save()}
+let lmAt=null;function lmSee(){const n=lmAt[0];if(mis||cutQ||cine||wanted||(S.lm||[]).includes(n))return;S.lm=[...(S.lm||[]),n];P.money+=50000;findLm(n,S.lm.length,LMK.length);sfx.coin();save()}
 let gps=[],routeT=0;
 // 길을 따라 남은 거리. 길 안내선이 없으면(실내, 비행) 직선거리. 목적지가 없으면 -1
 const navLen=()=>{const t=target();if(!t)return-1;let a=[P.x,P.z],d=0;for(const b of[...gps,t]){d+=hypot(b[0]-a[0],b[1]-a[1]);a=b}return d},mTxt=d=>d<950?Math.round(d/10)*10+'m':(d/1000).toFixed(1)+'km';

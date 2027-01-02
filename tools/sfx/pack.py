@@ -1,8 +1,8 @@
 """효과음 녹음 → sfx.js (창에 SFXZ={이름:[소리 여러 벌, mp3 base64]}로 담는다)
 쓰는 법: python3 -I pack.py 소리폴더 결과파일   (ffmpeg 필요)
-소리폴더: https://github.com/Robj1925/free-sfx-library 의 sounds/lavender-cc0-sounds (모두 CC0)"""
+소리폴더: https://github.com/Robj1925/free-sfx-library 의 sounds (모두 CC0)"""
 import sys,subprocess,base64,json,os
-K='kenney_impactsounds/Audio/';R='100-cc0-sfx-2/sfx100v2_';W='40-cc0-water-splash-slime-sfx/';B='75-cc0-breaking-falling-hit-sfx/bfh1_'
+L='lavender-cc0-sounds/';K=L+'kenney_impactsounds/Audio/';R=L+'100-cc0-sfx-2/sfx100v2_';W=L+'40-cc0-water-splash-slime-sfx/';B=L+'75-cc0-breaking-falling-hit-sfx/bfh1_'
 P={ # 이름: (파일들, 길이 한도, 필터, 비트율)
 'st':([K+f'footstep_concrete_00{i}.ogg' for i in range(5)],.3,'highpass=f=70',48),
 'gr':([K+f'footstep_grass_00{i}.ogg' for i in range(5)],.4,'highpass=f=70',48),
@@ -14,8 +14,14 @@ P={ # 이름: (파일들, 길이 한도, 필터, 비트율)
 'gls':([B+f'glass_breaking_0{i}.ogg' for i in (1,4,6)],.95,'highpass=f=100',56),
 'door':([R+'door_03.ogg',R+'door_01.ogg'],.6,'highpass=f=40',48),
 'spl':([W+f'splash_0{i}.ogg' for i in (2,4,6)],1.1,'highpass=f=50',48),
-'coin':(['kenney_rpgaudio/Audio/handleCoins.ogg'],.8,'highpass=f=200',56),
+'coin':([L+'kenney_rpgaudio/Audio/handleCoins.ogg'],.8,'highpass=f=200',56),
 'thn':([R+'thunder_01.ogg'],5.2,'highpass=f=30',48),
+'hit':(['sfx-kit/cinematic-hits/cinematic-drum-massive.wav','sfx-kit/cinematic-hits/cinematic-slam-massive.wav'],3,'highpass=f=25',56),
+'brm':(['soundkit/sfx/cinematic-braam.wav'],2.3,'highpass=f=25',64),
+'rsr':(['soundkit/sfx/orchestral-tension-riser.wav'],2.1,'highpass=f=40',56),
+'who':(['soundkit/sfx/sliding-trailer-whoosh.wav'],1.5,'highpass=f=40',56),
+'shm':(['soundkit/sfx/crystalline-shimmer-sting.wav'],3.5,'highpass=f=80',56),
+'win':(['soundkit/sfx/victory-fanfare-sting.wav'],4.9,'highpass=f=40',64),
 'city':([R+'loop_highway.ogg'],17,'highpass=f=60',56),
 'rain':([W+'loop_rain.ogg'],7,'highpass=f=100',64),
 'watr':([R+'loop_water_02.ogg'],9,'highpass=f=80',56)}

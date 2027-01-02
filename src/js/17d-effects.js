@@ -12,6 +12,7 @@ const rv=(a=.94,b=1.06)=>rr2(a,b),panOf=(x,z)=>{const a=x-cam.position.x,b=z-cam
 // 합성음 대신 녹음으로
 {const sw=(k,f)=>{const o=sfx[k];sfx[k]=(...a)=>{if(ac&&!mute&&!f(...a))o(...a)}};
  sw('door',()=>smp('door',.5,rv()));sw('coin',()=>smp('coin',.5,rv()));sw('splash',()=>smp('spl',.7,rv(.85,1)));sw('thud',()=>smp('pun',.6,rv(.9,1.1)));
+ sw('win',()=>smp('win',.45));
  sw('crash',v=>{v=min(1,v);if(!smp('met',.25+.6*v,rv(.75,.95)))return false;smp('land',.3+.5*v,.7);if(v>.45)smp('gls',.5*v,rv());return true})}
 // 발소리: 땅에 따라 다르고 비가 오면 철벅인다
 let stT=0;function stepS(v){if(!ac||paused||P.car||P.fly||P.y>.02||cine&&!cine.live)return;const t=ac.currentTime;if(t-stT<.14)return;stT=t;const g=clamp(.1+v*.045,.12,.42),k=indoor()?'wd':P.gy<hgt(P.x,P.z)+.4&&!GK[gi(P.x,P.z)]&&isGreen(P.x,P.z)?'gr':'st';smp(k,g*(k=='gr'?.9:1),rv(.92,1.08));if(k!='wd'&&rainT>.3)smp('wt',g*1.5*rainT,rv())}

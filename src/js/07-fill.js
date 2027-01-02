@@ -89,7 +89,7 @@ for(const n of TNN)label(12,1.9,...n,(g,W,H)=>{g.fillStyle='#1f5a3c';g.fillRect(
 const fillT=(bg,fg,t)=>(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.font=`${H*.72}px ${FONT}`;g.fillText(t,W/2,H*.54,W*.94)};
 // 건물에 붙은 큰 글자: 판 없이 글자만 선다. 색 띠가 아니라 입체 글자처럼 옆면을 그린다
 for(const[x,y,z,h,t,c,w=11]of BIG){if(c=='#1c1c1e'){label(w,w*.14,x,y,z,h,(g,W,H)=>{g.fillStyle='#f4f4f2';g.fillRect(0,0,W,H);g.fillStyle=c;g.font=`${H*.74}px ${FONT}`;g.fillText(t,W/2,H*.55,W*.94)},1);continue}const n=[...t].reduce((a,q)=>a+(/[가-힣]/.test(q)?1:q==' '?.35:.62),0),hh=clamp(w/n*1.18,w*.12,w*.24);label(w,hh,x,y,z,h,(g,W,H)=>{const p=min(H*.82,W/n*1.02);g.font=`${p}px ${FONT}`;for(let k=5;k>0;k--){g.fillStyle='#23272d';g.fillText(t,W/2+k*.7,H*.52+k*.7,W*.95)}g.lineWidth=max(3,p*.07);g.lineJoin='round';g.strokeStyle='#23272d';g.strokeText(t,W/2,H*.52,W*.95);g.fillStyle=c;g.fillText(t,W/2,H*.52,W*.95)},1,1)}
-for(const[x,y,z,r,t,o]of plates)typeof o=='string'?label(o.length>7?2.9:8,o.length>7?.62:1.55,x,y,z,r,fillT(o.slice(0,7),'#fff',t),1):typeof t=='number'?HQ&&label(3.2,2.1,x,y,z,r,fillT('#f0ebe1','#40566e',''+t)):label(o?5:9,1.75,x,y,z,r,o?fillT('#1c1a18','#d9a63a',t):fillT('#fff','#b3261b',t),1);
+for(const[x,y,z,r,t,o]of plates)typeof o=='string'?label(o.length>7?2.9:8,o.length>7?.62:1.55,x,y,z,r,fillT(o.slice(0,7),'#fff',t),1):typeof t=='number'?HQ&&label(3.2,2.1,x,y,z,r,fillT('#f0ebe1','#40566e',''+t)):label(o?5:9,1.75,x,y,z,r,o?fillT('#1c1a18','#d9a63a',t):fillT('#fff','#b3261b',t),1);if(NTW)for(const f of NTW.lab)f();
 placeSigns();
 flush();
 /* 지도 그림 */
