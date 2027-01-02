@@ -37,4 +37,4 @@
  for(const e of[-1,1])for(let i=0;i<3;i++){const s=(i+.5)*BL/3;setP(a[0]+bx*s-bz*e*(BW+.1),up(s),a[1]+bz*s+bx*e*(BW+.1),atan2(bx,bz));addCol(0,0,.3,BL/3,1);XF=null}
  PONDS.push([A,y]);
  LAKE={near:(x,z)=>x>X0-9&&x<X1+9&&z>Z0-9&&z<Z1+9,d,J,y,Y0,W:(u,v)=>w([[u,v]])[0],
-  map(g){const f=(P,c)=>{g.fillStyle=c;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()};f(A,'#68b2d6');f(I,'#a5cc86')}}}
+  map(g){const f=(P,c)=>{g.fillStyle=c;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.fill()};f(A,'#68b2d6');f(I,'#a5cc86')}};LKS.push(LAKE)}

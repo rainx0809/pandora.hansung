@@ -137,10 +137,11 @@ const foot=(x,z,y)=>hgt(x,z,y)+(GK[gi(x,z)]==1&&(y===undefined||deckAt(x,z,y)===
 // 캠퍼스 안에 깔린 아스팔트 찻길 [[x,z,반폭],...]. 여기에는 막는 물건을 두지 않는다 (07y-drive.js)
 const GRW=[],RDW=[],rdw=(q,n)=>{if(q.length>1)RDW.push({q,n})},asph=c=>{const r=c>>16,g=c>>8&255,b=c&255;return r<0x86&&abs(r-g)<9&&abs(g-b)<14};
 let LAKE=null; // 일감호 (07-c-0lake.js)
+const LKS=[],lkAt=(x,z)=>{for(const l of LKS)if(l.near(x,z))return l;return null}; // 땅을 파서 만든 호수들
 function pondMesh(m0,A,y){const s=new T.Shape(A.map(p=>new T.Vector2(p[0],-p[1]))),t=new T.DataTexture(new Uint8Array([118,0,0,255]),1,1,T.RGBAFormat);t.needsUpdate=true;const m=m0.clone();m.uniforms={...m0.uniforms,dt:{value:t}};m.fragmentShader=m0.fragmentShader.replace('mix(1.,.38,','mix(.34,.16,')/* 바람이 적은 물이라 물결이 잔잔하다 */;const g=new T.Mesh(new T.ShapeGeometry(s),m),a=A.map(p=>p[0]),b=A.map(p=>p[1]);g.rotation.x=-PI/2;g.position.y=y;g.updateMatrix();g.matrixAutoUpdate=false;scene.add(g);chunks.push({g,x:(min(...a)+max(...a))/2,z:(min(...b)+max(...b))/2,r:FAR+110})}
 const HQC=[]; // 현대·기아 본사 로비의 전시차 자리 (07-c-hyundai.js)
 const PONDS=[]; // 한강과 같은 물을 깔 연못 [윤곽, 높이, 섬]
-const wlAt=(x,z)=>LAKE&&LAKE.near(x,z)?LAKE.y:WL,inRiver=(x,z,y)=>LAKE&&LAKE.near(x,z)?hgt(x,z)<LAKE.y+.1&&LAKE.d(x,z)>.3:(y===undefined||deckAt(x,z,y)===null)&&!GK[gi(x,z)]&&hgt(x,z)<WL+.5;
+const wlAt=(x,z)=>{const l=lkAt(x,z);return l?l.y:WL},inRiver=(x,z,y)=>{const l=lkAt(x,z);return l?hgt(x,z)<l.y+.1&&l.d(x,z)>.3:(y===undefined||deckAt(x,z,y)===null)&&!GK[gi(x,z)]&&hgt(x,z)<WL+.5};
 
 
 // 자치구: 가까운 중심점으로 정한다
