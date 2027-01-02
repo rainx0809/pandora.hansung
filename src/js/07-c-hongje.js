@@ -3,9 +3,9 @@
 {const{q,T:TT,F,X,N,K}=HJ,V=(i,v)=>HJ.pt(i,v*K[i]),hy=(i,v)=>{const[x,z]=V(i,v);return HJ.Y({i,v},terr(x,z))},ix=(x,z)=>{let b=1e9,k=0;q.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-z)**2;if(d<b){b=d;k=i}});return k},
   fl=i=>atan2(-TT[i][1],TT[i][0]), // 지역 x: 흐르는 쪽, z: 흐름의 오른쪽
   quad=(m,i,j,a,b,ya,yb,c,uv)=>{const p=(k,v,y)=>{const[x,z]=V(k,v);return[x,y(k,v),z]};B[m].poly([p(i,a,ya),p(i,b,ya),p(j,b,yb||ya),p(j,a,yb||ya)],[0,1,0],col(c),uv)},
-  IW=ix(-1014,-440),WM=IW+21,PK=ix(-1156,-243),top=(i,v)=>{const[x,z]=V(i,v),k=gi(x,z);return GK[k]||und.has(k)},nearX=(i,r)=>X.some(c=>abs(c.i-i)*2<r),FB=ix(-1290,-211),cliff=(i,s)=>s<0&&i>IW-15&&i<IW+15,mill=(i,s)=>s<0&&i>=IW+15&&i<WM+7;
+  IW=ix(-1014,-440),WM=IW+21,PK=ix(-1156,-243),top=(i,v)=>{const[x,z]=V(i,v),k=gi(x,z);return GK[k]||und.has(k)||abs(v)>9&&abs((bgAt(x,z)||{v:99}).v)<15.5},nearX=(i,r)=>X.some(c=>abs(c.i-i)*2<r),FB=ix(-1290,-211),cliff=(i,s)=>s<0&&i>IW-15&&i<IW+15,mill=(i,s)=>s<0&&i>=IW+15&&i<WM+7;
  // 계단: 다리 옆과 공원, 폭포 앞
- const HS=[[IW+2,1],[WM+9,-1],[PK,1],[PK-22,-1],[PK+16,1]];X.forEach((c,n)=>{for(const[d,s]of[[17,1],[-17,-1]]){const i=c.i+d;if(i>6&&i<N-20&&!cliff(i,s)&&!mill(i,s)&&!HS.some(h=>h[1]==s&&abs(h[0]-i)<9))HS.push([i,s])}});
+ const HS=[[IW+2,1],[WM+9,-1],[PK,1],[PK-22,-1],[PK+16,1]];X.forEach((c,n)=>{for(const[d,s]of[[17,1],[-17,-1]]){const i=c.i+d;if(i>6&&i<N-20&&!bgAt(...V(i,s*12))&&!cliff(i,s)&&!mill(i,s)&&!HS.some(h=>h[1]==s&&abs(h[0]-i)<9))HS.push([i,s])}});
  const gap=(i,s)=>HS.some(h=>h[1]==s&&abs(h[0]-i)<1.3)||abs(i-FB)<2;
  for(const[i,s]of HS){for(let v=8;v<15;v+=.8)for(const d of[-.6,0,.6]){const k=gi(...V(clamp(i+d,0,N-1)|0,s*v));if(occ[k]==4)occ[k]=3}
   const[x,z]=V(i,s*11.2),d=atan2(-TT[i][1]*s,TT[i][0]*s);later(x,z,d,0,()=>{const a=hy(i,s*8.2),b=hy(i,s*14),L=5.9*K[i],n=touch?8:13;for(let k=0;k<n;k++){const t=(k+.5)/n,y=lerp(a,b,(k+1)/n)+.04;B.gr.box(0,y-1,-L/2+t*L,2.8,1,L/n+.03,0xd6d1c5,0,3.2)}for(const e of[-1,1]){B.flat.box(e*1.5,a-.4,-L/2,.28,1.4,.28,0xb8b2a6);B.flat.box(e*1.5,b-.4,L/2,.28,1.5,.28,0xb8b2a6);sub(e*1.5,0,PI/2,()=>{beam(L/2,a+.95,-L/2,b+1.05,.07,.07,0x454c50);beam(L/2,a+.5,-L/2,b+.6,.05,.05,0x454c50)})}})}

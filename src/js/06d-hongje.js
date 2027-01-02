@@ -1,8 +1,8 @@
 /* ───────── 홍제천 ─────────
    안산 자락 인공폭포 앞에서 나와 명지대와 연세대 사이를 지나 한강으로 간다. 길보다 한 층 낮은 둔치에 물길과 산책로가 있고
    큰길은 모두 다리로 건너서, 사람은 다리 밑으로 계속 걸을 수 있다(04의 und). 여기서는 자리와 높이만 잡고 그림은 07-c-hongje.js */
-const HJ=(()=>{
- const P=[[-1003,-484,.8],[-1014,-452,.8],[-1020,-420,.85],[-1022,-390,.85],[-1026,-362,.85],[-1034,-332,.9],[-1054,-304,1],[-1083,-284,1],[-1120,-264,1],[-1160,-240,1],[-1198,-223,1],[-1234,-216,1],[-1270,-215,1],[-1302,-207,1],[-1326,-187,1],[-1346,-165,1],[-1376,-146,1],[-1415,-124,1],[-1465,-82,1],[-1515,-27,1],[-1560,18,1],[-1598,40,1],[-1634,48,1],[-1680,74,1],[-1740,130,1],[-1800,192,1],[-1850,238,1],[-1888,272,1],[-1915,300,1]],
+// 물길 하나의 자리와 높이. P: [x, z, 폭], end: 끝 물바닥 높이
+const mkStream=(P,end)=>{const
   q=spline(P.map(p=>[p[0],p[1]]),2)[0],N=q.length,T=q.map((p,i)=>{const a=q[max(0,i-1)],b=q[min(N-1,i+1)],l=hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]});
  // 폭: 안산과 연희로 사이에서는 좁다
  const K=q.map(p=>{let w=0,s=0;for(const c of P){const k=1/((c[0]-p[0])**2+(c[1]-p[1])**2+40)**2;w+=k;s+=k*c[2]}return s/w});
@@ -10,29 +10,39 @@ const HJ=(()=>{
  // 가장 가까운 물길 자리와 옆으로 벗어난 거리(폭으로 나눈 값). o>0: 흐름의 오른쪽(서쪽, 북쪽)
  const near=(x,z)=>{const a=floor(x/24),b=floor(z/24);let bd=1e9,bi=-1;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const k of H.get(a+i+(b+j)*9999)||[]){const d=(q[k][0]-x)**2+(q[k][1]-z)**2;if(d<bd){bd=d;bi=k}}if(bi<0||bd>22*22)return null;const u=(x-q[bi][0])*T[bi][0]+(z-q[bi][1])*T[bi][1],v=-(x-q[bi][0])*T[bi][1]+(z-q[bi][1])*T[bi][0];if((bi==0&&u<-.5)||(bi==N-1&&u>.5))return null;return{i:clamp(bi+u/2,0,N-1),v:v/K[bi],u}};
  // 바닥: 둘레 땅보다 3.7 낮게, 흐르는 쪽으로만 내려가고 끝은 한강 물 높이
- const G=q.map(p=>terr(p[0],p[1])),F=[];{let m=1e9;for(let i=0;i<N;i++){let s=0,n=0;for(let k=-8;k<=8;k++){const c=G[clamp(i+k,0,N-1)];s+=c;n++}m=min(m,s/n-3.7);const e=(N-1-i)*2;m=min(m,lerp(WL+.1,m,ss(0,170,e)));F.push(m)}}
- const X=[];for(const e of E){if(e.el||e.br)continue;let c=null;e.q.forEach((p,k)=>{const h=near(p[0],p[1]);if(h&&abs(h.v)<14.6){c=c||{e,a:k*e.ds,b:0,i:0,d:99};c.b=k*e.ds;if(abs(h.v)<c.d){c.d=abs(h.v);c.i=Math.round(h.i);c.s=k*e.ds}}else if(c){X.push(c);c=null}});if(c)X.push(c)}
+ const G=q.map(p=>terr(p[0],p[1])),F=[];{let m=1e9;for(let i=0;i<N;i++){let s=0,n=0;for(let k=-8;k<=8;k++){const c=G[clamp(i+k,0,N-1)];s+=c;n++}m=min(m,s/n-3.7);const e=(N-1-i)*2;m=min(m,lerp(end,m,ss(0,170,e)));F.push(m)}}
+ const X=[];for(const e of E){if(e.br)continue;let c=null;e.q.forEach((p,k)=>{/* 고가는 땅에 붙은 구간만 */const h=e.el&&k*e.ds>e.u0&&k*e.ds<e.u1?null:near(p[0],p[1]);if(h&&abs(h.v)<14.6){c=c||{e,a:k*e.ds,b:0,i:0,d:99};c.b=k*e.ds;if(abs(h.v)<c.d){c.d=abs(h.v);c.i=Math.round(h.i);c.s=k*e.ds}}else if(c){X.push(c);c=null}});if(c)X.push(c)}
  // 다리 밑은 사람이 지날 만큼 깊게
  for(const c of X){const y=roadY(c.e,c.s)-4.7;for(let i=0;i<N;i++){const d=abs(i-c.i)*2;if(d<70)F[i]=min(F[i],y+ss(22,70,d)*4)}c.e.sp.push([c.a,c.b]);c.e.hj=1}
  for(let i=1;i<N;i++)F[i]=min(F[i],F[i-1]);
  const fy=i=>{const a=floor(i),b=min(N-1,a+1);return lerp(F[a],F[b],i-a)};
  const Y=(h,t)=>{const a=abs(h.v),f=fy(h.i);let y=a<4?f-.45:a<5?lerp(f-.45,f+.25,a-4):a<8.5?f+.25:a<13.6?lerp(f+.25,max(t,f+.25),ss(8.5,13.6,a)*.35+(a-8.5)/5.1*.65):t;return h.i<2?lerp(y,t,0):y};
- return{q,T,K,N,F,X,pt,near,Y,fy}})();
-const hjAt=(x,z)=>{if(x>-975||x<-1945||z<-500||z>325)return null;const h=HJ.near(x,z);return h&&abs(h.v)<17?h:null};
-{const{N,pt,K,Y}=HJ,S=new Set();for(let i=0;i<N;i++)for(let o=-17;o<=17;o+=1)S.add(gi(...pt(i,o*K[i])));
- for(const k of S){const x=k%GW*GC-MX,z=floor(k/GW)*GC-MZ,h=hjAt(x,z);if(!h)continue;const a=abs(h.v),y=Y(h,terr(x,z));let rd=GK[k];if(!rd&&a<14)for(const c of HJ.X){const p=at(c.e,clamp(c.s,0,c.e.L));if(hypot(p.x-x,p.z-z)>46)continue;let bd=1e9,bs=0;for(let s=c.a-6;s<=c.b+6;s+=1.5){const g=at(c.e,s),d=hypot(g.x-x,g.z-z);if(d<bd){bd=d;bs=s}}if(bd<c.e.hw+c.e.sw+2.2){rd=3;GY[k]=roadY(c.e,bs)}}
+ return{q,T,K,N,F,X,pt,near,Y,fy}};
+const HJ=mkStream([[-1003,-484,.8],[-1014,-452,.8],[-1020,-420,.85],[-1022,-390,.85],[-1026,-362,.85],[-1034,-332,.9],[-1054,-304,1],[-1083,-284,1],[-1120,-264,1],[-1160,-240,1],[-1198,-223,1],[-1234,-216,1],[-1270,-215,1],[-1302,-207,1],[-1326,-187,1],[-1346,-165,1],[-1376,-146,1],[-1415,-124,1],[-1465,-82,1],[-1515,-27,1],[-1560,18,1],[-1598,40,1],[-1634,48,1],[-1680,74,1],[-1740,130,1],[-1800,192,1],[-1850,238,1],[-1888,272,1],[-1915,300,1]],WL+.1);
+/* ───────── 불광천 ─────────
+   응암역 앞 복개 구간에서 나와 증산로를 따라 새절, 증산, 디지털미디어시티를 지나 홍제천으로 든다.
+   실제 물길 자리를 게임의 증산로가 쓰고 있어서 그 바로 동쪽에 붙였다. 그림은 07-c-bulgwang.js */
+const BGJ=(()=>{let b=1e9,k=0;HJ.q.forEach((p,i)=>{const d=hypot(p[0]+1584,p[1]-32);if(d<b){b=d;k=i}});return k})(),
+ BGC=mkStream([[-1394,-836],[-1395.7,-829],[-1407.7,-770],[-1418.7,-710],[-1428.5,-660.5],[-1448.3,-614],[-1472.3,-559],[-1495.3,-505],[-1512,-468],[-1542.5,-414.6],[-1566.5,-372.6],[-1590.5,-330.6],[-1604,-304],[-1609,-280],[-1608,-240],[-1607,-180],[-1605,-100],[-1603,-36],[-1600,-2],[-1593,16],HJ.q[BGJ]].map(p=>[p[0],p[1],.85]),HJ.F[BGJ]+.05);
+const bgAt=(x,z)=>{if(x>-1370||x<-1635||z<-850||z>50)return null;const h=BGC.near(x,z);return h&&abs(h.v)<17?h:null},
+ hj1=(x,z)=>{if(x>-975||x<-1945||z<-500||z>325)return null;const h=HJ.near(x,z);return h&&abs(h.v)<17?h:null},
+ hjAt=(x,z)=>{const a=hj1(x,z),b=bgAt(x,z);return a&&b?abs(a.v)<abs(b.v)?a:b:a||b},
+ // 땅 높이 t인 자리의 물길 바닥. 두 물이 만나는 곳은 낮은 쪽, 홍제천 산책로는 그대로 잇는다
+ stY=(x,z,t)=>{const a=hj1(x,z),b=bgAt(x,z);return a&&(!b||abs(a.v)<8.6)?HJ.Y(a,t):b?min(BGC.Y(b,t),a?HJ.Y(a,t):t):t};
+for(const S of[HJ,BGC]){const{N,pt,K}=S,C=new Set();for(let i=0;i<N;i++)for(let o=-17;o<=17;o+=1){const a=pt(i,o*K[i]),b=pt(min(i+1,N-1),(o+.5)*K[i]);C.add(gi(...a));C.add(gi((a[0]+b[0])/2,(a[1]+b[1])/2))}
+ for(const k of C){const x=k%GW*GC-MX,z=floor(k/GW)*GC-MZ,h=S==HJ?hj1(x,z):bgAt(x,z);if(!h)continue;if(S==BGC){const m=hj1(x,z);if(m&&abs(m.v)<abs(h.v)+1)continue}const a=abs(h.v),y=stY(x,z,terr(x,z));let rd=GK[k];if(!rd&&a<14)for(const c of S.X){const p=at(c.e,clamp(c.s,0,c.e.L));if(hypot(p.x-x,p.z-z)>46)continue;let bd=1e9,bs=0;for(let s=c.a-6;s<=c.b+6;s+=1.5){const g=at(c.e,s),d=hypot(g.x-x,g.z-z);if(d<bd){bd=d;bs=s}}if(bd<c.e.hw+c.e.sw+2.2){rd=3;GY[k]=roadY(c.e,bs)}}
   if(rd){if(a<14){und.set(k,y);UB[0]=min(UB[0],x-6);UB[1]=max(UB[1],x+6);UB[2]=min(UB[2],z-6);UB[3]=max(UB[3],z+6);if(rd==3)occ[k]=3}continue}
   GY[k]=y;occ[k]=a>4.1&&a<5.3||a>8.7&&a<13.4?4:3}
  for(let i=0;i<N;i++)for(let o=-17;o<=17;o+=3){const[x,z]=pt(i,o*K[i]),ci=floor((x+MX)/TC),cj=floor((z+MZ)/TC);if(abs(o)<15)CGH[ci+cj*TW]=CGH[ci+cj*TW]||2}}
 // 물길이 지나는 칸을 잘게 나눈 땅으로 다시 깐다
 function hjPatch(g,mt){const C=g.attributes.color.array,G=HQ?8:4,cells=new Map();for(let j=0;j<TH-1;j++)for(let i=0;i<TW-1;i++)if(CGH[i+j*TW]==2){const k=floor(i/9)+floor(j/9)*999;if(!cells.has(k))cells.set(k,[]);cells.get(k).push([i,j])}
  const gv=col(0x6d6a5e),gr=col(0x5f8a3c),g2=col(0x7a9a48);
- const y=(x,z)=>{const t=terr(x,z),h=hjAt(x,z);return h?HJ.Y(h,t):t};
+ const y=(x,z)=>stY(x,z,terr(x,z));
  for(const L of cells.values()){const p=[],c=[],u=[],n=[],ix=[];let sx=0,sz=0;for(const[i,j]of L){const q=i+j*TW,o=p.length/3;sx+=(i+.5)*TC-MX;sz+=(j+.5)*TC-MZ;for(let J=0;J<=G;J++)for(let I=0;I<=G;I++){const f=I/G,h=J/G,x=(i+f)*TC-MX,z=(j+h)*TC-MZ;p.push(x,y(x,z),z);u.push(x/9,z/9);const e=.5,v=[y(x-e,z)-y(x+e,z),2*e,y(x,z-e)-y(x,z+e)],l=hypot(...v);n.push(v[0]/l,v[1]/l,v[2]/l);const w=hjAt(x,z),a=w?abs(w.v):99,b=[0,1,2].map(k=>lerp(lerp(C[q*3+k],C[q*3+3+k],f),lerp(C[(q+TW)*3+k],C[(q+TW)*3+3+k],f),h)),m=a<5?gv:vn(x*.2,z*.2)>.5?gr:g2,t=1-ss(13.5,16.5,a);c.push(lerp(b[0],m.r,t),lerp(b[1],m.g,t),lerp(b[2],m.b,t))}
    for(let J=0;J<G;J++)for(let I=0;I<G;I++){const v=o+I+J*(G+1);ix.push(v,v+G+1,v+1,v+1,v+G+1,v+G+2)}}
   const h=new T.BufferGeometry();h.setAttribute('position',new T.Float32BufferAttribute(p,3));h.setAttribute('normal',new T.Float32BufferAttribute(n,3));h.setAttribute('color',new T.Float32BufferAttribute(c,3));h.setAttribute('uv',new T.Float32BufferAttribute(u,2));h.setIndex(ix);const m=new T.Mesh(h,mt);m.receiveShadow=true;m.matrixAutoUpdate=false;scene.add(m);chunks.push({g:m,x:sx/L.length,z:sz/L.length,r:FAR+110})}}
-function hjStep(dt,X,Z,hid){const w=HJ.fx;if(!w)return;const d=hypot(X-w.x,Z-w.z),on=!hid&&d<(touch?260:480);w.g.visible=on;if(!on)return;w.t.offset.y+=dt*.55;w.wh.rotation.z-=dt*.7;if(d<70&&Math.random()<dt*(touch?5:16)){const a=pick(w.f);puff(a[0]+rr2(-2,2),a[1]+rr2(.1,.8),a[2]+rr2(-1,1),0xe6f4f8,.9)}}
-function hjMap(g){g.save();g.lineCap=g.lineJoin='round';for(const[c,w]of[['#a5cc86',34],['#68b2d6',10]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();HJ.q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}g.restore()}
+function hjStep(dt,X,Z,hid){{const f=BGC.fx;if(f&&!hid){const d=hypot(X-f[0][0],Z-f[0][2]);if(d<90&&Math.random()<dt*(touch?12:45)){const a=pick(f),h=Math.random();puff(a[0]+rr2(-.15,.15)*(1+h*2),a[1]+h*a[3],a[2]+rr2(-.15,.15)*(1+h*2),0xe6f4f8,.35+h*.3)}}}const w=HJ.fx;if(!w)return;const d=hypot(X-w.x,Z-w.z),on=!hid&&d<(touch?260:480);w.g.visible=on;if(!on)return;w.t.offset.y+=dt*.55;w.wh.rotation.z-=dt*.7;if(d<70&&Math.random()<dt*(touch?5:16)){const a=pick(w.f);puff(a[0]+rr2(-2,2),a[1]+rr2(.1,.8),a[2]+rr2(-1,1),0xe6f4f8,.9)}}
+function hjMap(g){g.save();g.lineCap=g.lineJoin='round';for(const[c,w]of[['#a5cc86',34],['#68b2d6',10]]){g.strokeStyle=c;g.lineWidth=w;for(const S of[HJ,BGC]){g.beginPath();S.q.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}}g.restore()}
 // 명지대 터의 땅: 높이 함수는 07-c-myongji.js가 정한다
 // 홍제천 둑 비탈인가 (집과 골목을 놓지 않는 곳)
 const hjNo=(x,z)=>{for(let a=-16;a<=16;a+=8)for(let b=-16;b<=16;b+=8)if(CGH[floor((x+a+MX)/TC)+floor((z+b+MZ)/TC)*TW]==2)return 1;return 0};
