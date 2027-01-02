@@ -184,8 +184,8 @@ function putBody(b){const q=b.g.parent===scene?b.g.position:null;if(q){if(!inEye
 putBody.v=new T.Vector3();
 // 그래픽 설정: 2 높음, 1 보통, 0 낮음
 const gfx={q:3,mb:!matchMedia('(prefers-reduced-motion:reduce)').matches};try{Object.assign(gfx,JSON.parse(localStorage.getItem('pandora-gfx')||'{}'));if(!gfx.v){gfx.q=3;gfx.v=2}}catch{}
-function setGfx(s){const old=gfx.q;if(s){Object.assign(gfx,s);try{localStorage.setItem('pandora-gfx',JSON.stringify(gfx))}catch{}}dpr=min(devicePixelRatio||1,touch?1.4:[.8,1,1.35,1.75][gfx.q]);setQ();size();perf.reset();menuSync()}
+function setGfx(s){const old=gfx.q;if(s){Object.assign(gfx,s);try{localStorage.setItem('pandora-gfx',JSON.stringify(gfx))}catch{}}dpr=min(devicePixelRatio||1,touch?1.4:[.8,1,1.2,1.35][gfx.q]);setQ();size();perf.reset();menuSync()}
 // 단계에 따라 그림자 넓이와 부품 거리를 바꾼다
-function setQ(){postOn=gfx.q>0;sun.castShadow=HQ&&gfx.q>0;gx0=1e9;if(DTL)DTL.x=1e9;const R=gfx.q>2?100:72,m=!HQ?1024:gfx.q>2&&ren.capabilities.maxTextureSize>=8192?6144:4096,c=sun.shadow.camera;if(c.right!=R||sun.shadow.mapSize.x!=m){Object.assign(c,{left:-R,right:R,top:R,bottom:-R});c.updateProjectionMatrix();sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
+function setQ(){postOn=gfx.q>0;sun.castShadow=HQ&&gfx.q>0;gx0=1e9;if(DTL)DTL.x=1e9;const R=gfx.q>2?60:50,m=1024,c=sun.shadow.camera;if(c.right!=R||sun.shadow.mapSize.x!=m){Object.assign(c,{left:-R,right:R,top:R,bottom:-R});c.updateProjectionMatrix();sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
 let postOn=true;
 

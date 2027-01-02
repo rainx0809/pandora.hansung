@@ -7,7 +7,7 @@ const CUR=[];
   const q=[1,-1].map(d=>({e,d,s:clamp(e.L/2+d*16,e.j0+32,e.L-e.j1-32),o:e.hw+1.6,n,x:m.x,z:m.z}));e.cz=q;CUR.push(...q)}}
 const nearCur=(e,s,r=15)=>e.cz&&e.cz.some(z=>abs(z.s-s)<r);
 const BSN=[...new Set([...CBS.map(c=>c.n),...CUR.map(c=>c.n)])].slice(0,84),bsI=new Map(BSN.map((n,i)=>[n,i]));
-{const F=SGF,K=HQ?1:.5,W=2048;
+{const F=SGF,K=.5,W=2048;
  // 위 1536줄: 이름 네 칸씩, 아래 512줄: 세로 그림 여덟 칸
  const c=cv(W*K,W*K,g=>{g.scale(K,K);g.textBaseline='middle';const t=(s,x,y,p,c,w,a='left',f=700)=>{g.font=`${f} ${p}px ${F}`;g.fillStyle=c;g.textAlign=a;g.fillText(s,x,y,w)};
   BSN.forEach((n,i)=>{const x=i%4*512,y=floor(i/4)*72;g.fillStyle='#123f7d';g.fillRect(x,y,512,72);g.fillStyle='#fff';g.beginPath();g.arc(x+38,y+36,25,0,7);g.fill();g.fillStyle='#123f7d';rrect(g,x+24,y+20,28,27,5);g.fill();g.fillStyle='#fff';g.fillRect(x+27,y+25,22,10);g.fillStyle='#123f7d';g.fillRect(x+27,y+46,6,6);g.fillRect(x+43,y+46,6,6);t(n,x+74,y+28,38,'#fff',300,'left',800);t(roma(n.replace(/ /g,'')),x+74,y+57,17,'#bcd3f2',300);t(`${String(1+i%24).padStart(2,'0')}-${String(103+i*37%800)}`,x+500,y+38,26,'#ffd35a',110,'right',800)});

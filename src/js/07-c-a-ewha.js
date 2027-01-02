@@ -76,7 +76,7 @@ const EWX=(()=>{const{L,HW,ST,tx,tz,YT,fl,at,pt}=EWV,ry=atan2(tx,tz),WT=3.6,tp=(
   for(let i=0;i<12;i++){const x=-3+i*.5;bar([[x,-1.15],[x,-.55],[x+.5,-.55],[x+.5,-1.15]],i%2?0x2e3030:YL,.27)}
   for(const[z0,z1]of[[1,1.6],[-6.4,-5.9]])for(let i=0;i<8;i++){const x=-3+i*.75;bar([[x,z0],[x+.25,z1],[x+.63,z1],[x+.38,z0]],YL);bar([[x+.38,z0],[x+.63,z1],[min(3,x+1),z1],[x+.75,z0]],0xeeeee4)}
   // 바닥 글씨 상자와 화살표
-  for(const q of[-1,1]){bar([[q*1.55-1.05,-.25],[q*1.55-1.05,.75],[q*1.55+1.05,.75],[q*1.55+1.05,-.25]],YL,.235);const p=w(q*1.55,.25),h=gy(q*1.55,.25);later(p[0],p[1],0,0,()=>{label(1.94,.86,p[0],h+.262,p[1],0,(g,a,b)=>{g.fillStyle='#2f7a5c';g.fillRect(0,0,a,b);txt(g,q<0?'천천히':'서행',a/2,b*.54,b*.74,'#f1e6b0',900)},1);const m=labels[labels.length-1];m.rotation.set(-PI/2,0,gr);m.updateMatrix()})
+  for(const q of[-1,1]){bar([[q*1.55-1.05,-.25],[q*1.55-1.05,.75],[q*1.55+1.05,.75],[q*1.55+1.05,-.25]],YL,.235);const p=w(q*1.55,.25),h=gy(q*1.55,.25);later(p[0],p[1],0,0,()=>{const m=label(1.94,.86,p[0],h+.262,p[1],0,(g,a,b)=>{g.fillStyle='#2f7a5c';g.fillRect(0,0,a,b);txt(g,q<0?'천천히':'서행',a/2,b*.54,b*.74,'#f1e6b0',900)},1);m.rotation.set(-PI/2,0,gr);m.updateMatrix()})
    const ar=(x,z,d)=>{bar([[x-.09,z-d*1.1],[x-.09,z],[x+.09,z],[x+.09,z-d*1.1]],0xeeeee8);bar([[x-.38,z],[x,z+d*.75],[x+.01,z+d*.75],[x+.38,z]],0xeeeee8)};ar(q*1.55,-3.3,q<0?1:-1)}
   for(let i=0;i<4;i++)at3(0,-.1-i*.9+(i>1?-.6:0),0,()=>{B.flat.geo(CYL,0,.62,0,BK,.09,.9,.09);for(const y of[.45,.75])B.flat.geo(CYL,0,y,0,YL,.1,.14,.1);addCol(0,0,.2,.2,.9)});
   // ── 왼쪽(서): 안으로 낮아지는 긴 벽, 초록 걸개, 배꽃을 붙인 흰 판 ──

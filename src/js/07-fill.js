@@ -90,7 +90,17 @@ flush();
  TR.forEach((l,k)=>{const G=mk(k),by=new Map();for(const t of l){const c=floor(t[0]/CS)+','+floor(t[1]/CS);if(!by.has(c))by.set(c,[]);by.get(c).push(t)}for(const[c,ts]of by){const g=new T.BufferGeometry();for(const a in G.attributes)g.setAttribute(a,G.attributes[a]);g.setIndex(G.index);const[a,b]=c.split(',').map(v=>(+v+.5)*CS);let yh=0;for(const t of ts)yh+=hgt(t[0],t[1]);g.boundingSphere=new T.Sphere(V(a,yh/ts.length+4,b),CS*.74+18);const m=new T.InstancedMesh(g,mt,ts.length);ts.forEach(([x,z,s],i)=>{q.setFromAxisAngle(Yx,x*7+z);X.compose(V(x,hgt(x,z)-.1,z),q,V(s,s*(.92+hs2(x,z)*.3),s));m.setMatrixAt(i,X);m.setColorAt(i,col(k!=2&&k!=4&&mjN(x,z)<230?[0x4f8040,0x5a8a3e,0x467538][floor(hs2(z,x)*3)]:cols[k][floor(hs2(z,x)*cols[k].length)]))});m.castShadow=true;if(HQ){m.customDepthMaterial=leafD;m.receiveShadow=true}scene.add(m);chunks.push({g:m,x:a,z:b,tree:1})}})}
 /* 글자판과 도로 표지 */
 const labels=[],R2=v=>max(32,Math.round(v));
-function label(w,h,x,y,z,ry,dr,lit,al){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial(al?{alphaTest:.45}:{}));m.draw=()=>{m.material.map&&m.material.map.dispose();m.material.map=tex(cv(512,R2(512*h/w),g=>{g.textAlign='center';g.textBaseline='middle';dr(g,512,g.canvas.height)}));m.material.needsUpdate=true};m.draw();m.position.set(x,y,z);m.rotation.y=ry;m.lit=lit;scene.add(m);labels.push(m);chunks.push({g:m,x,z,r:260})}
+/* 글자판. 그림은 가까이 갔을 때 그리고 멀어지면 버린다.
+   같은 그리기 함수에 같은 비율이면 그림 한 장을 함께 쓴다 (LTX). 긴 변은 LPX를 넘지 않고, GPU로 올린 뒤에는 캔버스 메모리를 비운다 */
+const LPX=touch?384:512,LTX=new Map(),LPL=new T.PlaneGeometry(1,1),NOL={rotation:{set(){}},updateMatrix(){}};
+function labTex(dr,H){let q=LTX.get(dr);if(!q)LTX.set(dr,q=new Map());let e=q.get(H);if(!e){const k=min(1,LPX/max(512,H)),W=max(24,Math.round(512*k)),V=max(16,Math.round(H*k));
+  e={n:0,dr,H,t:once(tex(cv(W,V,g=>{g.scale(W/512,V/H);g.textAlign='center';g.textBaseline='middle';dr(g,512,H)})))};q.set(H,e)}e.n++;return e}
+function labFree(m){const e=m.lt;if(!e)return;m.lt=null;m.material.map=null;if(--e.n>0)return;e.t.dispose();const q=LTX.get(e.dr);if(q&&q.get(e.H)===e){q.delete(e.H);if(!q.size)LTX.delete(e.dr)}}
+function labShow(m){if(m.lt)return;m.lt=labTex(m.dr,m.H);m.material.map=m.lt.t}
+function label(w,h,x,y,z,ry,dr,lit,al){if(bPh==2)return NOL; // 잔부품 단계에서는 벌써 만든 글자판이다
+ const m=new T.Mesh(LPL,new T.MeshBasicMaterial(al?{alphaTest:.45}:{}));m.scale.set(w,h,1);m.dr=dr;m.H=R2(512*h/w);m.visible=false;m.draw=()=>{if(!m.lt)return;const q=LTX.get(dr);if(q&&q.get(m.H)===m.lt)q.delete(m.H);labFree(m);labShow(m)};
+ m.position.set(x,y,z);m.rotation.y=ry;m.lit=lit;scene.add(m);labels.push(m);const c={g:m,x,z,r:260,lb:1};chunks.push(c);if(curL)curL.push(c);return m}
+function labDrop(l){for(const c of l){labFree(c.g);scene.remove(c.g);c.g.material.dispose();for(const[A,v]of[[labels,c.g],[chunks,c]]){const i=A.indexOf(v);if(i>=0){A[i]=A[A.length-1];A.pop()}}}l.length=0}
 for(const n of TNN)label(12,1.9,...n,(g,W,H)=>{g.fillStyle='#1f5a3c';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font=`700 ${H*.72}px ${FONT}`;g.letterSpacing='10px';g.fillText('홍지문터널',W/2+5,H*.54);g.letterSpacing='0px'},1);
 const fillT=(bg,fg,t)=>(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.fillStyle=fg;g.font=`${H*.72}px ${FONT}`;g.fillText(t,W/2,H*.54,W*.94)};
 // 건물에 붙은 큰 글자: 판 없이 글자만 선다. 색 띠가 아니라 입체 글자처럼 옆면을 그린다
@@ -100,7 +110,7 @@ for(const[x,y,z,r,t,o]of plates)typeof o=='string'?label(o.length>7?2.9:8,o.leng
 placeSigns();
 flush();
 /* 지도 그림 */
-const MS=HQ?.5:.26,mapC=cv(2*MX*MS,2*MZ*MS,g=>{g.scale(MS,MS);g.translate(MX,MZ);const im=cv(TW,TH,q=>{const d=q.createImageData(TW,TH);for(let i=0;i<TY.length;i++){const y=TY[i],s=clamp((TY[i]-(TY[i-1]??y))*9,-26,26),c=y<WL?[104,178,214]:y>14?[118-y*.3,158-y*.35,98-y*.2]:[226,218,202];for(let k=0;k<3;k++)d.data[i*4+k]=c[k]+(y<WL?0:s);d.data[i*4+3]=255}q.putImageData(d,0,0)});g.drawImage(im,-MX-4,-MZ-4,TW*TC,TH*TC);
+const MS=HQ?.3:.26,mapC=cv(2*MX*MS,2*MZ*MS,g=>{g.scale(MS,MS);g.translate(MX,MZ);const im=cv(TW,TH,q=>{const d=q.createImageData(TW,TH);for(let i=0;i<TY.length;i++){const y=TY[i],s=clamp((TY[i]-(TY[i-1]??y))*9,-26,26),c=y<WL?[104,178,214]:y>14?[118-y*.3,158-y*.35,98-y*.2]:[226,218,202];for(let k=0;k<3;k++)d.data[i*4+k]=c[k]+(y<WL?0:s);d.data[i*4+3]=255}q.putImageData(d,0,0)});g.drawImage(im,-MX-4,-MZ-4,TW*TC,TH*TC);
   g.fillStyle='#8fbf74';for(const[x,z,r]of PARK){g.beginPath();g.arc(x,z,r,0,7);g.fill()}g.fillStyle='#d9c9e6';for(const[x,z]of PLZ)g.fillRect(x-1.2,z-1.2,2.4,2.4);g.fillStyle='#c3b7a5';for(const[x,z,w,d,r]of mapB){g.save();g.translate(x,z);g.rotate(-r);g.fillRect(-w/2,-d/2,w,d);g.restore()}
   hjMap(g,1);for(const l of LKS)l.map(g);g.setLineDash([7,5]);g.strokeStyle='#8a5a34';g.lineWidth=2.4;for(const t of BKL){g.beginPath();t.p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}g.setLineDash([]);g.lineCap=g.lineJoin='round';for(const p of[0,1])for(const e of E){g.strokeStyle=p?e.hw>=9?'#ffd66e':'#fff':'#8d8578';g.lineWidth=e.hw*2+(p?0:4);g.beginPath();e.q.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}});
 
