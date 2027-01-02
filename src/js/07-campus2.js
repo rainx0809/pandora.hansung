@@ -101,10 +101,15 @@
  }
 
  // ── 국립중앙박물관 ── 긴 화강암 벽 두 덩이를 한 지붕이 잇고, 가운데 열린마당 너머로 남산이 보인다. 앞에는 거울못과 청자정
- {const G=site('MU',{no:(x,z)=>x>-52&&x<6&&z<60,tr:[1,0,1,2,1],lm:[['국립중앙박물관','plaza'],['국립한글박물관','han'],['거울못','pond']],gate:['국립중앙박물관','gate',null,24],cr:[['plaza',18,8,16],['stone',9,6,8],['gate',8,6,8],['pond',2,2,0]]},{
+ {const s_mu=[-236,74,806,1082],inAs2=(x,z)=>[[5,0],[-5,0],[0,5],[0,-5]].some(([a,b])=>occ[gi(x+a,z+b)]!=4);const G=site('MU',{no:(x,z)=>x>-52&&x<6&&z<60,tr:[1,0,1,2,1],lm:[['국립중앙박물관','plaza'],['국립한글박물관','han'],['거울못','pond']],gate:['국립중앙박물관','gate',null,24],cr:[['plaza',18,8,16],['stone',9,6,8],['gate',8,6,8],['pond',2,2,0]]},{
    1:()=>{},
    // 한글박물관: 은빛 띠를 층층이 쌓은 모양
    2:e=>{const o=face(e,0),Y=yF(o);put(o,Y,()=>{const w=o.W*.86,d=o.D*.86;for(let i=0;i<3;i++){const k=.86+i*.07,y=i*4.2;B.glassB.box(0,y,0,w*k-1.6,4.2,d*k-1.6,0x86a0aa,0,12);box(0,y+2.5,0,w*k,1.7,d*k,[0xa7a9a6,0xb1b3b0,0xbbbdb9][i])}box(0,12.6,0,w*.96,.5,d*.96,0x8f918e);box(0,-5,0,w,5.2,d,std);box(0,0,d/2-.6,7,3.2,1.4,0x3a4248);B.neon.wall(0,.3,d/2+.12,6,2.5,0,0xffeccb);addCol(0,0,w,d,13)});o.D*=.86;sign(o,Y,'국립한글박물관',3.5,.35)}});
+  // 박물관이 훤히 보이게 둘레를 비운다. 북쪽과 동쪽은 실제로도 용산공원과 용산가족공원이다. 나무는 길에서 보이는 앞쪽(남쪽)을 비우고 심는다
+  // 앞쪽 큰 나무는 넷에 셋을 뽑는다
+  for(const L of TR)for(let i=L.length;i--;){const q=L[i];if(q[0]<-175||q[0]>10||q[1]<938||q[1]>1078||hs2(q[0],q[1])<.25)continue;L.splice(i,1);const c=cells.get(floor(q[0]/24)+floor(q[1]/24)*1000);if(c)for(let j=c.length;j--;)if(abs(c[j].x-q[0])<.05&&abs(c[j].z-q[1])<.05&&c[j].a<.4)c.splice(j,1)}
+  {const x0=s_mu[0],x1=s_mu[1],z0=s_mu[2],z1=s_mu[3],L=[];for(let x=x0;x<x1;x+=GC)for(let z=z0;z<z1;z+=GC){const k=gi(x,z);if(!occ[k]&&!GK[k]){occ[k]=4;L.push([x,z])}}
+   for(let i=0;i<(touch?70:150);i++){const[x,z]=L[floor(sr()*L.length)];if(z>930&&x<22||z>1040||inAs2(x,z))continue;tree(x,z,rr(.9,1.4),rp([0,1,1,2]))}}
   const{A,W,s}=G,Y=5,g1=0xaaa392,g2=0x989180,g3=0xbcb5a5,[cx,cz]=[s.ox,s.oz];
   const wall=(x0,x1,z0,z1,h)=>{const w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2;box(x,-5,z,w,h+5,d,g1);for(let y=1.4;y<h-.4;y+=touch?2.8:1.4){box(x,y,z,w+.08,.07,d+.08,g2)}if(!touch)for(let i=1,n=Math.round(w/3.2);i<n;i++){B.flat.wall(x0+i*w/n,0,z1+.05,.07,h,0,g2);B.flat.wall(x0+i*w/n,0,z0-.05,.07,h,PI,g2)}box(x,h,z,w+.3,.5,d+.3,g3);addCol(x,z,w,d,h)};
   setP(cx,Y,cz,0);BIG.push([cx+30,Y+15,cz+11.6,0,'국립중앙박물관','#3a362e',13]);XF=null;

@@ -10,7 +10,7 @@ const cvs=$('v');let drag=null;const look=(x,y)=>{const k=opt.sens/100;cy-=x*.00
 cvs.addEventListener('pointerdown',e=>{if(cine){if(!cine.live)skip();return}if(!started||paused)return;if(e.pointerType=='mouse'){if(fon){closeFon();return}if(document.pointerLockElement){if(e.button==0){if(shotM)snapQ=1;else punch()}return}try{const p=cvs.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch{}}if(e.pointerType!='touch')drag={id:e.pointerId,x:e.clientX,y:e.clientY}});
 addEventListener('pointermove',e=>{if(document.pointerLockElement){look(e.movementX,e.movementY);return}if(drag&&drag.id==e.pointerId){look(e.clientX-drag.x,e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(drag&&drag.id==e.pointerId)drag=null});
-document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&started&&!paused&&document.hasFocus())lookT=0});
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement&&fon)document.exitPointerLock();/* 휴대폰을 연 뒤에 늦게 걸린 잠금 */if(!document.pointerLockElement&&started&&!paused&&document.hasFocus())lookT=0});
 if(touch){document.body.classList.add('touch');
   // 화면에 뜬 안내 글자도 버튼처럼 눌린다
   $('hint').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();key('KeyE')});
