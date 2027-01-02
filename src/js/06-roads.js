@@ -16,14 +16,14 @@ for(const e of E){const w=e.hw,a=e.j0,b=e.L-e.j1,big=w>=9;
   {const n=max(1,Math.ceil(e.L/3));let pr=null;for(let i=0;i<=n;i++){const s=e.L*i/n,p=at(e,s),y=roadY(e,s)+.03,k=e.a.e.length<3&&s<e.L/2?1:e.b.e.length<3&&s>=e.L/2?1:ss(0,9,min(s-a,b-s)),v=[-w,w].map(o=>[p.x-p.tz*o,y,p.z+p.tx*o]);if(pr){const q=[pr.v[0],pr.v[1],v[1],v[0]];chunk(v[0][0],v[0][2]);B.road.poly(q,[0,1,0],col(0xffffff),wuv(q,8));const c=B.road.c,z=c.length-12;[[0,pr.k],[1,pr.k],[1,k],[0,k]].forEach(([l,g],j)=>{c[z+j*3]=l;c[z+j*3+1]=g;c[z+j*3+2]=w/20})}pr={v,k}}}
   // 맨홀, 빗물받이, 점자블록
   if(e.hw>=6){for(let s=a+rr(12,30);s<b-12;s+=rr(26,58)){const o=(sr()<.5?-1:1)*(.3+(floor(sr()*e.n)+.5)*e.lw+rr(-.5,.5));iron(e,s,o,.92,.92,0)}if(!e.br)for(const q of[-1,1]){for(let s=a+10;s<b-8;s+=21)iron(e,s,q*(w-.28),.95,.42,1);const o=q*(w+e.sw*.46),W=.3;let pr=null;for(let s=max(0,a-1);s<=min(e.L,b+1);s+=3){const p=at(e,s),y=roadY(e,s)+.2,f=g=>[p.x-p.tz*(o+g),y,p.z+p.tx*(o+g)],v=[f(-W),f(W)];if(pr){chunk(v[0][0],v[0][2]);B.tac.poly([pr[0],pr[1],v[1],v[0]],[0,1,0],col(0xffffff),[[pr.s/.6,0],[pr.s/.6,1],[s/.6,1],[s/.6,0]])}pr=v;pr.s=s}}}
-  strip(e,a+6,b-6,-.24,-.1,.045,'mark',LY);strip(e,a+6,b-6,.1,.24,.045,'mark',LY);
+  if(!e.ow)strip(e,a+6,b-6,-.24,-.1,.045,'mark',LY);if(!e.ow)strip(e,a+6,b-6,.1,.24,.045,'mark',LY);
   for(const q of[-1,1]){strip(e,a+2,b-2,q*(w-.5),q*(w-.38),.045,'mark',LW);for(let i=1;i<e.n;i++){const o=.3+i*e.lw,bus=e.bz?i==1:e.n>3&&i==e.n-1,S=q>0?[a+6,b-28]:[a+28,b-6],Z=q>0?[b-28,b-6]:[a+6,a+28];if(bus)for(const u of[-.16,.16])strip(e,S[0],S[1],q*o+u-.06,q*o+u+.06,.045,'mark',LB);else for(let s=S[0]+2;s<S[1]-4;s+=8)strip(e,s,s+3.6,q*o-.075,q*o+.075,.045,'mark',LW);if(Z[1]-Z[0]>1&&b-a>50)strip(e,Z[0],Z[1],q*o-.075,q*o+.075,.045,'mark',LW)}if(e.n>3)for(let s=a+45;s<b-40;s+=60)decal(e,s,q*(.3+(e.bz?.5:e.n-.5)*e.lw),2,8,5,q)
     // 보도와 연석
     for(let s=0;s<e.L-.01;){const st=s<a+12||s>b-14?1.5:3,s1=min(e.L,s+st),m=(s+s1)/2;for(const[o0,o1]of[[0,e.sw/2],[e.sw/2,e.sw]]){const p=off(e,m,q*(w+(o0+o1)/2));if(inAs(p[0],p[1],e))continue;strip(e,s,s1,q*(w+o0),q*(w+o1),.19,'walk',e.br?0xb9b4ab:0xcfc6b8,4,st);
         if(!o0||e.br){const u=at(e,s),v=at(e,s1),f=(p,o,y)=>[p.x-p.tz*o,y,p.z+p.tx*o],y0=roadY(e,s),y1=roadY(e,s1);if(!o0)B.flat.poly([f(u,q*w,y0-.05),f(v,q*w,y1-.05),f(v,q*w,y1+.19),f(u,q*w,y0+.19)],[u.tz*q,0,-u.tx*q],col(0xd9d5cc))}
         if(o1==e.sw){const u=at(e,s),v=at(e,s1),f=(p,y)=>[p.x-p.tz*q*(w+o1),y,p.z+p.tx*q*(w+o1)],y0=roadY(e,s),y1=roadY(e,s1);B.flat.poly([f(u,y0-1.6),f(v,y1-1.6),f(v,y1+.19),f(u,y0+.19)],[-u.tz*q,0,u.tx*q],col(e.br?0xe6e2d8:0x9b948a))}}s=s1}}
   // 교차로: 횡단보도, 정지선, 신호등
-  for(const f of[0,1]){const n=f?e.b:e.a,j=f?e.j1:e.j0;if(n.e.length<3)continue;const S=d=>f?e.L-j-d:j+d,dr=f?1:-1;const s2=(d0,d1,o0,o1)=>strip(e,min(S(d0),S(d1)),max(S(d0),S(d1)),o0,o1,.05,'mark',LW);
+  for(const f of[0,1]){const n=f?e.b:e.a,j=f?e.j1:e.j0;if(n.e.length<3||n.rot)continue;const S=d=>f?e.L-j-d:j+d,dr=f?1:-1;const s2=(d0,d1,o0,o1)=>strip(e,min(S(d0),S(d1)),max(S(d0),S(d1)),o0,o1,.05,'mark',LW);
     for(let o=-w+.7;o<w-.6;o+=1.15)s2(1,4.2,o,o+.6);s2(6,6.5,dr>0?.4:-w+.5,dr>0?w-.5:-.4);
     if(e.n>1&&e.L-e.j0-e.j1>44){const pe=at(e,f?e.L:0),hh=atan2(pe.tx*dr,pe.tz*dr),X=[0,0,0];for(const k of n.e){if(k==e.i)continue;const o=E[k],F=o.a===n,t=at(o,F?14:o.L-14),g=ang(atan2(t.x-n.x,t.z-n.z)-hh);X[abs(g)<.6?0:g>0?1:2]=1}
       for(let i=0;i<e.n;i++){let c=i==0&&X[1]?(e.n==2&&X[0]?3:1):i==e.n-1&&X[2]?(X[0]?4:2):X[0]?0:i<e.n/2&&X[1]?1:X[2]?2:1;for(const d of e.L-e.j0-e.j1>95?[13,33]:[13])decal(e,S(d),dr*(.3+(i+.5)*e.lw),2.1,5,c,dr)}}
@@ -44,5 +44,5 @@ for(const e of E){const w=e.hw,a=e.j0,b=e.L-e.j1,big=w>=9;
       B.flat.box(0,7.3,1.2,.13,.13,2.6,0x4b5054);B.neon.box(0,7.18,2.3,.34,.1,.9,0xffe3b0);XF=null;const g=off(e,s,q*(w-3));if(!e.el)drape(g[0],g[1],e.n>3?27:19,HQ?0xffd2a0:0xffb765)}
     else if(!e.br&&!mt)tree(x,z,.95,sr()<.62?0:1)}
 }
-for(const k in ND){const n=ND[k],r=max(...n.e.map(i=>E[i].hw))+(n.e.length>2?3.4:0),c=col(0xffffff),y=n.y+.02;chunk(n.x,n.z);const v=[];for(let i=0;i<20;i++){const a=i/20*6.2832;v.push([n.x+cos(a)*r,y,n.z+sin(a)*r])}B.road.poly(v,[0,1,0],new T.Color(.5,0,.5),wuv(v,8))}
+for(const k in ND){const n=ND[k],r=max(...n.e.map(i=>E[i].hw))+(n.e.length>2&&!n.rot?3.4:0),c=col(0xffffff),y=n.y+.02;chunk(n.x,n.z);const v=[];for(let i=0;i<20;i++){const a=i/20*6.2832;v.push([n.x+cos(a)*r,y,n.z+sin(a)*r])}B.road.poly(v,[0,1,0],new T.Color(.5,0,.5),wuv(v,8))}
 

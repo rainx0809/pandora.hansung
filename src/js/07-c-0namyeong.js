@@ -1,10 +1,10 @@
 /* ───────── 남영동: 지상으로 달리는 1호선과 남영역, 남영삼거리 ─────────  (07-buildings.js의 블록이 이어진다)
    옹벽을 쌓은 둑 위로 경부선과 1호선이 지나고, 원효로·갈월동지하차도·백범로는 연두색 판형 철교 밑으로 빠져나간다.
    남영역은 두 선로 사이의 섬 승강장이고, 원효로 철교 밑 입구에서 계단으로 바로 올라간다(실제와 같다).
-   자리는 OpenStreetMap과 사용자가 준 지도·거리 사진을 따랐다. 선로 수는 넷으로 줄였고, 양 끝은 굴로 막았다.
+   실제 철길은 한강대로에서 떨어져 있지만, 사용자 요청으로 한강대로 서쪽 보도에 나란히 붙였다. 선로 수는 넷으로 줄였고, 양 끝은 굴로 막았다.
    GNY: 당산철교(GDS)와 같은 가짜 길. 로컬 좌표는 x 동쪽 +, z 남쪽(용산 쪽) + */
 window.NYG={};
-{const GNY=(()=>{const q=spline([[-331,428],[-322,455],[-311,490],[-305,530],[-304.5,570],[-304.5,620],[-307,650],[-315,676],[-329,700]],3)[0];let L=0;for(let i=1;i<q.length;i++)L+=hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);const n=q.length,ds=L/(n-1);
+{const GNY=(()=>{const R=(a,b)=>E.find(e=>e.nm=='한강대로'&&e.a===ND[a]&&e.b===ND[b]),[r1,r2,r3]=[R('sta','smg'),R('smg','nyE'),R('nyE','smk')],W=(e,s)=>off(e,s,e.hw+e.sw+13.2).slice(0,2),q=spline([W(r1,r1.L-66),W(r1,r1.L-34),W(r2,8),W(r2,r2.L*.4),W(r2,r2.L*.75),W(r3,4),W(r3,34),W(r3,62),W(r3,88)],3)[0];let L=0;for(let i=1;i<q.length;i++)L+=hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);const n=q.length,ds=L/(n-1);
   const top=(()=>{let m=0;q.forEach(([x,z])=>{const r=nearRoad(x,z,e=>!e.el);if(r.d<r.e.hw+12)m=max(m,roadY(r.e,r.s)+6.1)});return m})();return{q,ds,L,yp:q.map(()=>top),hw:0,nm:'경부선',j0:0,j1:0,a:{y:top},b:{y:top}}})();
  const e=GNY,L=e.L,Y=e.yp[0],HW=11.2,P=(s,x,y)=>{const p=off(e,clamp(s,0,L),-x);return[p[0],y,p[1]]},sAt=(X,Z)=>{let b=0,d=1e9;e.q.forEach((q,i)=>{const k=hypot(q[0]-X,q[1]-Z);if(k<d){d=k;b=i*e.ds}});return b},
   pt=s=>{const p=at(e,clamp(s,0,L));setP(p.x,Y,p.z,atan2(p.tx,p.tz));return p},
@@ -12,7 +12,7 @@ window.NYG={};
  // 여기 로컬 x는 setP의 오른쪽 = 동쪽
  // ── 다리 구간 찾기 ──
  const isR=s=>{for(let x=-11;x<=11;x+=2){const p=P(s,x,0);if(GK[gi(p[0],p[2])])return 1}return 0},SP=[];{let a=-1;for(let s=14;s<L-14;s+=.5){const r=isR(s);if(r&&a<0)a=s;if(!r&&a>=0){SP.push([a-.8,s+.8]);a=-1}}}
- const inB=s=>SP.find(b=>s>=b[0]&&s<=b[1]),B1=SP.reduce((m,b)=>{const k=sAt(-304.5,568);return abs((b[0]+b[1])/2-k)<abs((m[0]+m[1])/2-k)?b:m},SP[0]),S0=B1[1],SL=15.5,S1=S0+1+SL,S2=(SP.find(b=>b[0]>S1+10)||[L-20])[0]-2.5,g0=(()=>{const p=at(e,S0+1);return max(hgt(p.x,p.z),3.6)})();
+ const inB=s=>SP.find(b=>s>=b[0]&&s<=b[1]),B1=SP.reduce((m,b)=>{const k=sAt(ND.nyE.x-32,ND.nyE.z);return abs((b[0]+b[1])/2-k)<abs((m[0]+m[1])/2-k)?b:m},SP[0]),S0=B1[1],SL=15.5,S1=S0+1+SL,S2=(SP.find(b=>b[0]>S1+10)||[L-20])[0]-2.5,g0=(()=>{const p=at(e,S0+1);return max(hgt(p.x,p.z),3.6)})();
  Object.assign(NYG,{e,Y,S0,S1,S2,B1,SP,P,g0});
  // ── 둑: 흙을 채우고 옹벽을 두른다 ──
  const seg=(s,t)=>{const a=at(e,s),n=[a.tz,0,-a.tx],stair=s>S0-.1&&s<S0+1+SL,Q=(x,y0,y1,nn,c,m,k)=>{const A=P(s,x,y0),b=P(t,x,y0),c1=P(t,x,y1),d=P(s,x,y1);face([A,b,c1,d],nn,c,m,[[s/k,y0/k],[t/k,y0/k],[t/k,y1/k],[s/k,y1/k]])},U=(x0,x1,y,c,m='flat')=>face([P(s,x0,y),P(t,x0,y),P(t,x1,y),P(s,x1,y)],[0,1,0],c,m);
