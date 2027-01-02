@@ -9,7 +9,7 @@ const saveOpt=()=>{try{localStorage.setItem('pandora-opt',JSON.stringify(opt))}c
 function setOpt(s){Object.assign(opt,s);saveOpt();mute=!opt.vol;if(ac){mast.gain.setTargetAtTime(.55*opt.vol/100,ac.currentTime,.03);fxB.gain.setTargetAtTime(opt.fx/100,ac.currentTime,.03)}menuSync();M3.sync()}
 // 설정: [이름, 설명, 종류, 값 읽기, 값 쓰기, 선택지]
 const SETS=[['게임',[['운전 도움','쉽고 안 미끄러지는 운전. 끄면 사실적인 물리','sw',()=>opt.easy,v=>setOpt({easy:v})],['영화 연출','장면 카메라, 슬로 모션, 배경 음악','sw',()=>opt.cin,v=>setOpt({cin:v})],['거리 사건','돌아다닐 때 날치기, 레이스, 추격전이 벌어집니다','sw',()=>opt.ev,v=>setOpt({ev:v})]]],
- ['시간과 날씨',[['시간','고르면 그 시간에 머뭅니다. 임무 중에는 이야기의 시간을 따릅니다','ch',()=>opt.tm|0,v=>setSky({tm:v}),['자동',...TMS.map(t=>t[0])]],['날씨','기본은 맑은 날씨입니다. 임무 중에는 이야기의 날씨를 따릅니다','ch',()=>opt.wx|0,v=>setSky({wx:v}),WXS]]],
+ ['시간과 날씨',[['시간','고르면 그 시간에 머뭅니다. 자동이면 시간이 흐르고, 임무는 이야기의 시간을 따릅니다','ch',()=>opt.tm|0,v=>setSky({tm:v}),['자동',...TMS.map(t=>t[0])]],['날씨','기본은 맑은 날씨이고, 임무는 이야기의 날씨를 따릅니다','ch',()=>opt.wx|0,v=>setSky({wx:v}),WXS]]],
  ['화면',[['구석 지도','돌아다닐 때 보이는 지도','ch',()=>opt.m3|0,v=>setOpt({m3:v}),['2D','3D','3D 크게']],...(HQ?[['그래픽','버벅거리면 낮춰 보세요','ch',()=>gfx.q,v=>setGfx({q:v}),['낮음','보통','높음','최상']],['모션 블러','빠르게 달릴 때 번지는 효과','sw',()=>gfx.mb,v=>setGfx({mb:v})]]:[]),['시점 감도','화면이 돌아가는 빠르기','rg',()=>opt.sens,v=>setOpt({sens:v}),[30,250]],['위아래 반전','시점의 위아래를 뒤집습니다','sw',()=>opt.inv,v=>setOpt({inv:v})]]],
  ['소리',[['전체 소리','','rg',()=>opt.vol,v=>setOpt({vol:v}),[0,100]],['음악','라디오와 배경 음악','rg',()=>opt.mus,v=>setOpt({mus:v}),[0,100]],['효과음','차, 발소리, 비와 새소리 같은 주변 소리','rg',()=>opt.fx,v=>setOpt({fx:v}),[0,100]]]]];
 const syncs=[];const menuSync=()=>syncs.forEach(f=>f());

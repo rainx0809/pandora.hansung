@@ -413,7 +413,7 @@ await new Promise(r=>setTimeout(r,60));
 {
 /* ───────── 기본 도구 ───────── */
 const $=i=>document.getElementById(i),T=THREE,{sin,cos,abs,min,max,PI,hypot,floor,sqrt,atan2,exp}=Math;
-const VER='9.99';   // 게임 버전: 올릴 때마다 바꾼다. 메뉴 아래에 표시된다
+const VER='10.0';   // 게임 버전: 올릴 때마다 바꾼다. 메뉴 아래에 표시된다
 const MX=4088,MZ=3328,DX=377,DZ=820;   // 도시 반폭 (동서, 남북)과 가운데 맞춤. 축척은 약 1:4.3
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ang=a=>atan2(sin(a),cos(a));
 let seed=20;const sr=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -9516,19 +9516,21 @@ function pass(v,p,big){const t=ac.currentTime,s=ac.createBufferSource(),f=ac.cre
 document.addEventListener('click',e=>{if(ac&&!mute&&e.target.closest&&e.target.closest('#menu button,#fon button,#cutop button')){const t=ac.currentTime;fxN.ui=(fxN.ui||0)+1;noise(t,.025,.09,2600,'bandpass');note(880,t,.05,.03,'sine')}},true);
 /* ───────── 시간과 날씨 고르기 ─────────
    설정에서 고른 시간(opt.tm)과 날씨(opt.wx)를 지킨다. 0은 자동, 기본.
-   임무와 컷신은 이야기의 시간과 날씨를 쓰고, 끝나면 고른 것으로 돌아온다 */
+   고른 것은 임무 중에도 지킨다. 자동과 기본이면 임무는 이야기의 시간과 날씨를 쓴다. 컷신은 늘 이야기를 따른다 */
 const TMS=[['아침',8],['낮',13],['노을',18.2],['밤',22]],WXS=['기본','맑음','흐림','비','안개','눈'];
 let skySnap=true;
-function setSky(o){const w=opt.wx;setOpt(o);skySnap=true;envT=0;if(!mis&&w&&!opt.wx)rain=0}
+function setSky(o){const w=opt.wx;setOpt(o);skySnap=true;envT=0;if(w&&!opt.wx)rain=mis?mis.m.rain||0:0;
+  // 메뉴를 연 채로도 바로 보이게 한 장 그린다
+  if(started&&paused&&!cutQ&&!cine){skyStep(.001);rainT=rain;rainStep(.001);light();if(post&&postOn)post.draw(.016);else ren.render(scene,cam)}}
 const wxName=()=>rainT>.4?'비':wxC.s>.4?'눈':wxC.f>.4?'안개':wxC.c>.4?'흐림':tod>19||tod<6?'맑은 밤':'맑음';
 // 눈: 비와 같은 자리를 천천히 떨어진다
 const SN=touch?1000:5200,sg0=new T.BufferGeometry(),sp0=new Float32Array(SN*3);sg0.setAttribute('position',new T.BufferAttribute(sp0,3));
 const snowM=new T.Points(sg0,new T.PointsMaterial({map:tex((()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');const q=g.createRadialGradient(16,16,1,16,16,15);q.addColorStop(0,'#fff');q.addColorStop(.5,'#ffffffc0');q.addColorStop(1,'#ffffff00');g.fillStyle=q;g.fillRect(0,0,32,32);return c})()),color:0xffffff,size:.15,transparent:true,depthWrite:false,fog:false}));
 snowM.frustumCulled=false;snowM.visible=false;scene.add(snowM);const sd0=Array.from({length:SN},()=>[Math.random()*50,Math.random()*26,Math.random()*50,Math.random()*6.28]);
-function skyStep(dt){const fr=started&&!mis,w=fr?opt.wx|0:0,k=1-exp(-dt*1.2),t=TMS[(opt.tm|0)-1];
+function skyStep(dt){const fr=started,w=fr?opt.wx|0:0,k=1-exp(-dt*1.2),t=TMS[(opt.tm|0)-1];
   if(fr&&t){const d=((t[1]-tod+36)%24)-12;if(skySnap)tod=t[1];else tod=(tod+clamp(d,-4*dt,4*dt)+24)%24}
   if(w)rain=w==3?1:0;
-  const C={c:w==2?1:0,f:w==4?1:0,s:w==5?1:0};for(const n in C)wxC[n]=abs(C[n]-wxC[n])<.004?C[n]:lerp(wxC[n],C[n],k);if(started)skySnap=false;
+  const C={c:w==2?1:0,f:w==4?1:0,s:w==5?1:0};for(const n in C)wxC[n]=skySnap||abs(C[n]-wxC[n])<.004?C[n]:lerp(wxC[n],C[n],k);if(started)skySnap=false;
   snowM.visible=wxC.s>.05&&!indoor()&&!aloft()&&!SW.on;if(!snowM.visible)return;
   // 알갱이는 세상에 붙어 있고 보는 곳 둘레 30m 안에서 되풀이된다
   const c=cam.position,wr=(v,o,n)=>o+((v-o)%n+n)%n;snowM.material.opacity=.9*wxC.s;snowM.material.color.setScalar(lerp(1,.55,night));
@@ -9795,7 +9797,7 @@ const saveOpt=()=>{try{localStorage.setItem('pandora-opt',JSON.stringify(opt))}c
 function setOpt(s){Object.assign(opt,s);saveOpt();mute=!opt.vol;if(ac){mast.gain.setTargetAtTime(.55*opt.vol/100,ac.currentTime,.03);fxB.gain.setTargetAtTime(opt.fx/100,ac.currentTime,.03)}menuSync();M3.sync()}
 // 설정: [이름, 설명, 종류, 값 읽기, 값 쓰기, 선택지]
 const SETS=[['게임',[['운전 도움','쉽고 안 미끄러지는 운전. 끄면 사실적인 물리','sw',()=>opt.easy,v=>setOpt({easy:v})],['영화 연출','장면 카메라, 슬로 모션, 배경 음악','sw',()=>opt.cin,v=>setOpt({cin:v})],['거리 사건','돌아다닐 때 날치기, 레이스, 추격전이 벌어집니다','sw',()=>opt.ev,v=>setOpt({ev:v})]]],
- ['시간과 날씨',[['시간','고르면 그 시간에 머뭅니다. 임무 중에는 이야기의 시간을 따릅니다','ch',()=>opt.tm|0,v=>setSky({tm:v}),['자동',...TMS.map(t=>t[0])]],['날씨','기본은 맑은 날씨입니다. 임무 중에는 이야기의 날씨를 따릅니다','ch',()=>opt.wx|0,v=>setSky({wx:v}),WXS]]],
+ ['시간과 날씨',[['시간','고르면 그 시간에 머뭅니다. 자동이면 시간이 흐르고, 임무는 이야기의 시간을 따릅니다','ch',()=>opt.tm|0,v=>setSky({tm:v}),['자동',...TMS.map(t=>t[0])]],['날씨','기본은 맑은 날씨이고, 임무는 이야기의 날씨를 따릅니다','ch',()=>opt.wx|0,v=>setSky({wx:v}),WXS]]],
  ['화면',[['구석 지도','돌아다닐 때 보이는 지도','ch',()=>opt.m3|0,v=>setOpt({m3:v}),['2D','3D','3D 크게']],...(HQ?[['그래픽','버벅거리면 낮춰 보세요','ch',()=>gfx.q,v=>setGfx({q:v}),['낮음','보통','높음','최상']],['모션 블러','빠르게 달릴 때 번지는 효과','sw',()=>gfx.mb,v=>setGfx({mb:v})]]:[]),['시점 감도','화면이 돌아가는 빠르기','rg',()=>opt.sens,v=>setOpt({sens:v}),[30,250]],['위아래 반전','시점의 위아래를 뒤집습니다','sw',()=>opt.inv,v=>setOpt({inv:v})]]],
  ['소리',[['전체 소리','','rg',()=>opt.vol,v=>setOpt({vol:v}),[0,100]],['음악','라디오와 배경 음악','rg',()=>opt.mus,v=>setOpt({mus:v}),[0,100]],['효과음','차, 발소리, 비와 새소리 같은 주변 소리','rg',()=>opt.fx,v=>setOpt({fx:v}),[0,100]]]]];
 const syncs=[];const menuSync=()=>syncs.forEach(f=>f());
