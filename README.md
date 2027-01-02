@@ -150,6 +150,7 @@ node build.mjs
 | 당산철교와 당산역, 2호선 전동차 | `src/js/06b2-dangsan.js`, `src/js/07-c-dangsan.js` |
 | 63빌딩(금빛 탑, 별관 미술관, 전망층) | `src/js/07-b2-63.js` |
 | 한국외대 서울캠퍼스와 이문동(길, 골목, 아파트) | `src/js/06e-hufs.js`, `07-c-hufs.js` |
+| 서울대 정문 둘레: 숲과 산자락, 광장, 안쪽 삼거리와 정산소 | `src/js/07-d-snu-gate.js`, '샤' 구조물은 `07-campus.js` |
 | 서강대 정문과 로터리, 알바트로스탑, 캠퍼스 앞 터 비우기 | `src/js/07-d-sogang-gate.js`, 건물은 `07-campus2.js` |
 | 불광천: 응암역에서 홍제천까지, 벚나무 길과 걷는 다리, 수변무대 | `src/js/06d-hongje.js`(자리, 높이), `07-c-bulgwang.js`(그림) |
 | 홍제천, 백련시장 | `src/js/06d-hongje.js`, `07-c-hongje.js`, `07-c-baekryeon.js` |
