@@ -3,7 +3,7 @@
    e.ps 사람, e.ms 물건은 끝나면 evClean이 치운다. 사람은 role 'evt'이고 p.to(갈 곳), p.v1(빠르기)대로 움직인다 */
 const evDs=(a,b,c,d)=>hypot(a-c,b-d),evM=v=>Math.round(v)+'m',evS=e=>Math.ceil(e.t)+'초';
 // 둘레 인도의 한 자리
-function evSide(lo,hi){for(let n=0;n<160;n++){const e=pick(E);if(e.br||e.el||e.hw<6||e.L<40)continue;const q=spot(e,rr2(e.j0+8,e.L-e.j1-8),Math.random()<.5?1:-1),d=evDs(q.x,q.z,P.x,P.z);if(d>lo&&d<hi&&abs(hgt(q.x,q.z)-P.gy)<8)return q}return null}
+function evSide(lo,hi){for(let n=0;n<160;n++){const e=pick(E);if(e.br||e.el||(e.xp||e.rp)||e.hw<6||e.L<40)continue;const q=spot(e,rr2(e.j0+8,e.L-e.j1-8),Math.random()<.5?1:-1),d=evDs(q.x,q.z,P.x,P.z);if(d>lo&&d<hi&&abs(hgt(q.x,q.z)-P.gy)<8)return q}return null}
 // 일이 끝난 사람은 제 갈 길을 가다가 멀어지면 사라진다
 const evOld=[];function evSweep(){for(const p of[...evOld])if(!peds.includes(p))evOld.splice(evOld.indexOf(p),1);else if(near(p)>70){evOld.splice(evOld.indexOf(p),1);rmPed(p)}}
 const evPed=(x,z,look)=>mkPed('evt',x,z,look||pick(LOOKS)),evSay=(p,t)=>say3(p,t);

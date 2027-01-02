@@ -23,7 +23,7 @@ function gasStations(){const W=27,D=19,MT=[];
   // 가격 표지탑
   F.box(pm,0,D/2-.5,2.7,7.2,.5,0xd9dcdc);F.box(pm,7.2,D/2-.5,2.8,.3,.6,c);addCol(pm,D/2-.5,2.7,.5,7.4);B.glow.flat(pm,.12,D/2,6,5,0xffe0b0)};
  const tube2=(x,z)=>{for(let k=0;k<4;k++)B.flat.box(x,.42+abs(k-1.5)*.1,z,.045,.2,.045,0x1b1d20)};
- const ok=e=>!(e.br||e.el||e.hw<6||e.hw==5),put=(e,s,q)=>{const rd=e.hw+e.sw,[x,z,p]=off(e,s,q*(rd+.9+D/2)),ry=atan2(p.tz*q,-p.tx*q),f=free(x,z,W+1,D+1,ry);if(!f||f[1]-f[0]>2.4||hill(x,z)>5)return 0;const S=sin(ry),K=cos(ry),W2=(u,v)=>[x+u*K+v*S,z-u*S+v*K],ln=e.sw+.9;
+ const ok=e=>!((e.xp||e.rp)||e.br||e.el||e.hw<6||e.hw==5),put=(e,s,q)=>{const rd=e.hw+e.sw,[x,z,p]=off(e,s,q*(rd+.9+D/2)),ry=atan2(p.tz*q,-p.tx*q),f=free(x,z,W+1,D+1,ry);if(!f||f[1]-f[0]>2.4||hill(x,z)>5)return 0;const S=sin(ry),K=cos(ry),W2=(u,v)=>[x+u*K+v*S,z-u*S+v*K],ln=e.sw+.9;
   // 가로수와 가로등 사이로 들머리 두 곳을 찾는다
   const op=c=>{for(let u=-3;u<=3;u+=1)for(let v=D/2-.5;v<D/2+ln+1;v+=.5){const[a,b]=W2(c+u,v);if(solid(a,b,hgt(a,b)+.8))return 0}for(const v of[D/2+1,D/2+ln]){const[a,b]=W2(c,v);if(cellAt(a,b).some(o=>hypot(o.x-a,o.z-b)<2.9&&max(o.a,o.b)<1))return 0}return 1},L=[9.8,9,8.2,7.4,6.6,5.8],c1=L.find(c=>op(-c)),c2=c1&&L.find(op);if(!c2)return 0;
   {const[a,b]=W2(0,D/2+ln/2);for(const k in ENT)if(hypot(ENT[k].x-a,ENT[k].z-b)<16)return 0;if(STP.some(t=>hypot(t.x-a,t.z-b)<15))return 0}

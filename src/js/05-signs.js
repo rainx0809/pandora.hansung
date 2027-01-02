@@ -48,7 +48,7 @@ function placeSigns(){for(const e of E)for(const f of[0,1]){const n=f?e.b:e.a,dr
   const it=[];{const[,,p]=off(e,S(J+24),0),h=atan2(p.tx*dr,p.tz*dr);for(const k of n.e){if(k==e.i)continue;const o=E[k],F=o.a===n,q=at(o,F?14:o.L-14);it.push([ang(atan2(q.x-n.x,q.z-n.z)-h),(F?o.b:o.a).n,o.nm])}}
   const pk=(c,m)=>it.filter(q=>abs(q[0]-c)<m).sort((a,b)=>abs(a[0]-c)-abs(b[0]-c))[0],u=pk(0,.62),l=it.filter(q=>q!==u&&q[0]>0).sort((a,b)=>abs(a[0]-1.57)-abs(b[0]-1.57))[0],r=it.filter(q=>q!==u&&q[0]<0).sort((a,b)=>abs(a[0]+1.57)-abs(b[0]+1.57))[0],cr=(l||r||[])[2];
   if(e.hw>=8&&e.L>=90&&(HQ||e.hw>=10)){const s=S(J+24),[x,z,p]=off(e,s,dr*(e.hw+.6));guideSign(x,roadY(e,s),z,atan2(p.tx*dr,p.tz*dr)+PI,e.n>3?7.8:5.8,{u:u&&u[1],l:l&&l[1],r:r&&r[1],n:cr&&cr!=e.nm?cr:e.nm,d:e.n>3?Math.round((J+24)/10)*10||10:0})}
-  if(e.br||e.el||e.hw<6)continue;
+  if(e.br||e.el||(e.xp||e.rp)||e.hw<6)continue;
   // 모퉁이 도로명판
   {const s=S(J+1.2),[x,z,p]=off(e,s,-dr*(e.hw+1.5));if(!inAs(x,z,e,.6)){const q=(l||r);nameSign(x,roadY(e,s)+.12,z,[[e.nm,atan2(p.tx*dr,p.tz*dr)+PI],...(q&&q[2]&&q[2]!=e.nm?[[q[2],atan2(p.tx*dr,p.tz*dr)+(l?1:-1)*PI/2+PI]]:[])])}}
   if(!HQ&&e.hw<8||e.L<70)continue;

@@ -25,7 +25,7 @@ function lots(){const TY2=[[27,20,2],[19.5,13.5,1]];
   const y=max(.8,roadY(e,s)+.16);level(x,z,w+1,d+1,ry,y);claim(x,z,w,d,ry);const L={x,z,ry,w,d,y,n:nm,st:[]},n=floor((w-1.2)/2.75),o=-(n-1)/2*2.75;
   for(const r of rows>1?[-1,1]:[-1])for(let i=0;i<n;i++){const u=o+i*2.75;if(r>0&&abs(u)<5.6)continue;const[a,b]=W2(u,r*(d/2-3.2));L.st.push([a,b,ry+(r>0?0:PI)])}
   later(x,z,ry,y,()=>draw(w,d,rows,ln,y));if(rows>1&&dis(x,z)=='o'){const[a,b]=W2(0,-d/2-5);if(free(a,b,9,8.4,ry)){claim(a,b,9,8.4,ry);later(a,b,ry,y,tower)}}PKL.push(L);return 1};
- const far=(x,z,r)=>!PKL.some(l=>abs(l.x-x)<r&&hypot(l.x-x,l.z-z)<r),ok=e=>!(e.br||e.el||e.hw<6||e.hw==5);
+ const far=(x,z,r)=>!PKL.some(l=>abs(l.x-x)<r&&hypot(l.x-x,l.z-z)<r),ok=e=>!((e.xp||e.rp)||e.br||e.el||e.hw<6||e.hw==5);
  for(const[n,x,z]of LMK){if(!far(x,z,110))continue;const C=[];for(const e of E)if(ok(e))for(let s=e.j0+18;s<e.L-e.j1-18;s+=6){const p=at(e,s),d=hypot(p.x-x,p.z-z);if(d<125)for(const q of[-1,1])C.push([d,e,s,q])}C.sort((a,b)=>a[0]-b[0]);let h=0;for(const T of TY2){for(const[,e,s,q]of C)if(put(e,s,q,n.replace(/ .*/,'')+' 주차장',T)){h=1;break}if(h)break}}
  for(const e of E)if(ok(e))for(let s=e.j0+24;s<e.L-e.j1-24;s+=9){const p=at(e,s);if(!far(p.x,p.z,210))continue;for(const q of[1,-1])if(put(e,s,q,(e.nm||guOf(p.x,p.z))+' 공영주차장',TY2[0])||put(e,s,q,(e.nm||guOf(p.x,p.z))+' 공영주차장',TY2[1]))break}}
 const pkAt=(x,z)=>PKL.find(l=>{const a=x-l.x,b=z-l.z;return abs(a)<36&&abs(b)<36&&abs(a*cos(l.ry)-b*sin(l.ry))<l.w/2&&abs(a*sin(l.ry)+b*cos(l.ry))<l.d/2});
