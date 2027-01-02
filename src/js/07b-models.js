@@ -76,7 +76,7 @@ Object.assign(BODY,{taxi:BODY.sedan,cop:BODY.sedan});
 const CAB={belt:[[-1,1.14],[0,1.13],[.5,1.1],[.88,1.0],[1,.86]],roof:[[-.99,1.12],[-.965,1.8],[-.8,1.97],[.05,1.98],[.4,1.88],[.93,1.02]],A:.36,C:-9,pil:[[-.66,-.58]],g0:.9,gt:.76,y0:.4,sq:.25,door:[-.58,.6],hip:.98,cab:1};
 BODY.truck={...CAB,L:1.8,oz:1.7,wz:[-.1]};BODY.tow={...CAB,L:1.95,oz:2.02,wz:[-.16]};BODY.bus.door=[.768,.915];BODY.bus.hip=1.22;BODY.bus.sg=2.74;BODY.bus.sq=.25;
 // BS: 버스 모양인 차, BL: 중앙차로 정류장에 서는 노선버스
-const BS={bus:1,ebus:1,sbus:1,dbus:1,mbus:1,tbus:1,gbus:1},BL={bus:1,ebus:1,sbus:1,dbus:1};
+const BS={bus:1,ebus:1,sbus:1,dbus:1,mbus:1,tbus:1,gbus:1,xbus:1},BL={bus:1,ebus:1,sbus:1,dbus:1};
 const wheelZ=(t,L)=>BODY[t].wz||(BS[t]?[L*.327,-L*.288]:[L*.31,-L*.31]);
 // 실내 배치: 문, 좌석, 운전대 위치. 모형과 사람 자세가 함께 쓴다
 const cabC={};
@@ -177,6 +177,7 @@ const colC=new Map(),colOf=c=>{if(!colC.has(c))colC.set(c,col(c));return colC.ge
 // 화면 밖의 차와 사람은 그리지 않는다. 가까운 것은 그림자가 보이므로 남긴다
 const frM=new T.Matrix4(),frF=new T.Frustum(),frS=new T.Sphere();const inEye=(x,y,z,r,n)=>{const d=hypot(x-cam.position.x,z-cam.position.z);if(d<n)return true;frS.center.set(x,y,z);frS.radius=r;return frF.intersectsSphere(frS)};
 function syncInst(){cam.updateMatrixWorld();frM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);frF.setFromProjectionMatrix(frM);poolStart();skinStart();for(const c of cars){const own=c===P.car;if(own||c.dgs||c.da>.002)setSolo(c,own);else if(c.solo)dropSolo(c);if(!c.g.visible)continue;if(!own&&!inEye(c.x,c.y+1,c.z,c.s.L*.7+1,26))continue;c.g.updateMatrixWorld(true);const d=hypot(c.x-cam.position.x,c.z-cam.position.z),hi=d<LODD?1:0;if(!c.solo)for(const p of carParts(c.t,c.col,hi))put3(pool(p.g,p.mt||p.tx?p.mt||txMat(p.tx,null,0,p.k):CM_[p.m],24,!noSh(p.m)),(p.s=='st'?c.steer:c.body).matrixWorld,p.tx||p.m=='paint'?colOf(c.col):null);if(!own&&d<260)for(const w of c.wh)for(const q of wheelOf(c,w,hi?0:1))put3(pool(q.g,CM_[q.m],RCAR[c.t]?24:180),w.matrixWorld);if(c.rider&&d<130)putBody(c.rider);if(c.rider2&&d<130)putBody(c.rider2);if(c.npc)putBody(c.npc)}
+  coaPut();
   for(const p of peds)if(p.b.g.visible)putBody(p.b);for(const b of XB)if(b.g.visible)putBody(b);poolEnd()}
 function skinPut(b,d){skinShow(b,d);if(b.helOn){b.g.updateMatrixWorld(true);put3(pool(HELM,CM_.vpaint,8),b.hp.matrixWorld)}}
 function putBody(b){const q=b.g.parent===scene?b.g.position:null;if(q){if(!inEye(q.x,q.y+1,q.z,1.4,16))return;const d=hypot(q.x-cam.position.x,q.z-cam.position.z);if(d>(touch?90:150))return;if(b.sk)return skinPut(b,d);if(d>(touch?20:34)&&!b.helOn&&abs(b.i.rotation.x)<.25&&abs(b.lL.rotation.x)<.9&&b.kL.rotation.x<1.1){b.g.updateMatrixWorld(true);const s=b.lL.rotation.x;put3(pool(farGeo(b.look)[s>.14?0:s<-.14?2:1],CM_.cloth,24),b.i.matrixWorld);return}}if(b.sk){b.g.getWorldPosition(putBody.v);return skinPut(b,putBody.v.distanceTo(cam.position))}b.g.updateMatrixWorld(true);for(const[n,g]of b.li)put3(pool(g,CM_.cloth,24),n.matrixWorld);if(b.helOn)put3(pool(HELM,CM_.vpaint,8),b.b.matrixWorld)}

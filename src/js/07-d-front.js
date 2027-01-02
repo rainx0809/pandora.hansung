@@ -46,7 +46,6 @@ const FST={},side=(p,t,c,x=0,y=0,z=0,m='flat')=>B[m].prism(p,t,c,0,x,y,z,PI/2);`
 LG트윈타워|p|0|LG TWIN TOWERS
 여의도 국제금융타워|p|0|IFC YEOUIDO
 코엑스|p|0|COEX
-고속버스터미널|p|0|EXPRESS BUS TERMINAL
 국립서울현충원|r|s|SEOUL NATIONAL CEMETERY
 노량진 수산시장|p|a|NORYANGJIN FISH MARKET
 영등포 타임광장|p|0|TIME SQUARE

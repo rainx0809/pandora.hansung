@@ -61,11 +61,12 @@ const MORE={
  dbus:{S:{n:'이층 광역버스',L:12,w:2.5,acc:8,max:31,yaw:1.25,m:8,hp:380,cl:[0xc9352b],f:0},B:{belt:[[-1,1.18],[-.98,1.24],[.97,1.24],[1,1.14]],roof:[[-.995,1.22],[-.98,3.78],[-.93,3.95],[.9,3.95],[.965,3.74],[.992,1.22]],A:.94,C:-.96,pil:[-.72,-.42,-.12,.18,.48,.76].map(z=>[z-.012,z+.012]),g0:1.2,gt:1.16,y0:.34,hip:1.22,door:[.768,.9],sq:.25,sg:2.36},X:'dbus'},
  mbus:{S:{n:'마을버스',L:7.4,w:2.15,acc:9,max:29,yaw:1.6,m:4,hp:260,cl:[0x5aa83a],f:2},B:{belt:[[-1,1.12],[-.97,1.17],[.95,1.17],[1,1.02]],roof:[[-.995,1.16],[-.96,2.6],[-.87,2.76],[.84,2.76],[.93,2.55],[.99,1.12]],A:.88,C:-.93,pil:[-.5,-.1,.3,.64].map(z=>[z-.014,z+.014]),g0:1.03,gt:.97,y0:.32,hip:1.2,door:[.72,.86],wz:[1.95,-2.2],sq:.3,sg:2.44},X:'mbus'},
  tbus:{S:{n:'한성 관광버스',L:11.6,w:2.5,acc:9,max:35,yaw:1.3,m:7,hp:360,cl:[0xf2f1ee,0xf2f1ee,0x5a3a9a],f:1.4},B:{belt:[[-1,1.78],[-.98,1.82],[.6,1.82],[.72,1.4],[.97,1.2],[1,1.1]],roof:[[-.995,1.81],[-.965,3.26],[-.88,3.44],[.82,3.44],[.94,3.1],[.992,1.18]],A:.86,C:-.95,pil:[-.66,-.33,0,.33,.66].map(z=>[z-.008,z+.008]),g0:1.2,gt:1.13,y0:.34,hip:1.3,door:[.768,.9],sq:.4,sg:3.1,sy:1.75},X:'tbus'},
+ xbus:{S:{n:'우등 고속버스',L:11.6,w:2.5,acc:9,max:38,yaw:1.3,m:7,hp:380,cl:[0xf2f1ee,0xc8312b,0xe07a1f,0x2f6fb0,0xe9c23a],f:1},B:0,X:'xbus'},
  gbus:{S:{n:'공항 리무진',L:11.6,w:2.5,acc:9,max:35,yaw:1.3,m:7,hp:360,cl:[0xe8ecee,0x1f4f8f],f:.7},B:0,X:'gbus'}};
-{const t=(L,c)=>({...BODY.truck,L:c,oz:L/2-c/2,wz:[L*.31-L/2+c/2]});for(const k in MORE)if(MORE[k].T)MORE[k].B=t(MORE[k].S.L,MORE[k].T);MORE.gbus.B=MORE.tbus.B;MORE.sbus.B=MORE.ebus.B}
+{const t=(L,c)=>({...BODY.truck,L:c,oz:L/2-c/2,wz:[L*.31-L/2+c/2]});for(const k in MORE)if(MORE[k].T)MORE[k].B=t(MORE[k].S.L,MORE[k].T);MORE.gbus.B=MORE.xbus.B=MORE.tbus.B;MORE.sbus.B=MORE.ebus.B}
 MORE.acad.B=MORE.star.B;MORE.ambu.B=MORE.star.B;
 const INTC=[[0x6b5a48,0x2a2724],[0x3a3d42,0x1e2023],[0xb9b2a4,0x3a3734],[0x7a4a30,0x211d1b],[0x24262a,0x17181a]];
-Object.keys(MORE).forEach((k,i)=>{BODY[k]=MORE[k].B;INT[k]=INTC[i%5]});INT.rolls=[0xe8dcc0,0x3a2230];INT.lamb=[0x2a2a2c,0x141416];INT.p911=[0x7a2f22,0x1b1a1a];INT.ferr=[0xa03020,0x1b1a1a];for(const k of['ebus','sbus','dbus','mbus'])INT[k]=INT.bus;INT.tbus=[0x6a3a6a,0x3a3c44];INT.gbus=[0x8a6a4a,0x3a3734];
+Object.keys(MORE).forEach((k,i)=>{BODY[k]=MORE[k].B;INT[k]=INTC[i%5]});INT.rolls=[0xe8dcc0,0x3a2230];INT.lamb=[0x2a2a2c,0x141416];INT.p911=[0x7a2f22,0x1b1a1a];INT.ferr=[0xa03020,0x1b1a1a];for(const k of['ebus','sbus','dbus','mbus'])INT[k]=INT.bus;INT.tbus=[0x6a3a6a,0x3a3c44];INT.gbus=[0x8a6a4a,0x3a3734];INT.xbus=[0x6a2f2a,0x35302e];
 /* 차마다 다른 덧붙임. e: {b 검은 부품, c 크롬, l 등, P 차 색, K, h 반길이, w 반폭, X 짐칸 앞, t 지붕 높이, rib 옆띠} */
 const EXT={
  audi(e){for(let i=0;i<4;i++)e.c.geo(new T.TorusGeometry(.055,.011,6,18),-.135+i*.09,e.ly-.03,e.h+.088,0xe4e8ea)},
@@ -90,6 +91,6 @@ const EXT={
  ebus(e){rb(e.b,0,e.t+.14,.4,2.05,.34,e.h*1.35,0xeceff0);e.b.box(0,e.t+.0,.4,2.15,.08,e.h*1.4,0xbfc5c9);e.b.box(0,.62,e.h+.07,1.9,.36,.03,0x17191c);e.l.box(0,1.02,e.h+.06,2,.03,.04,0xdff4ff);for(const q of[-1,1]){e.b.box(q*1.02,2.66,0,.03,.0,0,0);for(let i=0;i<5;i++)e.l.box(q*(e.w*.995),.55,-1+i*.22,.02,.16-abs(i-2)*.04,.08,0x6affa0)}},
  dbus(e){const P=e.P,h=e.h;for(const q of[-1,1]){P.box(q*1.185,2.1,-.02*h,.06,.5,h*1.95,0xffffff);e.b.box(q*1.218,2.3,-.1*h,.012,.1,h*1.6,0xf4f4f2)}P.box(0,2.1,h*.975,2.36,.5,.14,0xffffff);P.box(0,2.1,-h*.985,2.36,.5,.08,0xffffff);for(const q of[-1,1])rb(e.b,q*1.42,2.35,h-.05,.18,.5,.12,0x15171a);e.b.box(0,2.12,0,2.2,.06,h*1.9,0x2a2d31);for(let i=0;i<13;i++)for(const q of[-1,1]){const z=h*.8-i*.8;rb(e.b,q*.66,2.62,z,.86,.13,.46,0x2f6f8a);rb(e.b,q*.66,2.95,z-.24,.86,.66,.12,0x2f6f8a,-.12)}},
  mbus(e){e.rib([.62,.72],0xf4f4f2);e.b.box(0,.7,-e.h-.08,1.5,.5,.03,0x3a7a24);e.b.geo(SPH,0,1.0,e.h+.07,0xf4f4f2,.14,.14,.02)},
- tbus(e){busG(e,0x5a2f9a,0xe8502e)},gbus(e){busG(e,0xf28a1e,0x1f4f8f)}};
+ tbus(e){busG(e,0x5a2f9a,0xe8502e)},gbus(e){busG(e,0xf28a1e,0x1f4f8f)},xbus(e){busG(e,0xb5bcc2,0x2a3138)}};
 // 관광버스와 공항버스: 옆구리 물결무늬와 짐칸 문
 function busG(e,a,c){const h=e.h;for(const q of[-1,1]){for(let i=0;i<26;i++){const t=i/25,z=lerp(-h*.92,h*.62,t),y=.95+.42*sin(t*3+.3),x=q*(e.w+.012);if(abs(z-h*.654)<.75||abs(z+h*.577)<.7)continue;e.b.box(x,y,z,.012,.2,h*.064,a);e.b.box(x,y-.16,z,.012,.1,h*.064,c)}for(const z of[-.2,.1,.38])e.b.box(q*(e.w+.008),.5,z*h,.01,.75,.014,0x24282c);rb(e.b,q*1.44,2.55,h+.12,.16,.62,.14,0x15171a)}e.b.box(0,.62,h+.075,1.7,.22,.03,0x17191c)}

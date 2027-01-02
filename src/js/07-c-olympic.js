@@ -36,7 +36,7 @@
    else if(i==2){cyl(r*.86,r+.3,1.8,0,H+.4,0,0x7a8588,'flat',N);cyl(r*.5,r*.8,1.3,0,H+2.2,0,0x8b9698,'flat',N);cyl(r*.2,r*.44,.7,0,H+3.5,0,0x6d777a,'flat',N)}
    else{dome(r,0,H+.4,0,0x3e464b,.3)}
    // 정문: 차양, 유리문, 전광판
-   setLocal(0,r,0,()=>{box(0,3.1,1.6,8.6,.4,4,0x5d6468);for(const s of[-3.8,3.8])box(s,-.4,3.1,.35,3.6,.35,0x8a9092);for(let k=-1;k<=1;k++)B.neon.wall(k*2.3,.2,.12,2,2.6,0,0xffeccb);B.neon.box(0,3.7,1.8,7.4,1.5,.2,[0x2f7fd0,0x8a3fe0,0xe0603a,0x20a080][i]);box(0,-.45,2.6,9,.55,5.4,0x86827a)})});
+   setLocal(0,r,0,()=>{box(0,3.1,1.6,8.6,.4,4,0x5d6468);for(const s of[-3.8,3.8])box(s,-.4,3.1,.35,3.6,.35,0x8a9092);for(let k=-1;k<=1;k++)B.neon.wall(k*2.3,.2,.12,2,2.6,0,0xffeccb);B.neon.box(0,3.5,3.5,7.4,1.5,.16,[0x2f7fd0,0x8a3fe0,0xe0603a,0x20a080][i]);box(0,-.45,2.6,9,.55,5.4,0x86827a)})});
   const sx=x+sin(ry)*(r+3.72),sz=z+cos(ry)*(r+3.72);sign(sx,Y0+4.46,sz,ry,n,1.35);LMK.push([i==1?'올림픽체조경기장 (KSPO 돔)':'올림픽공원 '+n,x+sin(ry)*(r+7),z+cos(ry)*(r+7)]);CROWD.push({x:sx+sin(ry)*3,z:sz+cos(ry)*3,s:sin(ry),c:cos(ry),a:5,b:2,n:touch?2:i==1?10:4})});
  // ── 건물 ──
  const allP=[...PA,...RO],toP=(x,z)=>{let m=1e9,q=[x,z+9];for(const r of allP)for(const p of r){const d=hypot(p[0]-x,p[1]-z);if(d>3&&d<m){m=d;q=p}}return q};

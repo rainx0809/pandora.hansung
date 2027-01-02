@@ -100,6 +100,7 @@ node build.mjs
 | 부스터, 묘기 보너스, 거리 사건 | `src/js/19c-action.js` |
 | 북한산: 실제 고도 지형, 등산로 11개 코스, 산성 성벽과 성문 | `src/js/07-c-bukhan.js`, `tools/mountain` |
 | 올림픽공원: 세계평화의문, 몽촌토성, 몽촌호와 88호수, 경기장 | `src/js/07-c-olympic.js`, `tools/olympic/bake.py` |
+| 서울고속버스터미널과 센트럴시티: 승차 홈, 박차장, 대합실, 세워 둔 고속버스 | `src/js/07-c-express.js`, `src/js/10c-coach.js` |
 | 쿠팡 송파 물류센터 (회전 램프, 층별 트럭 통로, 배송 캠프) | `src/js/07-c-coupang.js` |
 | 거리 사건 더 (손님, 산모, 음주운전, 뺑소니, 돈가방, 강아지, 길거리 공연 등 17가지) | `src/js/19d-events.js` |
 | 돌아다닐 때 구석 3D 지도 (V 키) | `src/js/13b-map3d.js` |
